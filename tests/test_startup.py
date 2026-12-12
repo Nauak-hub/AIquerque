@@ -10,11 +10,11 @@ from main import main
 
 
 class TestStartup(unittest.TestCase):
-    """Valida o ponto de entrada e a identificação da primeira versão."""
+    """Valida o ponto de entrada e a identificação da versão atual."""
 
     def test_version(self):
-        """Confirma que a versão inicial está definida no pacote."""
-        self.assertEqual(__version__, "0.1.0")
+        """Confirma que a versão desta etapa está definida no pacote."""
+        self.assertEqual(__version__, "0.2.1")
 
     def test_main_output(self):
         """Verifica se main() exibe o nome, a versão e a confirmação."""

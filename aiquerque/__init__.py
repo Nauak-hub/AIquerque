@@ -1,4 +1,5 @@
-"""Pacote que receberá as regras do jogo e a inteligência artificial."""
+"""Pacote que reúne o modelo do jogo e futuramente a inteligência artificial."""
 
-# Versão inicial: definição e estrutura, sem regras do jogo implementadas.
-__version__ = "0.1.0"
+# Primeiro incremento da Fase 02: representação das peças.
+# A versão é centralizada para ser utilizada pelo programa e pelos testes.
+__version__ = "0.2.1"
