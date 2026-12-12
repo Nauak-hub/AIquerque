@@ -1,0 +1,64 @@
+AIquerque - Fase 02 / Etapa 2.1 - Piece
+Python 3.13.5
+\nInicialização:
+AIquerque - v0.2.1
+Ambiente configurado com sucesso!
+\nTodos os testes:
+test_black_piece (test_piece.TestPiece.test_black_piece)
+Uma peça preta começa como peça comum. ... ok
+test_color_read_only (test_piece.TestPiece.test_color_read_only)
+A interface pública não permite trocar a cor por atribuição. ... ok
+test_create_king (test_piece.TestPiece.test_create_king)
+É possível criar diretamente uma dama para cenários de teste. ... ok
+test_independent_pieces (test_piece.TestPiece.test_independent_pieces)
+Promover uma instância não promove outra peça da mesma cor. ... ok
+test_invalid_color (test_piece.TestPiece.test_invalid_color)
+Cores fora do conjunto permitido são rejeitadas. ... ok
+test_invalid_king_value (test_piece.TestPiece.test_invalid_king_value)
+O estado de promoção deve ser booleano, não texto ou número. ... ok
+test_king_read_only (test_piece.TestPiece.test_king_read_only)
+A promoção deve acontecer pelo método, não por atribuição pública. ... ok
+test_promote (test_piece.TestPiece.test_promote)
+Promover transforma uma peça comum em dama. ... ok
+test_promote_twice (test_piece.TestPiece.test_promote_twice)
+Promover uma dama novamente não altera sua cor ou seu tipo. ... ok
+test_white_piece (test_piece.TestPiece.test_white_piece)
+Uma peça branca começa como peça comum. ... ok
+test_main_output (test_startup.TestStartup.test_main_output)
+Verifica se main() exibe o nome, a versão e a confirmação. ... ok
+test_version (test_startup.TestStartup.test_version)
+Confirma que a versão desta etapa está definida no pacote. ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.000s
+
+OK
+\nSomente Piece:
+test_black_piece (tests.test_piece.TestPiece.test_black_piece)
+Uma peça preta começa como peça comum. ... ok
+test_color_read_only (tests.test_piece.TestPiece.test_color_read_only)
+A interface pública não permite trocar a cor por atribuição. ... ok
+test_create_king (tests.test_piece.TestPiece.test_create_king)
+É possível criar diretamente uma dama para cenários de teste. ... ok
+test_independent_pieces (tests.test_piece.TestPiece.test_independent_pieces)
+Promover uma instância não promove outra peça da mesma cor. ... ok
+test_invalid_color (tests.test_piece.TestPiece.test_invalid_color)
+Cores fora do conjunto permitido são rejeitadas. ... ok
+test_invalid_king_value (tests.test_piece.TestPiece.test_invalid_king_value)
+O estado de promoção deve ser booleano, não texto ou número. ... ok
+test_king_read_only (tests.test_piece.TestPiece.test_king_read_only)
+A promoção deve acontecer pelo método, não por atribuição pública. ... ok
+test_promote (tests.test_piece.TestPiece.test_promote)
+Promover transforma uma peça comum em dama. ... ok
+test_promote_twice (tests.test_piece.TestPiece.test_promote_twice)
+Promover uma dama novamente não altera sua cor ou seu tipo. ... ok
+test_white_piece (tests.test_piece.TestPiece.test_white_piece)
+Uma peça branca começa como peça comum. ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.000s
+
+OK
+\nDemonstração da promoção:
+Antes: white False
+Depois: white True
