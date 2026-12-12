@@ -1,0 +1,2 @@
+# Fase 01: somente bibliotecas nativas do Python.
+# Tkinter será usado na interface futura; não é instalado via pip.

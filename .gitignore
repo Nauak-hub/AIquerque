@@ -1,0 +1,10 @@
+# Ambiente virtual local e arquivos gerados pelo Python.
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+# Configurações locais de edição e sistema.
+.vscode/
+.DS_Store
+Thumbs.db
+~$*.docx

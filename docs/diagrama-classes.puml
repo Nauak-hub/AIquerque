@@ -1,0 +1,49 @@
+@startuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+hide empty members
+class Piece {
+  color
+  is_king
+  promote()
+}
+class Move {
+  path
+  captures
+}
+class Board {
+  cells
+  legal_moves(color)
+  apply_move(move)
+  copy()
+}
+class Game {
+  current_player
+  play_turn(move)
+  result()
+}
+abstract class Player {
+  color
+  choose_move(board)
+}
+class HumanPlayer
+class AIPlayer
+class Minimax {
+  depth
+  choose_move(board, color)
+  evaluate(board, color)
+}
+class GameUI {
+  run()
+}
+Board *-- "0..24" Piece
+Board ..> Move
+Game *-- Board
+Game o-- "2" Player
+Player <|-- HumanPlayer
+Player <|-- AIPlayer
+AIPlayer --> Minimax
+Minimax ..> Board
+Minimax ..> Move
+GameUI --> Game
+@enduml
