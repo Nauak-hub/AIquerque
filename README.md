@@ -2,7 +2,7 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.2.1 — Fase 02, etapa 2.1: representação das peças  
+**Versão:** v0.2.2 — Fase 02, etapa 2.2: representação das jogadas  
 **Integrante:** Kauan Gutierrez Santos Estacio  
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
@@ -11,7 +11,7 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`; ainda não existe tabuleiro funcional nem IA.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece` e jogadas completas pela classe `Move`; ainda não existe tabuleiro funcional nem IA.
 
 ## 2. Fundamentação e tecnologias
 
@@ -29,18 +29,21 @@ O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplic
 AIquerque/
 ├── aiquerque/
 │   ├── __init__.py
-│   └── piece.py
+│   ├── piece.py
+│   └── move.py
 ├── docs/
 │   ├── definicao-projeto.pdf
 │   ├── definicao-projeto.docx
 │   ├── diagrama-classes.puml
 │   ├── diagrama-classes.png
 │   ├── testes-fase01.txt
-│   └── testes-etapa02-01.txt
+│   ├── testes-etapa02-01.txt
+│   └── testes-etapa02-02.txt
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
-│   └── test_piece.py
+│   ├── test_piece.py
+│   └── test_move.py
 ├── main.py
 ├── README.md
 ├── requirements.txt
@@ -52,6 +55,7 @@ AIquerque/
 | `aiquerque/` | Pacote do modelo do jogo e da futura IA. |
 | `aiquerque/__init__.py` | Identifica o pacote e centraliza sua versão. |
 | `aiquerque/piece.py` | Representa a cor, o tipo e a promoção de uma peça. |
+| `aiquerque/move.py` | Representa o caminho e as capturas de um turno completo. |
 | `docs/` | Documentação, UML e evidências de testes. |
 | `docs/definicao-projeto.pdf` | Documento exigido na primeira entrega. |
 | `docs/definicao-projeto.docx` | Versão editável do documento. |
@@ -59,10 +63,12 @@ AIquerque/
 | `docs/diagrama-classes.png` | Visualização do UML, sem precisar instalar PlantUML. |
 | `docs/testes-fase01.txt` | Log da execução interna da estrutura inicial. |
 | `docs/testes-etapa02-01.txt` | Evidência da inicialização, dos testes e da promoção na v0.2.1. |
+| `docs/testes-etapa02-02.txt` | Evidência dos testes de regressão e dos testes de Move na v0.2.2. |
 | `tests/` | Testes automatizados separados do código principal. |
 | `tests/__init__.py` | Identifica o pacote de testes. |
 | `tests/test_startup.py` | Valida versão e mensagem de inicialização. |
 | `tests/test_piece.py` | Testa a criação, a validação, o encapsulamento e a promoção das peças. |
+| `tests/test_move.py` | Valida a estrutura das jogadas, as coordenadas e a imutabilidade. |
 | `main.py` | Ponto de entrada do programa. |
 | `README.md` | Manual cumulativo do projeto. |
 | `requirements.txt` | Dependências externas; atualmente apenas comentários. |
@@ -72,12 +78,12 @@ AIquerque/
 
 ![Diagrama de classes planejado](docs/diagrama-classes.png)
 
-O UML da Fase 01 representa a arquitetura planejada. `Piece` já está implementada; as demais classes continuam planejadas. Os atributos públicos e a operação `promote()` coincidem com o UML original.
+O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão implementadas; as demais classes continuam planejadas. Os atributos públicos e a operação `promote()` coincidem com o UML original, que permanece válido. `Move` contém `path` e `captures`, conforme o diagrama.
 
 | Classe | Responsabilidade |
 |---|---|
 | `Piece` | Cor, tipo e promoção da peça (implementada). |
-| `Move` | Trajeto completo do turno e peças capturadas. |
+| `Move` | Trajeto completo do turno e casas das peças capturadas (implementada). |
 | `Board` | Estado das casas, movimentos legais, aplicação e cópia. |
 | `Game` | Turnos, resultado e controle da partida. |
 | `Player` | Contrato de escolha de jogadas. |
@@ -92,7 +98,7 @@ A composição do tabuleiro, a herança de Player e a separação entre jogo, IA
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.2.1"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`. A docstring explica a finalidade do pacote.
+`__version__ = "0.2.2"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
@@ -107,7 +113,7 @@ A composição do tabuleiro, a herança de Player e a separação entre jogo, IA
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.2.1`; a expectativa foi atualizada de `0.1.0` para a versão atual.
+- `test_version()`: compara a versão com `0.2.2`; a expectativa acompanha a versão de cada incremento.
 - `test_main_output()`: executa `main()` dentro do redirecionamento e compara a saída completa com as duas linhas esperadas.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
@@ -156,6 +162,59 @@ print(piece.color, piece.is_king)  # white True
 
 Os dez métodos de teste são detalhados na seção 9.
 
+### `aiquerque/move.py` — classe `Move`
+
+A classe armazena os dados de um turno completo, sem consultar ou modificar o tabuleiro. As coordenadas são pares `(linha, coluna)` com valores inteiros de 0 a 7. O caminho contém a origem e cada chegada, enquanto as capturas contêm as casas das peças adversárias, na ordem dos saltos. O uso de tuplas evita alterações acidentais durante as futuras simulações da IA.
+
+| Elemento | Explicação |
+|---|---|
+| `from dataclasses import dataclass` | Importa um recurso nativo que gera o construtor, a comparação por conteúdo e a representação textual da classe. |
+| `Square = tuple[int, int]` | Alias de tipo para identificar coordenadas compostas por dois inteiros; não cria uma classe. |
+| `_validate_square(square)` | Função interna que verifica se a casa é uma tupla de tamanho 2 e se cada coordenada é um inteiro entre 0 e 7. Retorna `None` ou lança `ValueError`. |
+| `isinstance(square, tuple)` | Verifica o formato da casa; listas não são aceitas. |
+| `type(coordinate) is not int` | Rejeita valores não inteiros, inclusive booleanos (que em Python são subclasses de `int`). |
+| `@dataclass(frozen=True)` | Gera métodos básicos e bloqueia a reatribuição normal dos atributos. Como as coordenadas também são tuplas de inteiros, os dados ficam imutáveis. |
+| `path: tuple[Square, ...]` | Tupla de coordenadas da origem e de todas as chegadas; `...` indica comprimento variável. |
+| `captures: tuple[Square, ...] = ()` | Tupla de casas capturadas; o valor padrão vazio representa uma jogada comum. |
+| `__post_init__(self)` | Método chamado automaticamente pelo construtor gerado; verifica os dados antes que a instância seja utilizada. |
+| `len(self.path) < 2` | Rejeita caminhos sem origem e chegada. |
+| `self.path + self.captures` | Une temporariamente as duas tuplas para validar todas as casas, sem alterar os atributos. |
+| `not self.captures` | Identifica uma jogada sem captura; nesse caso, o caminho precisa de exatamente duas casas. |
+| `len(self.captures) != len(self.path) - 1` | Garante uma captura registrada por salto quando o turno contém capturas. |
+| `raise ValueError(...)` | Sinaliza uma representação inválida. |
+
+O construtor aceita tuplas, não listas. Uma tupla com uma única coordenada capturada exige vírgula final: `((4, 1),)`. A comparação gerada por `dataclass` permite comparar duas jogadas pelo conteúdo, mesmo que sejam objetos diferentes. Isso será útil para conferir se uma jogada está entre as alternativas legais de `Board`.
+
+Exemplos:
+
+```python
+from aiquerque.move import Move
+
+# Movimentação comum: origem e destino.
+normal = Move(((5, 0), (4, 1)))
+
+# Captura simples: salto e casa da peça capturada.
+single = Move(((5, 0), (3, 2)), ((4, 1),))
+
+# Captura consecutiva: dois saltos em um único turno.
+double = Move(((5, 0), (3, 2), (1, 4)), ((4, 1), (2, 3)))
+
+print(double.path)
+print(double.captures)
+```
+
+A classe valida a representação, não a legalidade completa. Uma jogada com coordenadas dentro dos limites ainda pode ser proibida (por exemplo, deslocamento horizontal, destino ocupado, peça adversária ausente ou captura obrigatória ignorada). `Board` será responsável por verificar essas condições e aplicar as jogadas; `Move` não realiza capturas nem promoções.
+
+### `tests/test_move.py`
+
+- `unittest` oferece `TestCase` e o executor de testes; `FrozenInstanceError` é a exceção gerada ao tentar reatribuir um atributo de uma dataclass congelada.
+- `TestMove` reúne 13 testes independentes da representação da jogada.
+- `assertEqual` e `assertNotEqual` comparam coordenadas, quantidades e jogadas completas.
+- `assertRaises` verifica as exceções esperadas; `subTest` identifica cada entrada inválida em testes parametrizados por laços.
+- `unittest.main()` permite executar o módulo diretamente.
+
+Os cenários individuais estão descritos na seção 9.
+
 ## 6. Regras planejadas do jogo
 
 Variante didática de damas, não uma implementação integral das regras brasileiras oficiais:
@@ -168,7 +227,7 @@ Variante didática de damas, não uma implementação integral das regras brasil
 - O jogador sem peças ou sem movimentos legais perde.
 - Empate após três ocorrências do mesmo tabuleiro e jogador da vez (contadas entre turnos completos), ou 40 turnos individuais consecutivos sem captura nem promoção. Vitória tem precedência sobre empate.
 
-A representação e a promoção da peça foram validadas na etapa 2.1. As regras de movimentação, captura, momento da promoção e encerramento da partida ainda não foram implementadas.
+A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada internamente na etapa 2.2. As regras de movimentação, captura, momento da promoção e encerramento da partida ainda não foram implementadas.
 
 ## 7. IA planejada
 
@@ -214,7 +273,7 @@ Ran 2 tests
 OK
 ```
 
-Dois testes aprovados, zero falhas. Importação de Tkinter validada. Consulte [log interno](docs/testes-fase01.txt).
+Dois testes aprovados, zero falhas. Importação de Tkinter validada; abertura da janela não testada no ambiente interno. Consulte [log interno](docs/testes-fase01.txt). 
 
 ### Etapa 2.1 — classe Piece (v0.2.1)
 
@@ -258,14 +317,52 @@ Depois: white True
 
 Exemplo de entrada inválida: `Piece("red")` produz `ValueError: A cor deve ser 'white' ou 'black'.` Trata-se de um erro esperado e validado pela suíte.
 
-Não há resultados de partidas ou métricas de IA. Em caso de erro na execução, confira a pasta atual e o ambiente virtual.
+**Validação local da etapa 2.1:** concluída.
+
+### Etapa 2.2 — classe Move (v0.2.2)
+
+| Teste | Cenário e resultado esperado |
+|---|---|
+| `test_normal_move` | Origem e destino armazenados, sem capturas. |
+| `test_single_capture` | Um salto e uma casa capturada armazenados. |
+| `test_multiple_captures` | Dois saltos e duas capturas representados no mesmo turno. |
+| `test_short_path` | Caminho vazio ou com apenas uma casa lança `ValueError`. |
+| `test_invalid_coordinate_format` | Casas com formato inadequado lançam `ValueError`. |
+| `test_invalid_coordinate_type` | Booleanos, números fracionários e outros tipos inválidos são rejeitados. |
+| `test_coordinate_out_of_bounds` | Coordenadas negativas ou maiores que 7 são rejeitadas. |
+| `test_invalid_capture_coordinate` | Casas capturadas fora do tabuleiro são rejeitadas. |
+| `test_mutable_sequences_rejected` | Listas não são aceitas como caminho ou capturas. |
+| `test_multiple_steps_without_capture` | Vários deslocamentos sem captura são rejeitados. |
+| `test_inconsistent_capture_count` | Quantidade incompatível de saltos e capturas lança `ValueError`. |
+| `test_immutable_move` | Reatribuir `path` ou `captures` lança `FrozenInstanceError`. |
+| `test_equality_by_value` | Jogadas de mesmo conteúdo são iguais; conteúdo diferente não é igual. |
+
+Execução completa, isolada e individual:
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest tests.test_move -v
+.\.venv\Scripts\python.exe -m unittest tests.test_move.TestMove.test_multiple_captures -v
+```
+
+Resultado interno em Python 3.13.5: **25 testes aprovados, zero falhas**, incluindo os 12 da etapa anterior e 13 de Move. A suíte isolada passou com 13 testes e o teste individual também passou. Consulte [o log da etapa 2.2](docs/testes-etapa02-02.txt).
+
+Exemplo de saída manual:
+
+```text
+Move(path=((5, 0), (4, 1)), captures=())
+Move(path=((5, 0), (3, 2), (1, 4)), captures=((4, 1), (2, 3)))
+```
+
+**Validação local da etapa 2.2:** Em caso de erro na execução, confira a pasta atual e o ambiente virtual.
 
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
 |---|---|---|
 | 01 — Definição e estrutura | 26/11/2026 | Concluída conforme confirmação do integrante (v0.1.0). |
-| 02 — Corpo do sistema | 03/12/2026 | Em andamento: classe Piece implementada e testada internamente (v0.2.1). Tabuleiro e demais regras pendentes. |
+| 02 — Corpo do sistema | 03/12/2026 | Em andamento: Piece validada localmente (v0.2.1); Move implementada e testada internamente (v0.2.2). Tabuleiro e demais regras pendentes. |
 | 03 — Cérebro do sistema | 10/12/2026 | Planejada: Minimax, Alfa-Beta e métricas. |
 | 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
 
