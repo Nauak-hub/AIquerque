@@ -14,7 +14,7 @@ class TestStartup(unittest.TestCase):
 
     def test_version(self):
         """Confirma que a versão desta etapa está definida no pacote."""
-        self.assertEqual(__version__, "0.2.1")
+        self.assertEqual(__version__, "0.2.2")
 
     def test_main_output(self):
         """Verifica se main() exibe o nome, a versão e a confirmação."""
