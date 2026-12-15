@@ -1,4 +1,7 @@
-"""Ponto de entrada do AIquerque: demonstra movimentos, capturas, promoção, turnos e resultados."""
+"""Ponto de entrada: partida interativa ou demonstração das regras."""
+
+# argparse é nativo do Python e interpreta opções da linha de comando.
+import argparse
 
 # Importamos a versão centralizada e a classe que representa o tabuleiro.
 from aiquerque import __version__
@@ -6,9 +9,10 @@ from aiquerque.board import Board
 from aiquerque.move import Move
 from aiquerque.piece import Piece
 from aiquerque.game import Game
+from aiquerque.terminal import run_match
 
 
-def main():
+def demo():
     """Exibe movimentos, capturas, promoção, alternância e resultados."""
     print(f"AIquerque - v{__version__}")
     print("Ambiente configurado com sucesso!")
@@ -102,6 +106,21 @@ def main():
     print(f"Turnos sem captura ou promocao: {draw_game.quiet_turns}")
 
 
-# A demonstração só ocorre ao executar o arquivo diretamente.
+def main(argv=None) -> None:
+    """Seleciona o modo de execução; argv permite simular opções nos testes."""
+    # Sem argumentos, o programa abre uma partida humana completa.
+    parser = argparse.ArgumentParser(description="AIquerque - jogo de damas")
+    parser.add_argument("--demo", action="store_true",
+                        help="Exibe os cenários das etapas anteriores e termina.")
+    args = parser.parse_args(argv)
+
+    if args.demo:
+        demo()
+    else:
+        print(f"AIquerque - v{__version__}")
+        run_match()
+
+
+# Executa o modo escolhido somente quando este arquivo é iniciado diretamente.
 if __name__ == "__main__":
     main()

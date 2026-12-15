@@ -23,7 +23,7 @@ class Player(ABC):
 
     @abstractmethod
     def choose_move(self, board: Board) -> Move | None:
-        """Escolhe uma jogada legal, ou retorna None se não houver opções."""
+        """Escolhe uma jogada legal ou retorna None se não houver opções ou houver desistência da sessão."""
         # Cada subclasse define como escolhe: humano ou, futuramente, IA.
 
 
@@ -31,7 +31,7 @@ class HumanPlayer(Player):
     """Permite que uma pessoa escolha uma jogada pelo terminal."""
 
     def choose_move(self, board: Board) -> Move | None:
-        """Mostra alternativas numeradas e retorna a opção escolhida."""
+        """Mostra alternativas numeradas; q encerra a sessão sem executar uma jogada."""
         # Consultamos as regras de Board, inclusive a captura obrigatória.
         moves = board.legal_moves(self.color)
         if not moves:
@@ -42,9 +42,14 @@ class HumanPlayer(Player):
             print(f"{index}. {move.path} | Capturas: {move.captures}")
 
         while True:
-            # input retorna texto. A conversão pode falhar se não for inteiro.
+            # Removemos espaços e aceitamos q ou Q para sair sem jogar.
+            answer = input("Escolha uma jogada (ou q para sair): ").strip()
+            if answer.lower() == "q":
+                return None
+
+            # A conversão pode falhar se o texto não representar um inteiro.
             try:
-                choice = int(input("Escolha uma jogada: "))
+                choice = int(answer)
             except ValueError:
                 print("Opcao invalida. Digite um numero.")
                 continue
