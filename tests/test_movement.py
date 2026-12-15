@@ -1,4 +1,4 @@
-"""Testes de movimentos comuns, sem capturas ou promoção automática."""
+"""Testes de movimentos comuns e regressão das validações."""
 
 import unittest
 
@@ -143,13 +143,13 @@ class TestMovement(unittest.TestCase):
             Board().apply_move(((5, 0), (4, 1)))
 
     def test_reject_capture(self):
-        """Capturas ainda não são executadas; o cenário permanece intacto."""
+        """Uma captura com casa intermediária incorreta é rejeitada."""
         board = Board(setup=False)
         board.place_piece((5, 0), Piece("white"))
         board.place_piece((4, 1), Piece("black"))
         before = str(board)
         with self.assertRaises(ValueError):
-            board.apply_move(Move(((5, 0), (3, 2)), ((4, 1),)))
+            board.apply_move(Move(((5, 0), (3, 2)), ((4, 3),)))
         self.assertEqual(str(board), before)
 
     def test_king_movement_scope(self):

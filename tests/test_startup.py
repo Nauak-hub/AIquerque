@@ -1,4 +1,4 @@
-"""Testes iniciais: verificam a configuração, não as regras do jogo."""
+"""Testes iniciais: verificam a versão e a saída da demonstração."""
 
 # unittest executa os testes; StringIO e redirect_stdout capturam a saída.
 import unittest
@@ -14,10 +14,10 @@ class TestStartup(unittest.TestCase):
 
     def test_version(self):
         """Confirma que a versão desta etapa está definida no pacote."""
-        self.assertEqual(__version__, "0.2.4")
+        self.assertEqual(__version__, "0.2.5")
 
     def test_main_output(self):
-        """Verifica se main() exibe o nome, a versão e a confirmação."""
+        """Verifica a saída completa, incluindo a captura consecutiva."""
         # Captura as mensagens sem poluir a saída do executor de testes.
         output = StringIO()
         with redirect_stdout(output):
@@ -49,6 +49,30 @@ class TestStartup(unittest.TestCase):
             "5 . . b . b . b .\n"
             "6 . b . b . b . b\n"
             "7 b . b . b . b .\n"
+            "\nCenario de captura:\n"
+            "  0 1 2 3 4 5 6 7\n"
+            "0 . . . . . . . .\n"
+            "1 . . . . . . . .\n"
+            "2 . . . p . . . .\n"
+            "3 . . . . . . . .\n"
+            "4 . p . . . . . .\n"
+            "5 b . . . . . . .\n"
+            "6 . . . . . . . .\n"
+            "7 . . . . . . . .\n"
+            "Jogadas legais das brancas: 1\n"
+            "Caminho: ((5, 0), (3, 2), (1, 4))\n"
+            "Capturas: ((4, 1), (2, 3))\n"
+            "Tabuleiro apos a captura:\n"
+            "  0 1 2 3 4 5 6 7\n"
+            "0 . . . . . . . .\n"
+            "1 . . . . b . . .\n"
+            "2 . . . . . . . .\n"
+            "3 . . . . . . . .\n"
+            "4 . . . . . . . .\n"
+            "5 . . . . . . . .\n"
+            "6 . . . . . . . .\n"
+            "7 . . . . . . . .\n"
+            "Brancas: 1 | Pretas: 0\n"
         )
         self.assertEqual(output.getvalue(), expected)
 
