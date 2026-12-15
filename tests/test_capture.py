@@ -171,12 +171,12 @@ class TestCapture(unittest.TestCase):
             self.assertEqual(str(board), before)
 
     def test_last_row_ends_capture(self):
-        """Chegar à última linha encerra a sequência; promoção é etapa 2.6."""
+        """Chegar à última linha encerra a sequência e promove a peça."""
         board = make_board(((2, 1), "white"), ((1, 2), "black"), ((1, 4), "black"))
         move = Move(((2, 1), (0, 3)), ((1, 2),))
         self.assertEqual(board.legal_moves("white"), [move])
         board.apply_move(move)
-        self.assertFalse(board.get_piece((0, 3)).is_king)
+        self.assertTrue(board.get_piece((0, 3)).is_king)
         self.assertIsNotNone(board.get_piece((1, 4)))
 
     def test_legal_moves_without_capture(self):
@@ -214,11 +214,13 @@ class TestCapture(unittest.TestCase):
                 method("red")
 
     def test_king_capture_scope(self):
-        """Damas não iniciam capturas nesta versão, mas podem ser capturadas."""
+        """Damas podem capturar e também podem ser capturadas."""
         board = Board(setup=False)
         board.place_piece((5, 0), Piece("white", True))
         board.place_piece((4, 1), Piece("black"))
-        self.assertEqual(board.capture_moves("white"), [])
+        self.assertEqual(board.capture_moves("white"), [
+            Move(((5, 0), (3, 2)), ((4, 1),))
+        ])
         board = Board(setup=False)
         board.place_piece((5, 0), Piece("white"))
         board.place_piece((4, 1), Piece("black", True))

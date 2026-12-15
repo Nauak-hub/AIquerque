@@ -14,10 +14,10 @@ class TestStartup(unittest.TestCase):
 
     def test_version(self):
         """Confirma que a versão desta etapa está definida no pacote."""
-        self.assertEqual(__version__, "0.2.5")
+        self.assertEqual(__version__, "0.2.6")
 
     def test_main_output(self):
-        """Verifica a saída completa, incluindo a captura consecutiva."""
+        """Verifica a saída completa, incluindo a captura consecutiva e a promoção."""
         # Captura as mensagens sem poluir a saída do executor de testes.
         output = StringIO()
         with redirect_stdout(output):
@@ -73,6 +73,27 @@ class TestStartup(unittest.TestCase):
             "6 . . . . . . . .\n"
             "7 . . . . . . . .\n"
             "Brancas: 1 | Pretas: 0\n"
+            "\nCenario de promocao:\n"
+            "  0 1 2 3 4 5 6 7\n"
+            "0 . . . B . . . .\n"
+            "1 . . . . . . . .\n"
+            "2 . . . . . . . .\n"
+            "3 . . . . . . . .\n"
+            "4 . . . . . . . .\n"
+            "5 . . . . . . . .\n"
+            "6 . . . . . . . .\n"
+            "7 . . . . . . . .\n"
+            "Promovida: True\n"
+            "Dama apos recuar:\n"
+            "  0 1 2 3 4 5 6 7\n"
+            "0 . . . . . . . .\n"
+            "1 . . B . . . . .\n"
+            "2 . . . . . . . .\n"
+            "3 . . . . . . . .\n"
+            "4 . . . . . . . .\n"
+            "5 . . . . . . . .\n"
+            "6 . . . . . . . .\n"
+            "7 . . . . . . . .\n"
         )
         self.assertEqual(output.getvalue(), expected)
 

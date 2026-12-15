@@ -153,12 +153,12 @@ class TestMovement(unittest.TestCase):
         self.assertEqual(str(board), before)
 
     def test_king_movement_scope(self):
-        """Damas são representadas, mas não se movem nesta etapa isolada."""
+        """Damas se movem uma casa diagonal, mas não podem deslizar duas."""
         board = Board(setup=False)
         board.place_piece((4, 3), Piece("white", True))
-        self.assertEqual(board.simple_moves("white"), [])
+        self.assertEqual(len(board.simple_moves("white")), 4)
         with self.assertRaises(ValueError):
-            board.apply_move(Move(((4, 3), (3, 2))))
+            board.apply_move(Move(((4, 3), (2, 1))))
 
     def test_copy_move_independent(self):
         """Mover uma peça na cópia conserva o estado do original."""
