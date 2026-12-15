@@ -1,4 +1,4 @@
-"""Armazena o tabuleiro e implementa os deslocamentos comuns das peças."""
+"""Armazena o tabuleiro e implementa movimentos e capturas de peças comuns."""
 
 # Reutilizamos a representação e a validação de coordenadas de Move,
 # evitando repetir a mesma regra de limites em arquivos diferentes.
@@ -68,9 +68,9 @@ class Board:
     def simple_moves(self, color: str) -> list[Move]:
         """Lista deslocamentos comuns de uma cor, sem considerar capturas.
 
-        Nesta etapa, somente peças comuns podem se deslocar. A regra de
-        captura obrigatória e os movimentos de damas serão incorporados
-        nas etapas seguintes. Este método não modifica o tabuleiro.
+        Somente peças comuns podem se deslocar nesta etapa. Para respeitar
+        a captura obrigatória, consulte legal_moves() em vez deste método.
+        A consulta não modifica o tabuleiro.
         """
         if color not in ("white", "black"):
             raise ValueError("A cor deve ser 'white' ou 'black'.")
@@ -104,33 +104,114 @@ class Board:
 
         return moves
 
-    def apply_move(self, move: Move) -> None:
-        """Aplica um deslocamento comum válido, sem capturas ou promoção.
+    def capture_moves(self, color: str) -> list[Move]:
+        """Lista todas as sequências completas de captura da cor solicitada."""
+        if color not in ("white", "black"):
+            raise ValueError("A cor deve ser 'white' ou 'black'.")
 
-        O controle de turnos será responsabilidade de Game. Nesta etapa,
-        não é uma validação completa das regras de uma partida de damas.
+        moves: list[Move] = []
+        # Procuramos capturas em todas as peças comuns da cor, não apenas
+        # na peça selecionada. Isso permite exigir a captura no turno inteiro.
+        for row in range(8):
+            for col in range(8):
+                piece = self._cells[row][col]
+                if piece is None or piece.color != color or piece.is_king:
+                    continue
+                # O caminho começa na origem, sem peças capturadas.
+                moves.extend(self._capture_sequences(((row, col),), ()))
+        return moves
+
+    def _capture_sequences(
+        self, path: tuple[Square, ...], captures: tuple[Square, ...]
+    ) -> list[Move]:
+        """Explora recursivamente os saltos possíveis no estado simulado.
+
+        path guarda a origem e cada chegada; captures guarda as casas
+        adversárias removidas até aqui. Retornamos apenas turnos completos.
         """
-        # Rejeitamos entradas que não representam uma jogada desta etapa.
+        row, col = path[-1]
+        piece = self._cells[row][col]
+        # Peças comuns só capturam para frente nesta variante.
+        direction = -1 if piece.color == "white" else 1
+        sequences: list[Move] = []
+
+        for col_step in (-1, 1):
+            # A peça adversária fica a uma casa; a chegada, a duas.
+            middle = (row + direction, col + col_step)
+            destination = (row + 2 * direction, col + 2 * col_step)
+            new_row, new_col = destination
+
+            # Se a chegada está dentro do tabuleiro, o ponto intermediário
+            # também está. A verificação impede índices negativos.
+            if not (0 <= new_row < 8 and 0 <= new_col < 8):
+                continue
+            enemy = self.get_piece(middle)
+            if enemy is None or enemy.color == piece.color:
+                continue
+            if self.get_piece(destination) is not None:
+                continue
+
+            # Cada ramo recebe uma cópia independente. Retiramos a peça
+            # capturada nela, sem alterar o tabuleiro real nem outros ramos.
+            clone = self.copy()
+            moving_piece = clone._cells[row][col]
+            clone._cells[row][col] = None
+            mid_row, mid_col = middle
+            clone._cells[mid_row][mid_col] = None
+            clone._cells[new_row][new_col] = moving_piece
+
+            # A chamada recursiva procura o próximo salto da MESMA peça.
+            # As tuplas são imutáveis: concatená-las cria novos trajetos.
+            sequences.extend(clone._capture_sequences(
+                path + (destination,), captures + (middle,)
+            ))
+
+        # Caso-base: sem continuação, o turno termina. Não registramos
+        # um caminho sem captura. Uma peça que chega à última linha também
+        # não tem saltos para frente, então sua sequência termina aqui.
+        if not sequences and captures:
+            return [Move(path, captures)]
+        return sequences
+
+    def legal_moves(self, color: str) -> list[Move]:
+        """Prioriza capturas completas; sem capturas, retorna passos comuns."""
+        # Qualquer captura disponível impede todos os movimentos comuns
+        # da mesma cor. Não exigimos a sequência de maior comprimento.
+        captures = self.capture_moves(color)
+        if captures:
+            return captures
+        return self.simple_moves(color)
+
+    def apply_move(self, move: Move) -> None:
+        """Valida e aplica um turno completo, comum ou de captura.
+
+        Nesta etapa, ainda não promove peças automaticamente. Game será
+        responsável por controlar o jogador da vez.
+        """
         if not isinstance(move, Move):
             raise ValueError("Informe um objeto Move.")
-        if move.captures:
-            raise ValueError("Capturas ainda não são aceitas nesta etapa.")
 
-        # Move já validou o formato das coordenadas e o tamanho do caminho.
-        origin, destination = move.path
+        # O caminho pode conter vários saltos; usamos a primeira e a
+        # última casa para identificar origem e destino final.
+        origin, destination = move.path[0], move.path[-1]
         piece = self.get_piece(origin)
         if piece is None:
             raise ValueError("A origem não possui peça.")
 
-        # A comparação por conteúdo de Move permite reutilizar a geração
-        # de movimentos. A matriz só é alterada depois de todas as validações.
-        if move not in self.simple_moves(piece.color):
-            raise ValueError("Movimento comum inválido.")
+        # A igualdade por conteúdo de Move valida também o trajeto inteiro
+        # e a ordem das capturas. Nenhuma alteração ocorre antes deste teste.
+        if move not in self.legal_moves(piece.color):
+            raise ValueError("Jogada inválida.")
 
-        # Transferimos a mesma instância de Piece, sem criar outra peça.
+        # Retira a peça da origem e todas as adversárias registradas na
+        # jogada válida. As chegadas intermediárias ficam vazias.
         row, col = origin
-        new_row, new_col = destination
         self._cells[row][col] = None
+        for captured_row, captured_col in move.captures:
+            self._cells[captured_row][captured_col] = None
+
+        # Transfere a mesma instância para o destino final.
+        new_row, new_col = destination
         self._cells[new_row][new_col] = piece
 
     def count_pieces(self, color: str) -> int:
