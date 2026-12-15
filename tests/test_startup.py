@@ -14,7 +14,7 @@ class TestStartup(unittest.TestCase):
 
     def test_version(self):
         """Confirma que a versão desta etapa está definida no pacote."""
-        self.assertEqual(__version__, "0.2.3")
+        self.assertEqual(__version__, "0.2.4")
 
     def test_main_output(self):
         """Verifica se main() exibe o nome, a versão e a confirmação."""
@@ -38,6 +38,17 @@ class TestStartup(unittest.TestCase):
             "7 b . b . b . b .\n"
             "Legenda: b/p = branca/preta; B/P = damas; . = vazia\n"
             "Brancas: 12 | Pretas: 12\n"
+            "Movimentos comuns das brancas: 7\n"
+            "Movimento: (5, 0) -> (4, 1)\n"
+            "  0 1 2 3 4 5 6 7\n"
+            "0 . p . p . p . p\n"
+            "1 p . p . p . p .\n"
+            "2 . p . p . p . p\n"
+            "3 . . . . . . . .\n"
+            "4 . b . . . . . .\n"
+            "5 . . b . b . b .\n"
+            "6 . b . b . b . b\n"
+            "7 b . b . b . b .\n"
         )
         self.assertEqual(output.getvalue(), expected)
 
