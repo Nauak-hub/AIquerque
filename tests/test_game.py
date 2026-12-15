@@ -155,6 +155,8 @@ class TestGame(unittest.TestCase):
         """A promoção acontece antes da troca do jogador da vez."""
         board = Board(setup=False)
         board.place_piece((1, 2), Piece("white"))
+        # A partida precisa ter adversário para não começar encerrada.
+        board.place_piece((6, 7), Piece("black"))
         game = Game(board=board)
         game.play_turn(Move(((1, 2), (0, 3))))
         self.assertTrue(board.get_piece((0, 3)).is_king)

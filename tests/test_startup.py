@@ -14,10 +14,10 @@ class TestStartup(unittest.TestCase):
 
     def test_version(self):
         """Confirma que a versão desta etapa está definida no pacote."""
-        self.assertEqual(__version__, "0.2.7")
+        self.assertEqual(__version__, "0.2.8")
 
     def test_main_output(self):
-        """Verifica a saída completa, incluindo captura, promoção e controle de turnos."""
+        """Verifica a saída completa, incluindo captura, promoção, turnos e resultados."""
         # Captura as mensagens sem poluir a saída do executor de testes.
         output = StringIO()
         with redirect_stdout(output):
@@ -99,6 +99,11 @@ class TestStartup(unittest.TestCase):
             "Jogador da vez: black\n"
             "Jogador da vez: white\n"
             "Turnos completos: 2\n"
+            "\nCenario de resultado:\n"
+            "Resultado inicial: None\n"
+            "Vencedor: white\n"
+            "Resultado por repeticao: draw\n"
+            "Turnos sem captura ou promocao: 8\n"
         )
         self.assertEqual(output.getvalue(), expected)
 
