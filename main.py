@@ -1,4 +1,4 @@
-"""Ponto de entrada do AIquerque: demonstra movimentos, capturas, promoção e turnos."""
+"""Ponto de entrada do AIquerque: demonstra movimentos, capturas, promoção, turnos e resultados."""
 
 # Importamos a versão centralizada e a classe que representa o tabuleiro.
 from aiquerque import __version__
@@ -9,7 +9,7 @@ from aiquerque.game import Game
 
 
 def main():
-    """Exibe movimentos, capturas, promoção e alternância dos jogadores."""
+    """Exibe movimentos, capturas, promoção, alternância e resultados."""
     print(f"AIquerque - v{__version__}")
     print("Ambiente configurado com sucesso!")
 
@@ -75,6 +75,31 @@ def main():
     game.play_turn(Move(((2, 1), (3, 0))))
     print(f"Jogador da vez: {game.current_player.color}")
     print(f"Turnos completos: {game.turn_count}")
+
+
+    # A captura da última adversária encerra a partida com vitória branca.
+    final_board = Board(setup=False)
+    final_board.place_piece((5, 0), Piece("white"))
+    final_board.place_piece((4, 1), Piece("black"))
+    final_game = Game(board=final_board)
+    print("\nCenario de resultado:")
+    print(f"Resultado inicial: {final_game.result()}")
+    final_game.play_turn(final_game.legal_moves()[0])
+    print(f"Vencedor: {final_game.result()}")
+
+    # Duas damas afastadas repetem a posição inicial duas vezes.
+    # A terceira ocorrência (inicial + duas repetições) encerra a partida.
+    draw_board = Board(setup=False)
+    draw_board.place_piece((7, 0), Piece("white", True))
+    draw_board.place_piece((0, 7), Piece("black", True))
+    draw_game = Game(board=draw_board)
+    cycle = (((7, 0), (6, 1)), ((0, 7), (1, 6)),
+             ((6, 1), (7, 0)), ((1, 6), (0, 7)))
+    for _ in range(2):
+        for path in cycle:
+            draw_game.play_turn(Move(path))
+    print(f"Resultado por repeticao: {draw_game.result()}")
+    print(f"Turnos sem captura ou promocao: {draw_game.quiet_turns}")
 
 
 # A demonstração só ocorre ao executar o arquivo diretamente.

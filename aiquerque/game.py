@@ -1,4 +1,4 @@
-"""Coordena os jogadores e os turnos sem duplicar as regras do tabuleiro."""
+"""Coordena os jogadores, turnos e resultados da partida."""
 
 from .board import Board
 from .move import Move
@@ -6,7 +6,7 @@ from .player import Player, HumanPlayer
 
 
 class Game:
-    """Mantém o tabuleiro, os dois jogadores e o controle dos turnos."""
+    """Mantém o tabuleiro, os jogadores, os turnos e o resultado."""
 
     def __init__(self, white: Player | None = None,
                  black: Player | None = None, board: Board | None = None):
@@ -36,6 +36,11 @@ class Game:
         self._current_index = 0  # Brancas começam.
         self._turn_count = 0     # Conta somente turnos completos e válidos.
 
+        # Conta turnos consecutivos sem captura nem promoção. A posição
+        # inicial já representa a primeira ocorrência para a repetição.
+        self._quiet_turns = 0
+        self._position_counts = {self._position_key(): 1}
+
     @property
     def board(self) -> Board:
         """Retorna o tabuleiro da partida para consultas e exibição."""
@@ -51,14 +56,62 @@ class Game:
         """Retorna a quantidade de turnos válidos já executados."""
         return self._turn_count
 
+    @property
+    def quiet_turns(self) -> int:
+        """Retorna os turnos consecutivos sem captura nem promoção."""
+        return self._quiet_turns
+
+    def _position_key(self) -> tuple:
+        """Identifica a posição por conteúdo e pela cor que tem a vez."""
+        # Cada casa vira None ou uma tupla (cor, condição de dama).
+        # As tuplas são imutáveis e podem ser chaves de um dicionário.
+        # Não usamos a identidade dos objetos Piece, apenas seus valores.
+        cells = tuple(
+            tuple(None if piece is None else (piece.color, piece.is_king)
+                  for piece in row)
+            for row in self._board.cells
+        )
+        return (self.current_player.color, cells)
+
+    def result(self) -> str | None:
+        """Retorna white/black (vencedor), draw (empate) ou None (em jogo)."""
+        current = self.current_player.color
+        opponent = self._players[1 - self._current_index].color
+
+        # Vitória tem prioridade sobre empate. Se a cor da vez não possui
+        # peças, perdeu. Um cenário artificial sem peças de ambos os lados
+        # também segue esta primeira regra, de forma determinística.
+        if self._board.count_pieces(current) == 0:
+            return opponent
+        if self._board.count_pieces(opponent) == 0:
+            return current
+        # Consultamos Board diretamente, para não chamar legal_moves de
+        # Game, que por sua vez depende do resultado da partida.
+        if not self._board.legal_moves(current):
+            return opponent
+
+        # Verifica a frequência da posição atual e o limite de 40 turnos
+        # individuais. Consultar o resultado não incrementa o histórico.
+        if self._position_counts.get(self._position_key(), 0) >= 3:
+            return "draw"
+        if self._quiet_turns >= 40:
+            return "draw"
+        return None
+
     def legal_moves(self) -> list[Move]:
-        """Consulta somente as jogadas legais do jogador da vez."""
+        """Consulta as jogadas da vez, ou lista vazia se a partida terminou."""
+        if self.result() is not None:
+            return []
         return self._board.legal_moves(self.current_player.color)
 
     def play_turn(self, move: Move) -> None:
         """Executa uma jogada válida e passa a vez ao outro jogador."""
         if not isinstance(move, Move):
             raise ValueError("Informe um objeto Move.")
+
+        # Não se pode continuar depois de uma vitória ou de um empate.
+        if self.result() is not None:
+            raise ValueError("A partida já terminou.")
 
         # Board valida a geometria e as capturas, mas não sabe de quem é a vez.
         # Game verifica a propriedade da peça antes de delegar a execução.
@@ -68,8 +121,23 @@ class Game:
 
         # Se Board rejeitar a jogada, lançará ValueError. As linhas seguintes
         # não serão executadas: a vez e o contador permanecem inalterados.
+        # Guardamos o tipo anterior para detectar uma promoção real.
+        # Board transfere a mesma instância e a promove, se necessário.
+        was_king = piece.is_king
         self._board.apply_move(move)
+
+        # Captura ou promoção reinicia a contagem. Um salto múltiplo é
+        # um só turno, e movimentar uma dama já promovida não reinicia.
+        if move.captures or (not was_king and piece.is_king):
+            self._quiet_turns = 0
+        else:
+            self._quiet_turns += 1
 
         # Alterna entre índices 0 e 1. Uma captura múltipla conta como um turno.
         self._current_index = 1 - self._current_index
         self._turn_count += 1
+
+        # Só registramos a posição depois da troca de jogador: a mesma
+        # disposição das peças com a outra cor na vez é outro estado.
+        key = self._position_key()
+        self._position_counts[key] = self._position_counts.get(key, 0) + 1
