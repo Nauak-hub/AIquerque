@@ -1,18 +1,23 @@
-"""Ponto de entrada do AIquerque: valida a estrutura inicial do projeto."""
+"""Ponto de entrada do AIquerque: demonstra o estado inicial do tabuleiro."""
 
-# Importamos a versão do pacote para manter um único local de configuração.
+# Importamos a versão centralizada e a classe que representa o tabuleiro.
 from aiquerque import __version__
+from aiquerque.board import Board
 
 
 def main():
-    """Exibe a identificação do projeto e confirma a execução do programa."""
-    # Nesta fase, apenas verificamos se o Python consegue importar o pacote.
-    # As regras do jogo e a IA serão implementadas nas próximas fases.
+    """Exibe a identificação, o tabuleiro e a quantidade de peças."""
     print(f"AIquerque - v{__version__}")
     print("Ambiente configurado com sucesso!")
 
+    # O construtor monta automaticamente a posição inicial das damas.
+    board = Board()
+    # print chama o método __str__ do tabuleiro.
+    print(board)
+    print("Legenda: b/p = branca/preta; B/P = damas; . = vazia")
+    print(f"Brancas: {board.count_pieces('white')} | Pretas: {board.count_pieces('black')}")
 
-# Este bloco executa main() somente quando o arquivo é iniciado diretamente.
-# Ao importar main.py em um teste, nenhuma mensagem será exibida por acidente.
+
+# A demonstração só ocorre ao executar o arquivo diretamente.
 if __name__ == "__main__":
     main()
