@@ -2,7 +2,7 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.2.5 — Fase 02, etapa 2.5: capturas simples e consecutivas  
+**Versão:** v0.2.6 — Fase 02, etapa 2.6: promoção e movimentação das damas  
 **Integrante:** Kauan Gutierrez Santos Estacio  
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
@@ -11,7 +11,7 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças não promovidas, respeitando a captura obrigatória.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática.
 
 ## 2. Fundamentação e tecnologias
 
@@ -42,7 +42,8 @@ AIquerque/
 │   ├── testes-etapa02-02.txt
 │   ├── testes-etapa02-03.txt
 │   ├── testes-etapa02-04.txt
-│   └── testes-etapa02-05.txt
+│   ├── testes-etapa02-05.txt
+│   └── testes-etapa02-06.txt
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
@@ -50,7 +51,8 @@ AIquerque/
 │   ├── test_move.py
 │   ├── test_board.py
 │   ├── test_movement.py
-│   └── test_capture.py
+│   ├── test_capture.py
+│   └── test_king.py
 ├── main.py
 ├── README.md
 ├── requirements.txt
@@ -63,7 +65,7 @@ AIquerque/
 | `aiquerque/__init__.py` | Identifica o pacote e centraliza sua versão. |
 | `aiquerque/piece.py` | Representa a cor, o tipo e a promoção de uma peça. |
 | `aiquerque/move.py` | Representa o caminho e as capturas de um turno completo. |
-| `aiquerque/board.py` | Armazena, consulta, copia e exibe o tabuleiro; gera e aplica movimentos comuns e capturas completas. |
+| `aiquerque/board.py` | Armazena, consulta, copia e exibe o tabuleiro; gera e aplica movimentos comuns, capturas completas e promoção. |
 | `docs/` | Documentação, UML e evidências de testes. |
 | `docs/definicao-projeto.pdf` | Documento exigido na primeira entrega. |
 | `docs/definicao-projeto.docx` | Versão editável do documento. |
@@ -75,6 +77,7 @@ AIquerque/
 | `docs/testes-etapa02-03.txt` | Evidências de execução do tabuleiro, testes e cópia. |
 | `docs/testes-etapa02-04.txt` | Evidências de execução e testes da movimentação comum. |
 | `docs/testes-etapa02-05.txt` | Evidências de execução, capturas e testes de regressão. |
+| `docs/testes-etapa02-06.txt` | Evidências da promoção, das damas e dos testes de regressão. |
 | `tests/` | Testes automatizados separados do código principal. |
 | `tests/__init__.py` | Identifica o pacote de testes. |
 | `tests/test_startup.py` | Valida versão e mensagem de inicialização. |
@@ -83,6 +86,7 @@ AIquerque/
 | `tests/test_board.py` | Testa as 64 casas, posicionamento, consultas, contagens, cópias e representação textual. |
 | `tests/test_movement.py` | Valida geração e aplicação de deslocamentos comuns. |
 | `tests/test_capture.py` | Valida capturas simples, sequências, prioridade, limites e independência das simulações. |
+| `tests/test_king.py` | Valida promoção automática, movimentos e capturas das damas. |
 | `main.py` | Ponto de entrada do programa. |
 | `README.md` | Manual cumulativo do projeto. |
 | `requirements.txt` | Dependências externas; atualmente apenas comentários. |
@@ -92,13 +96,13 @@ AIquerque/
 
 ![Diagrama de classes planejado](docs/diagrama-classes.png)
 
-O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão implementadas; `Board` armazena o estado, compõe e copia peças, gera e aplica deslocamentos comuns e capturas. Os atributos públicos e a operação `promote()` coincidem com o UML original, que permanece válido. `Move` contém `path` e `captures`, conforme o diagrama.
+O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão implementadas; `Board` armazena o estado, compõe e copia peças, gera e aplica deslocamentos, capturas e promoções. Os atributos públicos e a operação `promote()` coincidem com o UML original, que permanece válido. `Move` contém `path` e `captures`, conforme o diagrama.
 
 | Classe | Responsabilidade |
 |---|---|
 | `Piece` | Cor, tipo e promoção da peça (implementada). |
 | `Move` | Trajeto completo do turno e casas das peças capturadas (implementada). |
-| `Board` | Estado das casas, cópia, geração e aplicação de jogadas legais de peças comuns. |
+| `Board` | Estado das casas, cópia, geração e aplicação de jogadas legais de peças comuns e damas, com promoção automática. |
 | `Game` | Turnos, resultado e controle da partida. |
 | `Player` | Contrato de escolha de jogadas. |
 | `HumanPlayer` | Jogadas fornecidas pelo usuário. |
@@ -112,7 +116,7 @@ A composição do tabuleiro já existe. A herança de Player e a separação ent
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.2.5"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`. A docstring explica a finalidade do pacote.
+`__version__ = "0.2.6"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
@@ -120,7 +124,7 @@ A composição do tabuleiro já existe. A herança de Player e a separação ent
 - `from aiquerque.board import Board`: importa a classe do tabuleiro.
 - `from aiquerque.move import Move`: importa a representação de uma jogada.
 - `from aiquerque.piece import Piece`: cria as peças de um cenário isolado de captura.
-- `main()`: exibe o nome, a versão e a mensagem de sucesso; cria um `Board()`, imprime o tabuleiro, a legenda e a contagem de peças de cada cor. Lista a quantidade de movimentos comuns das brancas, aplica a jogada `(5, 0) → (4, 1)` e imprime o estado resultante. Em seguida, cria um tabuleiro vazio (`scenario`), posiciona uma branca e duas pretas, consulta `legal_moves("white")`, exibe o caminho e as capturas, aplica a sequência e imprime a contagem final. Não recebe parâmetros e retorna `None`.
+- `main()`: exibe o nome, a versão e a mensagem de sucesso; cria um `Board()`, imprime o tabuleiro, a legenda e a contagem de peças de cada cor. Lista a quantidade de movimentos comuns das brancas, aplica a jogada `(5, 0) → (4, 1)` e imprime o estado resultante. Em seguida, cria um tabuleiro vazio (`scenario`), posiciona uma branca e duas pretas, consulta `legal_moves("white")`, exibe o caminho e as capturas, aplica a sequência e imprime a contagem final. Por fim, demonstra a promoção branca na linha 0 e o recuo da dama. Não recebe parâmetros e retorna `None`.
 - `print(board)`: chama `Board.__str__()` para transformar o objeto em texto.
 - `print()`: escreve mensagens no terminal; a f-string insere o valor da versão.
 - `if __name__ == "__main__"`: só chama `main()` na execução direta, evitando efeitos colaterais quando os testes importam a função.
@@ -131,8 +135,8 @@ A composição do tabuleiro já existe. A herança de Player e a separação ent
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.2.5`; a expectativa acompanha a versão de cada incremento.
-- `test_main_output()`: executa `main()` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e o cenário de captura consecutiva.
+- `test_version()`: compara a versão com `0.2.6`; a expectativa acompanha a versão de cada incremento.
+- `test_main_output()`: executa `main()` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e os cenários de captura consecutiva e promoção.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
 ### `aiquerque/piece.py` — classe `Piece`
@@ -154,7 +158,7 @@ A classe representa uma peça individual. A posição da peça é responsabilida
 | `promote()` | Altera `_is_king` para `True`, sem modificar a cor; não retorna valor explícito. |
 | `: str`, `: bool`, `-> None` | Anotações de tipos que documentam parâmetros e retornos; as validações são feitas pelo código. |
 
-A promoção é idempotente: chamar `promote()` novamente não altera uma peça já promovida. A classe não verifica a linha do tabuleiro: esse controle será implementado em `Board` nas próximas etapas. Os sublinhados indicam uso interno por convenção em Python; as propriedades protegem a interface pública, não tornam os atributos internos inacessíveis.
+A promoção é idempotente: chamar `promote()` novamente não altera uma peça já promovida. A classe não verifica a linha do tabuleiro: esse controle é realizado por `Board.apply_move()` desde a etapa 2.6. Os sublinhados indicam uso interno por convenção em Python; as propriedades protegem a interface pública, não tornam os atributos internos inacessíveis.
 
 Exemplo de utilização:
 
@@ -221,7 +225,7 @@ print(double.path)
 print(double.captures)
 ```
 
-A classe valida a representação, não a legalidade completa. Uma jogada com coordenadas dentro dos limites ainda pode ser proibida (por exemplo, deslocamento horizontal, destino ocupado, peça adversária ausente ou captura obrigatória ignorada). `Board` verifica a legalidade dos deslocamentos e capturas de peças comuns nesta versão; `Move` não altera o tabuleiro, realiza capturas nem promove peças.
+A classe valida a representação, não a legalidade completa. Uma jogada com coordenadas dentro dos limites ainda pode ser proibida (por exemplo, deslocamento horizontal, destino ocupado, peça adversária ausente ou captura obrigatória ignorada). `Board` verifica a legalidade dos deslocamentos e capturas de peças comuns e damas; `Move` não altera o tabuleiro, realiza capturas nem promove peças.
 
 ### `tests/test_move.py`
 
@@ -250,11 +254,12 @@ A matriz `_cells` tem oito listas independentes de oito elementos. Cada casa con
 | `get_piece(square)` | Valida e desempacota `(linha, coluna)`; retorna a peça original ou `None`. |
 | `place_piece(square, piece)` | Posiciona uma peça em casa escura vazia; rejeita coordenadas inválidas, objetos de outro tipo, casas ocupadas e a mesma instância repetida no tabuleiro. Não é uma jogada. |
 | `any(cell is piece for cell in line)` | Verifica se a identidade do objeto já aparece na linha; evita que uma peça ocupe duas casas. |
-| `simple_moves(color)` | Retorna uma lista de deslocamentos comuns das peças não promovidas da cor solicitada, sem modificar a matriz. |
-| `capture_moves(color)` | Lista sequências completas de captura de peças comuns, sem alterar o original. |
+| `_directions(piece)` | Retorna os sentidos de linha permitidos para a peça. |
+| `simple_moves(color)` | Retorna uma lista de deslocamentos comuns das peças e damas da cor solicitada, sem modificar a matriz. |
+| `capture_moves(color)` | Lista sequências completas de captura de peças comuns e damas, sem alterar o original. |
 | `_capture_sequences(path, captures)` | Explora recursivamente os saltos da mesma peça em cópias independentes. |
 | `legal_moves(color)` | Prioriza capturas; se não houver, lista movimentos comuns. |
-| `apply_move(move)` | Valida o turno completo, remove as peças capturadas e transfere a instância de `Piece` ao destino final. |
+| `apply_move(move)` | Valida o turno completo, remove as peças capturadas, transfere a instância de `Piece` ao destino final e promove quando aplicável. |
 | `count_pieces(color)` | Percorre a matriz e soma peças da cor solicitada, incluindo damas; rejeita cores inválidas. |
 | `copy()` | Cria um tabuleiro vazio e novas instâncias de cada peça, preservando cor, promoção e posição. |
 | `__str__()` | Converte a matriz em texto com coordenadas, `b`/`p` para peças comuns, `B`/`P` para damas e `.` para casas vazias. |
@@ -282,7 +287,7 @@ print(empty.get_piece((5, 0)).is_king)  # False
 print(clone.get_piece((5, 0)).is_king)  # True
 ```
 
-`place_piece()` é um método de preparação de cenários: não aplica regras de movimentação, promoção, turnos ou limite de material de uma partida real. O método `apply_move()` aplica deslocamentos e capturas. `simple_moves()` lista deslocamentos sem verificar captura obrigatória; `legal_moves()` integra a prioridade de captura e é a consulta apropriada para o turno. A arquitetura original continua válida como planejamento.
+`place_piece()` é um método de preparação de cenários: não aplica regras de movimentação, promoção, turnos ou limite de material de uma partida real. O método `apply_move()` aplica deslocamentos, capturas e promoção automática. `simple_moves()` lista deslocamentos sem verificar captura obrigatória; `legal_moves()` integra a prioridade de captura e é a consulta apropriada para o turno. A arquitetura original continua válida como planejamento.
 
 ### `tests/test_board.py`
 
@@ -290,14 +295,14 @@ print(clone.get_piece((5, 0)).is_king)  # True
 
 ### Movimentação comum — métodos de `Board` (introduzidos na etapa 2.4)
 
-O método `simple_moves(color)` separa a geração de opções da aplicação de uma jogada. Um movimento comum exige uma peça não promovida da cor solicitada, deslocamento diagonal de uma casa para frente, coordenadas dentro do tabuleiro e destino vazio.
+O método `simple_moves(color)` separa a geração de opções da aplicação de uma jogada. Na etapa 2.4, um movimento comum exigia uma peça não promovida, deslocamento diagonal de uma casa para frente, coordenadas dentro do tabuleiro e destino vazio. Na etapa 2.6, o mesmo método passa a aceitar damas, com deslocamento em ambas as direções.
 
 | Elemento | Explicação |
 |---|---|
 | `moves: list[Move] = []` | Lista que recebe as alternativas encontradas. |
-| `direction = -1 if color == "white" else 1` | Define o avanço: brancas sobem (linha diminui); pretas descem (linha aumenta). |
+| `for direction in self._directions(piece)` | Percorre os sentidos permitidos: brancas comuns sobem; pretas comuns descem; damas fazem ambos. |
 | `for row in range(8)` / `for col in range(8)` | Percorrem as 64 casas. |
-| `piece is None or piece.color != color or piece.is_king` | Ignora casas vazias, peças da outra cor e damas nesta etapa. |
+| `piece is None or piece.color != color` | Ignora casas vazias e peças da outra cor; as damas da cor solicitada são analisadas normalmente. |
 | `continue` | Passa à próxima repetição, evitando processar uma casa ou alternativa inválida. |
 | `for col_step in (-1, 1)` | Experimenta as diagonais esquerda e direita. |
 | `new_row = row + direction` / `new_col = col + col_step` | Calculam as coordenadas de chegada. |
@@ -311,9 +316,9 @@ O método `simple_moves(color)` separa a geração de opções da aplicação de
 | `self.get_piece(origin)` | Obtém a peça de origem; se estiver vazia, lança `ValueError`. |
 | `move not in self.legal_moves(piece.color)` | Reutiliza a lista de opções legais da cor da peça; a igualdade por conteúdo de Move valida o trajeto e as capturas. Na etapa 2.4, a consulta era `simple_moves()`. |
 | `self._cells[row][col] = None` | Libera a origem somente depois de validar a jogada. |
-| `self._cells[new_row][new_col] = piece` | Coloca a mesma instância da peça no destino, preservando cor e tipo. |
+| `self._cells[new_row][new_col] = piece` | Coloca a mesma instância da peça no destino, preservando a cor; a promoção pode alterar o tipo no final do turno. |
 
-Essa separação evita repetir as condições de movimento em dois métodos. A geração percorre 64 casas e verifica até duas alternativas para cada peça comum; não altera o tabuleiro. Uma jogada inválida lança `ValueError` antes de qualquer alteração. O método `apply_move()` não controla qual jogador está na vez: essa responsabilidade pertence à futura classe `Game`.
+Essa separação evita repetir as condições de movimento em dois métodos. A geração percorre 64 casas e verifica até duas alternativas para cada peça comum e quatro para cada dama; não altera o tabuleiro. Uma jogada inválida lança `ValueError` antes de qualquer alteração. O método `apply_move()` não controla qual jogador está na vez: essa responsabilidade pertence à futura classe `Game`.
 
 Exemplo de utilização:
 
@@ -339,11 +344,11 @@ Uma captura de peça comum exige uma peça adversária na diagonal imediatamente
 
 | Elemento | Explicação |
 |---|---|
-| `capture_moves(color)` | Valida a cor, percorre as 64 casas e inicia a exploração de cada peça comum daquela cor. |
+| `capture_moves(color)` | Valida a cor, percorre as 64 casas e inicia a exploração de cada peça daquela cor. |
 | `moves.extend(...)` | Acrescenta todas as jogadas encontradas para cada peça à lista geral. |
 | `_capture_sequences(path, captures)` | Método interno que busca as continuações da mesma peça no tabuleiro simulado. |
 | `path[-1]` | Recupera a posição atual, ou seja, a última chegada do trajeto. |
-| `direction = -1 if piece.color == "white" else 1` | Define a direção de avanço das peças comuns. |
+| `for direction in self._directions(piece)` | Define os sentidos de captura permitidos, incluindo recuo das damas. |
 | `middle = (row + direction, col + col_step)` | Calcula a casa intermediária, que deve conter uma peça adversária. |
 | `destination = (row + 2 * direction, col + 2 * col_step)` | Calcula o destino do salto, duas casas adiante. |
 | `0 <= new_row < 8 and 0 <= new_col < 8` | Garante que o destino e, por consequência, a casa intermediária estejam dentro da matriz. |
@@ -364,7 +369,7 @@ Uma captura de peça comum exige uma peça adversária na diagonal imediatamente
 
 **Fluxo:** gerar saltos possíveis → copiar o tabuleiro → simular um salto → procurar novas capturas na cópia → registrar apenas sequências completas → escolher uma jogada legal → aplicá-la ao original.
 
-A recursão termina porque cada salto remove uma peça adversária; com peças comuns, a linha também avança sempre em uma direção. A variante não exige captura máxima: se duas sequências completas tiverem comprimentos diferentes, ambas são legais. A obrigatoriedade vale para toda a cor, e a continuação de um turno vale para a mesma peça. Ao chegar à última linha, uma peça comum não tem novos saltos para frente; a promoção automática pertence à etapa 2.6. A geração de capturas tem custo dependente da quantidade de ramificações e usa cópias de 64 casas, solução escolhida pela simplicidade e isolamento dos estados.
+A recursão termina porque cada salto remove uma peça adversária; com peças comuns, a linha também avança sempre em uma direção. A variante não exige captura máxima: se duas sequências completas tiverem comprimentos diferentes, ambas são legais. A obrigatoriedade vale para toda a cor, e a continuação de um turno vale para a mesma peça. Ao chegar à última linha, uma peça comum não tem novos saltos para frente; desde a etapa 2.6, a promoção automática acontece depois de aplicar a sequência completa. Uma dama já promovida pode continuar saltando ao alcançar uma borda, se houver outra captura. A geração de capturas tem custo dependente da quantidade de ramificações e usa cópias de 64 casas, solução escolhida pela simplicidade e isolamento dos estados.
 
 Exemplo de utilização:
 
@@ -387,6 +392,45 @@ print(board.count_pieces("black"))  # 0
 
 `make_board(*pieces)` é uma função auxiliar que monta cenários vazios a partir de pares `(coordenada, cor)`; `*pieces` recebe uma quantidade variável de argumentos. `TestCapture(unittest.TestCase)` reúne 24 testes independentes. `assertEqual` verifica as sequências e contagens; `set()` permite comparar alternativas sem depender da ordem; `assertIs` verifica a identidade da peça transferida; `assertIn` verifica a presença de um movimento; `assertRaises` confirma que jogadas inválidas são rejeitadas. `subTest` identifica variantes de uma mesma regra. Os cenários estão detalhados na seção 9.
 
+### Promoção e movimentação das damas — métodos de `Board` (etapa 2.6)
+
+A classe `Piece` conserva a cor e o estado `is_king`. O tabuleiro decide quando promover e quais direções podem ser utilizadas. Não há uma nova classe de peça nem duplicação da lógica de captura.
+
+| Elemento | Explicação |
+|---|---|
+| `@staticmethod` | Define um método que não utiliza `self`, pois consulta somente a peça recebida. |
+| `_directions(piece: Piece) -> tuple[int, ...]` | Retorna uma tupla de incrementos de linha; o comprimento depende do tipo da peça. |
+| `if piece.is_king: return (-1, 1)` | Damas podem subir ou descer. |
+| `return (-1,) if piece.color == "white" else (1,)` | Peças comuns avançam em um único sentido. A vírgula cria uma tupla de um elemento. |
+| `for direction in self._directions(piece)` | Reutiliza os sentidos tanto em `simple_moves()` quanto em `_capture_sequences()`. |
+| `for col_step in (-1, 1)` | Combina cada sentido de linha com as duas colunas diagonais. |
+| `promotion_row = 0 if piece.color == "white" else 7` | Seleciona a linha final da cor. |
+| `if not piece.is_king and new_row == promotion_row` | Promove apenas a peça comum que chegou à sua linha final. |
+| `piece.promote()` | Altera o estado da mesma instância ao final de `apply_move()`, após validar a jogada. |
+
+A consulta de capturas não promove a peça durante os saltos simulados. Se uma peça comum chega à última linha, não existem mais saltos para frente e a recursão termina. A promoção só ocorre ao executar o turno. Uma dama já promovida, por outro lado, pode continuar capturando após chegar à borda, mudar de direção e retornar à origem. Como cada salto remove um adversário na cópia, nenhuma peça adversária é capturada duas vezes e a recursão termina. A aplicação libera a origem antes de posicionar a peça no destino, inclusive quando o destino final coincide com a origem.
+
+Exemplo de promoção e recuo:
+
+```python
+from aiquerque.board import Board
+from aiquerque.move import Move
+from aiquerque.piece import Piece
+
+board = Board(setup=False)
+board.place_piece((1, 2), Piece("white"))
+board.apply_move(Move(((1, 2), (0, 3))))
+print(board.get_piece((0, 3)).is_king)  # True
+board.apply_move(Move(((0, 3), (1, 2))))
+print(board.get_piece((1, 2)).is_king)  # True
+```
+
+O exemplo executa duas jogadas da mesma cor para demonstrar o modelo isolado; não representa turnos consecutivos de uma partida. `main()` demonstra esse cenário em um tabuleiro separado, após os exemplos anteriores. O UML planejado mantém as mesmas classes e os contratos públicos de `Board` e `Piece`.
+
+### `tests/test_king.py`
+
+`make_board(*pieces)` cria cenários vazios a partir de triplas `(casa, cor, is_king)`. `TestKing` reúne 21 testes independentes. `subTest` verifica as duas cores dentro do mesmo cenário; `assertIs` verifica a identidade da peça; `assertEqual` compara conjuntos de alternativas e contagens; `assertNotIn` confirma a ausência de alternativas ilegais; `assertRaises` confirma a rejeição de jogadas inválidas. Os testes de regressão das etapas 2.4 e 2.5 mantêm seus nomes e passam a verificar as novas regras: `test_king_movement_scope`, `test_king_capture_scope` e `test_last_row_ends_capture`.
+
 ## 6. Regras planejadas do jogo
 
 Variante didática de damas, não uma implementação integral das regras brasileiras oficiais:
@@ -399,7 +443,7 @@ Variante didática de damas, não uma implementação integral das regras brasil
 - O jogador sem peças ou sem movimentos legais perde.
 - Empate após três ocorrências do mesmo tabuleiro e jogador da vez (contadas entre turnos completos), ou 40 turnos individuais consecutivos sem captura nem promoção. Vitória tem precedência sobre empate.
 
-A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada na etapa 2.2; a configuração inicial do tabuleiro foi validada na etapa 2.3. A etapa 2.4 implementa deslocamentos comuns de peças não promovidas. `simple_moves()` lista apenas esses deslocamentos, sem considerar captura obrigatória. A etapa 2.5 acrescenta capturas simples e consecutivas, com prioridade obrigatória em `legal_moves()` e validação em `apply_move()`. A promoção automática, as jogadas de damas e a alternância de turnos não fazem parte deste incremento.
+A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada na etapa 2.2; a configuração inicial do tabuleiro foi validada na etapa 2.3. A etapa 2.4 implementa deslocamentos comuns de peças não promovidas. `simple_moves()` lista deslocamentos sem considerar captura obrigatória. A etapa 2.5 acrescenta capturas simples e consecutivas, com prioridade obrigatória em `legal_moves()` e validação em `apply_move()`. A etapa 2.6 integra a promoção automática e os deslocamentos e capturas das damas. O controle de turnos pertence à classe Game.
 
 ## 7. IA planejada
 
@@ -699,12 +743,54 @@ Brancas: 1 | Pretas: 0
 
 No cenário de captura dupla, tentar aplicar apenas `Move(((5, 0), (3, 2)), ((4, 1),))` antes de realizar a sequência completa produz `ValueError: Jogada inválida.` O tabuleiro não é alterado.
 
+**Validação local da etapa 2.5:** concluída.
+
+### Etapa 2.6 — promoção e movimentação das damas (v0.2.6)
+
+| Teste | Cenário e resultado esperado |
+|---|---|
+| `test_white_promotion` | A branca vira dama na linha zero, preservando a instância. |
+| `test_black_promotion` | A preta vira dama na linha sete. |
+| `test_no_early_promotion` | Avançar sem chegar à última linha conserva a peça comum. |
+| `test_white_capture_promotion` | Uma captura branca também pode promover a peça. |
+| `test_black_capture_promotion` | Uma captura preta também pode promover a peça. |
+| `test_promotion_ends_sequence` | A peça não continua como dama no turno em que foi promovida. |
+| `test_multiple_capture_promotion` | A promoção ocorre após todos os saltos de uma peça comum. |
+| `test_king_four_directions` | Damas de ambas as cores podem usar as quatro diagonais. |
+| `test_king_backward_move` | Uma dama branca recua e mantém seu estado de promoção. |
+| `test_king_edges` | No canto, a dama não atravessa as bordas da matriz. |
+| `test_king_occupied_destination` | Uma casa ocupada não é destino de movimento comum. |
+| `test_king_no_long_slide` | A variante não permite deslizar várias casas vazias. |
+| `test_king_backward_capture` | Damas das duas cores podem capturar para trás. |
+| `test_king_capture_four_directions` | Uma dama pode iniciar um salto em qualquer diagonal. |
+| `test_king_changes_direction` | Uma sequência pode alternar o sentido vertical entre saltos. |
+| `test_king_capture_cycle` | Uma dama pode voltar à origem sem recapturar adversários removidos. |
+| `test_king_capture_mandatory` | Uma captura de dama impede movimento comum de outra peça. |
+| `test_reject_incomplete_king_capture` | Uma dama deve concluir todos os saltos disponíveis da sequência. |
+| `test_generation_does_not_promote` | Consultar uma jogada de promoção não altera a peça real. |
+| `test_promotion_on_copy` | Promover numa simulação não promove a peça do tabuleiro original. |
+| `test_king_crosses_last_row` | Uma dama já promovida pode continuar capturando após chegar à borda. |
+
+Execução completa e isolada:
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest tests.test_king -v
+.\.venv\Scripts\python.exe -m unittest tests.test_king.TestKing.test_promotion_ends_sequence -v
+.\.venv\Scripts\python.exe -m unittest tests.test_king.TestKing.test_king_capture_cycle -v
+```
+
+Resultado interno em Python 3.13.5: **106 testes aprovados, zero falhas** (85 anteriores, com três testes adaptados às novas regras, e 21 novos). A suíte isolada passou com 21 testes. Consulte [o log da etapa 2.6](docs/testes-etapa02-06.txt).
+
+Trecho da demonstração: `Promovida: True`, seguido de `Dama apos recuar:`. O símbolo `B` identifica a dama branca no tabuleiro. A consulta de movimentos mantém o estado original; a aplicação de uma jogada inválida não modifica o tabuleiro.
+
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
 |---|---|---|
 | 01 — Definição e estrutura | 26/11/2026 | Concluída (v0.1.0). |
-| 02 — Corpo do sistema | 03/12/2026 | Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4) e capturas simples e consecutivas (v0.2.5). |
+| 02 — Corpo do sistema | 03/12/2026 | Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5) e promoção e movimentação das damas (v0.2.6). |
 | 03 — Cérebro do sistema | 10/12/2026 | Planejada: Minimax, Alfa-Beta e métricas. |
 | 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
 
