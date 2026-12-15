@@ -1,4 +1,4 @@
-"""Armazena o tabuleiro e implementa movimentos e capturas de peças comuns."""
+"""Armazena o tabuleiro e implementa movimentos, capturas e promoção de peças."""
 
 # Reutilizamos a representação e a validação de coordenadas de Move,
 # evitando repetir a mesma regra de limites em arquivos diferentes.
@@ -65,10 +65,18 @@ class Board:
 
         self._cells[row][col] = piece
 
+    @staticmethod
+    def _directions(piece: Piece) -> tuple[int, ...]:
+        """Retorna os sentidos de linha permitidos para a peça."""
+        # Damas podem subir e descer; peças comuns só avançam.
+        if piece.is_king:
+            return (-1, 1)
+        return (-1,) if piece.color == "white" else (1,)
+
     def simple_moves(self, color: str) -> list[Move]:
         """Lista deslocamentos comuns de uma cor, sem considerar capturas.
 
-        Somente peças comuns podem se deslocar nesta etapa. Para respeitar
+        Peças comuns avançam e damas avançam ou recuam. Para respeitar
         a captura obrigatória, consulte legal_moves() em vez deste método.
         A consulta não modifica o tabuleiro.
         """
@@ -77,30 +85,29 @@ class Board:
 
         moves: list[Move] = []
 
-        # As brancas sobem (linha diminui); as pretas descem (linha aumenta).
-        direction = -1 if color == "white" else 1
-
         # Percorremos todas as casas para encontrar as peças da cor pedida.
         for row in range(8):
             for col in range(8):
                 piece = self._cells[row][col]
-                if piece is None or piece.color != color or piece.is_king:
+                if piece is None or piece.color != color:
                     continue
 
-                # Uma peça comum pode avançar na diagonal esquerda ou direita.
-                for col_step in (-1, 1):
-                    new_row = row + direction
-                    new_col = col + col_step
+                # A mesma regra serve para peças comuns e damas.
+                # Para cada sentido de linha, examinamos as duas colunas.
+                for direction in self._directions(piece):
+                    for col_step in (-1, 1):
+                        new_row = row + direction
+                        new_col = col + col_step
 
-                    # Verificamos os limites ANTES de acessar a matriz.
-                    # Isso também impede índices negativos de voltar ao fim.
-                    if not (0 <= new_row < 8 and 0 <= new_col < 8):
-                        continue
+                        # Verificamos os limites ANTES de acessar a matriz.
+                        # Isso também impede índices negativos de voltar ao fim.
+                        if not (0 <= new_row < 8 and 0 <= new_col < 8):
+                            continue
 
-                    # A casa precisa estar vazia. Um passo diagonal a partir
-                    # de uma casa escura sempre termina em outra casa escura.
-                    if self._cells[new_row][new_col] is None:
-                        moves.append(Move(((row, col), (new_row, new_col))))
+                        # A casa precisa estar vazia. Um passo diagonal a partir
+                        # de uma casa escura sempre termina em outra casa escura.
+                        if self._cells[new_row][new_col] is None:
+                            moves.append(Move(((row, col), (new_row, new_col))))
 
         return moves
 
@@ -110,12 +117,12 @@ class Board:
             raise ValueError("A cor deve ser 'white' ou 'black'.")
 
         moves: list[Move] = []
-        # Procuramos capturas em todas as peças comuns da cor, não apenas
+        # Procuramos capturas em todas as peças da cor, não apenas
         # na peça selecionada. Isso permite exigir a captura no turno inteiro.
         for row in range(8):
             for col in range(8):
                 piece = self._cells[row][col]
-                if piece is None or piece.color != color or piece.is_king:
+                if piece is None or piece.color != color:
                     continue
                 # O caminho começa na origem, sem peças capturadas.
                 moves.extend(self._capture_sequences(((row, col),), ()))
@@ -131,44 +138,47 @@ class Board:
         """
         row, col = path[-1]
         piece = self._cells[row][col]
-        # Peças comuns só capturam para frente nesta variante.
-        direction = -1 if piece.color == "white" else 1
         sequences: list[Move] = []
 
-        for col_step in (-1, 1):
-            # A peça adversária fica a uma casa; a chegada, a duas.
-            middle = (row + direction, col + col_step)
-            destination = (row + 2 * direction, col + 2 * col_step)
-            new_row, new_col = destination
+        # Damas podem mudar de direção entre saltos. A retirada de cada
+        # adversário na cópia impede capturar a mesma peça novamente.
+        for direction in self._directions(piece):
+            for col_step in (-1, 1):
+                # A peça adversária fica a uma casa; a chegada, a duas.
+                middle = (row + direction, col + col_step)
+                destination = (row + 2 * direction, col + 2 * col_step)
+                new_row, new_col = destination
 
-            # Se a chegada está dentro do tabuleiro, o ponto intermediário
-            # também está. A verificação impede índices negativos.
-            if not (0 <= new_row < 8 and 0 <= new_col < 8):
-                continue
-            enemy = self.get_piece(middle)
-            if enemy is None or enemy.color == piece.color:
-                continue
-            if self.get_piece(destination) is not None:
-                continue
+                # Se a chegada está dentro do tabuleiro, o ponto intermediário
+                # também está. A verificação impede índices negativos.
+                if not (0 <= new_row < 8 and 0 <= new_col < 8):
+                    continue
+                enemy = self.get_piece(middle)
+                if enemy is None or enemy.color == piece.color:
+                    continue
+                if self.get_piece(destination) is not None:
+                    continue
 
-            # Cada ramo recebe uma cópia independente. Retiramos a peça
-            # capturada nela, sem alterar o tabuleiro real nem outros ramos.
-            clone = self.copy()
-            moving_piece = clone._cells[row][col]
-            clone._cells[row][col] = None
-            mid_row, mid_col = middle
-            clone._cells[mid_row][mid_col] = None
-            clone._cells[new_row][new_col] = moving_piece
+                # Cada ramo recebe uma cópia independente. Retiramos a peça
+                # capturada nela, sem alterar o tabuleiro real nem outros ramos.
+                clone = self.copy()
+                moving_piece = clone._cells[row][col]
+                clone._cells[row][col] = None
+                mid_row, mid_col = middle
+                clone._cells[mid_row][mid_col] = None
+                clone._cells[new_row][new_col] = moving_piece
 
-            # A chamada recursiva procura o próximo salto da MESMA peça.
-            # As tuplas são imutáveis: concatená-las cria novos trajetos.
-            sequences.extend(clone._capture_sequences(
-                path + (destination,), captures + (middle,)
-            ))
+                # A chamada recursiva procura o próximo salto da MESMA peça.
+                # As tuplas são imutáveis: concatená-las cria novos trajetos.
+                sequences.extend(clone._capture_sequences(
+                    path + (destination,), captures + (middle,)
+                ))
 
         # Caso-base: sem continuação, o turno termina. Não registramos
         # um caminho sem captura. Uma peça que chega à última linha também
         # não tem saltos para frente, então sua sequência termina aqui.
+        # Não promovemos durante a simulação de saltos: a promoção acontece
+        # apenas na aplicação do turno completo, impedindo continuar como dama.
         if not sequences and captures:
             return [Move(path, captures)]
         return sequences
@@ -185,8 +195,8 @@ class Board:
     def apply_move(self, move: Move) -> None:
         """Valida e aplica um turno completo, comum ou de captura.
 
-        Nesta etapa, ainda não promove peças automaticamente. Game será
-        responsável por controlar o jogador da vez.
+        Promove a peça ao final da jogada, se alcançar sua última linha.
+        Game será responsável por controlar o jogador da vez.
         """
         if not isinstance(move, Move):
             raise ValueError("Informe um objeto Move.")
@@ -213,6 +223,12 @@ class Board:
         # Transfere a mesma instância para o destino final.
         new_row, new_col = destination
         self._cells[new_row][new_col] = piece
+
+        # Cada cor tem sua própria linha de promoção. A peça só se torna
+        # dama depois de executar todos os saltos do turno validado.
+        promotion_row = 0 if piece.color == "white" else 7
+        if not piece.is_king and new_row == promotion_row:
+            piece.promote()
 
     def count_pieces(self, color: str) -> int:
         """Conta peças comuns e damas da cor informada."""

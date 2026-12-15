@@ -1,4 +1,4 @@
-"""Ponto de entrada do AIquerque: demonstra movimentos comuns e capturas consecutivas."""
+"""Ponto de entrada do AIquerque: demonstra movimentos, capturas e promoção."""
 
 # Importamos a versão centralizada e a classe que representa o tabuleiro.
 from aiquerque import __version__
@@ -8,7 +8,7 @@ from aiquerque.piece import Piece
 
 
 def main():
-    """Exibe o tabuleiro inicial, um deslocamento e uma captura dupla."""
+    """Exibe movimentos, captura dupla e promoção de uma peça."""
     print(f"AIquerque - v{__version__}")
     print("Ambiente configurado com sucesso!")
 
@@ -49,6 +49,19 @@ def main():
     print("Tabuleiro apos a captura:")
     print(scenario)
     print(f"Brancas: {scenario.count_pieces('white')} | Pretas: {scenario.count_pieces('black')}")
+
+
+    # Um cenário separado demonstra a promoção e o recuo de uma dama.
+    promotion = Board(setup=False)
+    promotion.place_piece((1, 2), Piece("white"))
+    promotion.apply_move(Move(((1, 2), (0, 3))))
+    print("\nCenario de promocao:")
+    print(promotion)
+    print(f"Promovida: {promotion.get_piece((0, 3)).is_king}")
+    # A peça branca pode agora descer, algo proibido antes da promoção.
+    promotion.apply_move(Move(((0, 3), (1, 2))))
+    print("Dama apos recuar:")
+    print(promotion)
 
 
 # A demonstração só ocorre ao executar o arquivo diretamente.
