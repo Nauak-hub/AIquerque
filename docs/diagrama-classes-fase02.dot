@@ -1,0 +1,24 @@
+digraph fase02 {
+  graph [rankdir=TB, bgcolor="white", pad=0.35, nodesep=0.5, ranksep=0.7, label="AIquerque — Fase 02 | Modelo implementado v0.2.10", labelloc=t, fontsize=20, fontname="DejaVu Sans", splines=polyline];
+  node [shape=record, style=filled, fillcolor="#f5f7f6", color="#45645a", fontname="DejaVu Sans", fontsize=11, margin="0.16,0.10"];
+  edge [color="#52635d", fontname="DejaVu Sans", fontsize=10, arrowsize=0.8];
+  Main [label="{main.py «módulo»|+ main(argv)\l+ demo()\l}"];
+  Terminal [label="{terminal.py «módulo»|+ run_match(game)\l}"];
+  Game [label="{Game|- _board: Board\l- _players: tuple\l- _current_index: int\l- _turn_count: int\l- _quiet_turns: int\l- _position_counts: dict\l|+ board\l+ current_player\l+ turn_count\l+ quiet_turns\l+ legal_moves()\l+ play_turn(move)\l+ result()\l- _position_key()\l}"];
+  Board [label="{Board|- _cells: list\l+ cells\l|+ get_piece(square)\l+ place_piece(square, piece)\l+ count_pieces(color)\l+ simple_moves(color)\l+ capture_moves(color)\l+ legal_moves(color)\l+ apply_move(move)\l+ copy()\l+ __str__()\l- _directions(piece)\l- _capture_sequences(path, captures)\l}"];
+  Player [label="{Player «abstrata»|- _color: str\l+ color\l|+ choose_move(board) «abstrato»\l}"];
+  HumanPlayer [label="{HumanPlayer|+ choose_move(board)\l}"];
+  Piece [label="{Piece|- _color: str\l- _is_king: bool\l+ color\l+ is_king\l|+ promote()\l}"];
+  Move [label="{Move «dataclass imutável»|+ path: tuple\l+ captures: tuple\l|+ __post_init__()\l}"];
+  Main -> Terminal [style=dashed]; Main -> Game [style=dashed,label="demo"];
+  Terminal -> Game [style=dashed];
+  Game -> Board [label="1"];
+  Game -> Player [label="2"];
+  Game -> Move [style=dashed];
+  Board -> Piece [dir=both,arrowtail=diamond,arrowhead=none,label="0..32"];
+  Board -> Move [style=dashed];
+  Player -> Board [style=dashed];
+  Player -> Move [style=dashed];
+  Player -> HumanPlayer [dir=back,arrowtail=empty,arrowhead=none];
+  {rank=same; Piece; Move;}
+}

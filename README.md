@@ -2,7 +2,7 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.2.9 — Fase 02, etapa 2.9: partida funcional pelo terminal  
+**Versão:** v0.2.10 — Fase 02: validação integrada do corpo do sistema  
 **Integrante:** Kauan Gutierrez Santos Estacio  
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
@@ -11,7 +11,7 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária. A etapa 2.10 consolida o núcleo com testes integrados, partidas reproduzíveis e um diagrama atualizado da arquitetura implementada.
 
 ## 2. Fundamentação e tecnologias
 
@@ -40,6 +40,9 @@ AIquerque/
 │   ├── definicao-projeto.docx
 │   ├── diagrama-classes.puml
 │   ├── diagrama-classes.png
+│   ├── diagrama-classes-fase02.puml
+│   ├── diagrama-classes-fase02.dot
+│   ├── diagrama-classes-fase02.png
 │   ├── testes-fase01.txt
 │   ├── testes-etapa02-01.txt
 │   ├── testes-etapa02-02.txt
@@ -49,7 +52,8 @@ AIquerque/
 │   ├── testes-etapa02-06.txt
 │   ├── testes-etapa02-07.txt
 │   ├── testes-etapa02-08.txt
-│   └── testes-etapa02-09.txt
+│   ├── testes-etapa02-09.txt
+│   └── testes-etapa02-10.txt
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
@@ -62,7 +66,8 @@ AIquerque/
 │   ├── test_player.py
 │   ├── test_game.py
 │   ├── test_result.py
-│   └── test_terminal.py
+│   ├── test_terminal.py
+│   └── test_phase02.py
 ├── main.py
 ├── README.md
 ├── requirements.txt
@@ -84,6 +89,9 @@ AIquerque/
 | `docs/definicao-projeto.docx` | Versão editável do documento. |
 | `docs/diagrama-classes.puml` | Fonte textual editável do UML planejado. |
 | `docs/diagrama-classes.png` | Visualização do UML, sem precisar instalar PlantUML. |
+| `docs/diagrama-classes-fase02.puml` | UML das classes e módulos implementados na Fase 02. |
+| `docs/diagrama-classes-fase02.dot` | Fonte Graphviz da visualização atualizada. |
+| `docs/diagrama-classes-fase02.png` | Diagrama renderizado da arquitetura implementada. |
 | `docs/testes-fase01.txt` | Log da execução interna da estrutura inicial. |
 | `docs/testes-etapa02-01.txt` | Evidência da inicialização, dos testes e da promoção na v0.2.1. |
 | `docs/testes-etapa02-02.txt` | Evidência dos testes de regressão e dos testes de Move na v0.2.2. |
@@ -94,6 +102,7 @@ AIquerque/
 | `docs/testes-etapa02-07.txt` | Evidências dos testes de jogadores, turnos e regressão. |
 | `docs/testes-etapa02-08.txt` | Evidências de vitória, bloqueio, repetição, limite de turnos e regressão. |
 | `docs/testes-etapa02-09.txt` | Evidência dos testes de integração e de uma partida completa por entrada padrão. |
+| `docs/testes-etapa02-10.txt` | Logs da regressão, execução real do terminal e métricas de 28 partidas reproduzíveis. |
 | `tests/` | Testes automatizados separados do código principal. |
 | `tests/__init__.py` | Identifica o pacote de testes. |
 | `tests/test_startup.py` | Valida versão e mensagem de inicialização. |
@@ -107,12 +116,13 @@ AIquerque/
 | `tests/test_game.py` | Valida composição, polimorfismo, alternância e rejeição de jogadas inválidas. |
 | `tests/test_result.py` | Valida resultados, histórico de posições, contagem de turnos sem captura/promoção e bloqueio após encerramento. |
 | `tests/test_terminal.py` | Valida a partida interativa, entradas, encerramento e modos de execução. |
+| `tests/test_phase02.py` | Valida invariantes em partidas completas e testa o programa em processos independentes. |
 | `main.py` | Seleciona a partida interativa ou as demonstrações anteriores. |
 | `README.md` | Manual cumulativo do projeto. |
 | `requirements.txt` | Dependências externas; atualmente apenas comentários. |
 | `.gitignore` | Impede publicar ambiente virtual, caches e arquivos locais. |
 
-## 4. Arquitetura planejada
+## 4. Arquitetura planejada e implementada
 
 ![Diagrama de classes planejado](docs/diagrama-classes.png)
 
@@ -132,11 +142,19 @@ O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão
 
 A composição do tabuleiro e a associação de Game com dois jogadores estão implementadas. HumanPlayer herda Player e implementa `choose_move(board)`. Game aceita qualquer subclasse concreta de Player com a cor correta, permitindo polimorfismo. O UML original permanece como visão planejada da arquitetura; os detalhes atuais estão na seção 5. O módulo funcional `terminal.py` integra `Game` e os jogadores sem adicionar classes ao modelo de regras. A interface de terminal é separada do núcleo, assim como será a futura interface gráfica.
 
+### Arquitetura implementada — Fase 02
+
+![Diagrama da Fase 02](docs/diagrama-classes-fase02.png)
+
+O novo UML registra as seis classes implementadas (`Piece`, `Move`, `Board`, `Player`, `HumanPlayer`, `Game`) e os módulos `main.py` e `terminal.py`, sem incluir classes futuras como se já existissem. O diagrama original da Fase 01 permanece como planejamento. A multiplicidade 0..32 representa a capacidade das casas escuras de Board em cenários artificiais; partidas normais começam com 24 peças. Game mantém referências ao tabuleiro e aos dois jogadores, inclusive quando fornecidos externamente. Os sinais + e - indicam membros públicos e internos por convenção.
+
+A imagem foi renderizada com Graphviz a partir de `docs/diagrama-classes-fase02.dot`; a fonte PlantUML equivalente está em `docs/diagrama-classes-fase02.puml`. Essas ferramentas não são dependências do jogo.
+
 ## 5. Explicação do código atual
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.2.9"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`. A docstring explica a finalidade do pacote.
+`__version__ = "0.2.10"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`; na etapa 2.9, `0.2.9`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
@@ -159,7 +177,7 @@ A composição do tabuleiro e a associação de Game com dois jogadores estão i
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.2.9`; a expectativa acompanha a versão de cada incremento.
+- `test_version()`: compara a versão com `0.2.10`; a expectativa acompanha a versão de cada incremento.
 - `test_main_output()`: executa `main(["--demo"])` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e os cenários de captura consecutiva, promoção, alternância de turnos e resultados.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
@@ -602,6 +620,25 @@ O resultado é verificado antes de cada escolha, portanto a posição final é e
 ### `tests/test_terminal.py`
 
 `make_game(*pieces)` monta cenários personalizados a partir de triplas `(casa, cor, is_king)`. `TestTerminal(unittest.TestCase)` reúne 15 testes. `run_input(game, answers)` utiliza `patch("builtins.input", side_effect=answers)`, `StringIO` e `redirect_stdout` para simular escolhas, guardar a saída e contar quantas leituras foram solicitadas. `assertIn` verifica mensagens, `assertEqual` compara o estado real, `assertIsNone` valida interrupções e `assert_not_called`/`assert_called_once_with` verificam o despacho do modo de execução. O teste de partida completa escolhe sempre a primeira alternativa a partir das 24 peças iniciais, sem substituir as regras de Game ou Board. Os cenários estão na seção 9.
+
+### `tests/test_phase02.py` — validação integrada (etapa 2.10)
+
+O módulo não altera as regras nem implementa inteligência artificial. Ele executa partidas com escolhas de primeira, última ou alternativa sorteada e verifica propriedades que precisam permanecer verdadeiras a cada turno.
+
+| Elemento | Explicação |
+|---|---|
+| `random.Random(seed)` | Gerador local com semente explícita para reproduzir as escolhas. |
+| `simulate_match(test, white_mode, black_mode, seed)` | Cria Game, escolhe alternativas legais, verifica invariantes e retorna um dicionário com resultado, turnos, capturas, promoções e material final. |
+| `seen` | Dicionário independente de ocorrências, usando o texto do tabuleiro e a cor da vez como chave. |
+| `quiet`, `captures`, `promotions` | Contadores independentes de turnos sem progresso, peças capturadas e promoções. |
+| `clone = game.board.copy()` | Simula a mesma jogada sem alterar a partida original e compara os estados resultantes. |
+| `id(cell)` / `set()` | Confere que nenhuma instância ocupa duas casas e que não há capturas duplicadas. |
+| `range(1200)` | Limite de segurança para o teste detectar eventual não encerramento; não modifica as regras de Game. |
+| `TestPhase02` / `subTest` | Agrupa seis testes e identifica a combinação ou semente em caso de falha. |
+| `run_cli(args, answers)` | Executa main.py em outro processo usando o mesmo Python (`sys.executable`), com entradas e saídas capturadas, diretório definido por `Path` e limite de 15 segundos. |
+| `subprocess.run()` | Retorna código de saída, stdout e stderr, permitindo verificar a execução real, além das chamadas diretas às classes. |
+
+A comparação de estados e contadores verifica integração, não prova formalmente que todos os estados possíveis do jogo foram explorados. Os testes específicos das etapas anteriores continuam responsáveis pela cobertura das regras individuais.
 
 ## 6. Regras do jogo
 
@@ -1112,12 +1149,48 @@ Os 161 testes anteriores foram preservados, com atualização da versão e do ar
 
 Uma execução adicional do programa como processo independente, alimentando a entrada padrão com a opção `1` repetidamente, encerrou com vitória das pretas em 44 turnos, 0 peças brancas e 8 pretas, código de saída 0 e sem mensagens de erro. Trata-se de uma demonstração determinística da integração, não de uma estratégia inteligente. Para testar manualmente, execute `main.py`, escolha `1` nas duas primeiras vezes, confirme a alternância branca → preta → branca e digite `q`. Para uma partida completa, continue escolhendo opções até o resultado ser exibido.
 
+### Etapa 2.10 — validação completa da Fase 02 (v0.2.10)
+
+| Teste | Cenário e resultado esperado |
+|---|---|
+| `test_fixed_choice_matches` | Quatro combinações entre escolher a primeira ou a última alternativa legal terminam respeitando os invariantes. |
+| `test_seeded_random_matches` | 24 partidas com sementes de 0 a 23 terminam respeitando os invariantes. |
+| `test_reproducible_match` | Duas execuções com semente 7 produzem as mesmas métricas. |
+| `test_cli_complete_match` | Processo real termina com vitória preta em 44 turnos, 0 brancas e 8 pretas, sem erro. |
+| `test_cli_invalid_input_and_quit` | Entradas inválidas e q não executam turno nem atribuem resultado. |
+| `test_cli_demo` | Processo real executa --demo sem solicitar entradas. |
+
+Resultado interno (Python 3.13.5): **182 testes aprovados, zero falhas** (176 anteriores + 6 novos). As 28 partidas de referência (4 combinações fixas + 24 sorteadas, sem contar repetições adicionais) apresentaram:
+
+| Métrica | Resultado |
+|---|---:|
+| Partidas encerradas | 28 |
+| Vitórias brancas | 7 |
+| Vitórias pretas | 18 |
+| Empates | 3 |
+| Turnos completos | 2.037 |
+| Menor / maior duração | 38 / 141 turnos |
+| Peças capturadas | 536 |
+| Promoções | 90 |
+
+Essas escolhas servem apenas para exercitar cenários do jogo. As proporções de resultados não medem a força de uma IA nem demonstram vantagem intrínseca de uma cor. As verificações por turno incluem alternância, contagem de material, captura obrigatória, promoção, isolamento de cópias, casas escuras, histórico de repetição e contador sem progresso. Consulte [o log da etapa 2.10](docs/testes-etapa02-10.txt), que inclui os resultados individuais das partidas.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest tests.test_phase02 -v
+.\.venv\Scripts\python.exe -m unittest tests.test_phase02.TestPhase02.test_seeded_random_matches -v
+.\.venv\Scripts\python.exe main.py --demo
+.\.venv\Scripts\python.exe main.py
+```
+
+O núcleo das regras e o terminal foram preservados. A versão atual continua sendo um jogo Humano × Humano, sem Minimax implementado. A validação integrada estabelece uma base de regressão para o desenvolvimento do agente computacional.
+
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
 |---|---|---|
 | 01 — Definição e estrutura | 26/11/2026 | Concluída (v0.1.0). |
-| 02 — Corpo do sistema | 03/12/2026 | Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) resultados da partida (v0.2.8) e partida interativa pelo terminal (v0.2.9). |
+| 02 — Corpo do sistema | 03/12/2026 | Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) resultados da partida (v0.2.8) e partida interativa pelo terminal (v0.2.9); validação integrada e UML implementado (v0.2.10). |
 | 03 — Cérebro do sistema | 10/12/2026 | Planejada: Minimax, Alfa-Beta e métricas. |
 | 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
 
