@@ -1,14 +1,15 @@
-"""Ponto de entrada do AIquerque: demonstra movimentos, capturas e promoção."""
+"""Ponto de entrada do AIquerque: demonstra movimentos, capturas, promoção e turnos."""
 
 # Importamos a versão centralizada e a classe que representa o tabuleiro.
 from aiquerque import __version__
 from aiquerque.board import Board
 from aiquerque.move import Move
 from aiquerque.piece import Piece
+from aiquerque.game import Game
 
 
 def main():
-    """Exibe movimentos, captura dupla e promoção de uma peça."""
+    """Exibe movimentos, capturas, promoção e alternância dos jogadores."""
     print(f"AIquerque - v{__version__}")
     print("Ambiente configurado com sucesso!")
 
@@ -62,6 +63,18 @@ def main():
     promotion.apply_move(Move(((0, 3), (1, 2))))
     print("Dama apos recuar:")
     print(promotion)
+
+
+    # Game coordena uma partida separada, sem pedir entrada ao usuário.
+    # Cada jogada válida passa a vez ao outro jogador.
+    game = Game()
+    print("\nCenario de turnos:")
+    print(f"Jogador da vez: {game.current_player.color}")
+    game.play_turn(Move(((5, 0), (4, 1))))
+    print(f"Jogador da vez: {game.current_player.color}")
+    game.play_turn(Move(((2, 1), (3, 0))))
+    print(f"Jogador da vez: {game.current_player.color}")
+    print(f"Turnos completos: {game.turn_count}")
 
 
 # A demonstração só ocorre ao executar o arquivo diretamente.
