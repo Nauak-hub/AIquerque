@@ -2,7 +2,7 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.2.2 — Fase 02, etapa 2.2: representação das jogadas  
+**Versão:** v0.2.3 — Fase 02, etapa 2.3: estrutura do tabuleiro  
 **Integrante:** Kauan Gutierrez Santos Estacio  
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
@@ -11,7 +11,7 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece` e jogadas completas pela classe `Move`; ainda não existe tabuleiro funcional nem IA.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro inicial é exibido no terminal; movimentação, capturas e IA ainda não foram implementadas.
 
 ## 2. Fundamentação e tecnologias
 
@@ -30,7 +30,8 @@ AIquerque/
 ├── aiquerque/
 │   ├── __init__.py
 │   ├── piece.py
-│   └── move.py
+│   ├── move.py
+│   └── board.py
 ├── docs/
 │   ├── definicao-projeto.pdf
 │   ├── definicao-projeto.docx
@@ -38,12 +39,14 @@ AIquerque/
 │   ├── diagrama-classes.png
 │   ├── testes-fase01.txt
 │   ├── testes-etapa02-01.txt
-│   └── testes-etapa02-02.txt
+│   ├── testes-etapa02-02.txt
+│   └── testes-etapa02-03.txt
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
 │   ├── test_piece.py
-│   └── test_move.py
+│   ├── test_move.py
+│   └── test_board.py
 ├── main.py
 ├── README.md
 ├── requirements.txt
@@ -56,6 +59,7 @@ AIquerque/
 | `aiquerque/__init__.py` | Identifica o pacote e centraliza sua versão. |
 | `aiquerque/piece.py` | Representa a cor, o tipo e a promoção de uma peça. |
 | `aiquerque/move.py` | Representa o caminho e as capturas de um turno completo. |
+| `aiquerque/board.py` | Armazena, consulta, copia e exibe o tabuleiro. |
 | `docs/` | Documentação, UML e evidências de testes. |
 | `docs/definicao-projeto.pdf` | Documento exigido na primeira entrega. |
 | `docs/definicao-projeto.docx` | Versão editável do documento. |
@@ -64,11 +68,13 @@ AIquerque/
 | `docs/testes-fase01.txt` | Log da execução interna da estrutura inicial. |
 | `docs/testes-etapa02-01.txt` | Evidência da inicialização, dos testes e da promoção na v0.2.1. |
 | `docs/testes-etapa02-02.txt` | Evidência dos testes de regressão e dos testes de Move na v0.2.2. |
+| `docs/testes-etapa02-03.txt` | Evidências de execução do tabuleiro, testes e cópia. |
 | `tests/` | Testes automatizados separados do código principal. |
 | `tests/__init__.py` | Identifica o pacote de testes. |
 | `tests/test_startup.py` | Valida versão e mensagem de inicialização. |
 | `tests/test_piece.py` | Testa a criação, a validação, o encapsulamento e a promoção das peças. |
 | `tests/test_move.py` | Valida a estrutura das jogadas, as coordenadas e a imutabilidade. |
+| `tests/test_board.py` | Testa as 64 casas, posicionamento, consultas, contagens, cópias e representação textual. |
 | `main.py` | Ponto de entrada do programa. |
 | `README.md` | Manual cumulativo do projeto. |
 | `requirements.txt` | Dependências externas; atualmente apenas comentários. |
@@ -78,13 +84,13 @@ AIquerque/
 
 ![Diagrama de classes planejado](docs/diagrama-classes.png)
 
-O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão implementadas; as demais classes continuam planejadas. Os atributos públicos e a operação `promote()` coincidem com o UML original, que permanece válido. `Move` contém `path` e `captures`, conforme o diagrama.
+O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão implementadas; `Board` está parcialmente implementada (estado, composição e cópia); as demais classes continuam planejadas. Os atributos públicos e a operação `promote()` coincidem com o UML original, que permanece válido. `Move` contém `path` e `captures`, conforme o diagrama.
 
 | Classe | Responsabilidade |
 |---|---|
 | `Piece` | Cor, tipo e promoção da peça (implementada). |
 | `Move` | Trajeto completo do turno e casas das peças capturadas (implementada). |
-| `Board` | Estado das casas, movimentos legais, aplicação e cópia. |
+| `Board` | Estado das casas e cópia (implementados); movimentos legais e aplicação (planejados). |
 | `Game` | Turnos, resultado e controle da partida. |
 | `Player` | Contrato de escolha de jogadas. |
 | `HumanPlayer` | Jogadas fornecidas pelo usuário. |
@@ -92,18 +98,20 @@ O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão
 | `Minimax` | Busca competitiva e avaliação do tabuleiro. |
 | `GameUI` | Interface gráfica, independente do núcleo de regras. |
 
-A composição do tabuleiro, a herança de Player e a separação entre jogo, IA e interface serão implementadas nas fases seguintes. O diagrama será revisto quando o código evoluir.
+A composição do tabuleiro já existe. A herança de Player e a separação entre jogo, IA e interface serão implementadas nas fases seguintes. O diagrama será revisto quando o código evoluir.
 
 ## 5. Explicação do código atual
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.2.2"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`. A docstring explica a finalidade do pacote.
+`__version__ = "0.2.3"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
 - `from aiquerque import __version__`: importa a versão, evitando duplicação.
-- `main()`: exibe o nome, a versão e a mensagem de sucesso. Não recebe parâmetros e não retorna um valor explícito (retorna `None`).
+- `from aiquerque.board import Board`: importa a classe do tabuleiro.
+- `main()`: exibe o nome, a versão e a mensagem de sucesso; cria um `Board()`, imprime o tabuleiro, a legenda e a contagem de peças de cada cor. Não recebe parâmetros e retorna `None`.
+- `print(board)`: chama `Board.__str__()` para transformar o objeto em texto.
 - `print()`: escreve mensagens no terminal; a f-string insere o valor da versão.
 - `if __name__ == "__main__"`: só chama `main()` na execução direta, evitando efeitos colaterais quando os testes importam a função.
 
@@ -113,13 +121,13 @@ A composição do tabuleiro, a herança de Player e a separação entre jogo, IA
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.2.2`; a expectativa acompanha a versão de cada incremento.
-- `test_main_output()`: executa `main()` dentro do redirecionamento e compara a saída completa com as duas linhas esperadas.
+- `test_version()`: compara a versão com `0.2.3`; a expectativa acompanha a versão de cada incremento.
+- `test_main_output()`: executa `main()` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro e as contagens.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
 ### `aiquerque/piece.py` — classe `Piece`
 
-A classe representa uma peça individual. A posição da peça será responsabilidade de `Board`, evitando duplicar coordenadas. Não há regras de movimento neste arquivo.
+A classe representa uma peça individual. A posição da peça é responsabilidade de `Board`, evitando duplicar coordenadas. Não há regras de movimento neste arquivo.
 
 | Elemento | Explicação |
 |---|---|
@@ -136,7 +144,7 @@ A classe representa uma peça individual. A posição da peça será responsabil
 | `promote()` | Altera `_is_king` para `True`, sem modificar a cor; não retorna valor explícito. |
 | `: str`, `: bool`, `-> None` | Anotações de tipos que documentam parâmetros e retornos; as validações são feitas pelo código. |
 
-A promoção é idempotente: chamar `promote()` novamente não altera uma peça já promovida. A classe não verifica a linha do tabuleiro: esse controle será feito por `Board`. Os sublinhados indicam uso interno por convenção em Python; as propriedades protegem a interface pública, não tornam os atributos internos inacessíveis.
+A promoção é idempotente: chamar `promote()` novamente não altera uma peça já promovida. A classe não verifica a linha do tabuleiro: esse controle será implementado em `Board` nas próximas etapas. Os sublinhados indicam uso interno por convenção em Python; as propriedades protegem a interface pública, não tornam os atributos internos inacessíveis.
 
 Exemplo de utilização:
 
@@ -215,6 +223,56 @@ A classe valida a representação, não a legalidade completa. Uma jogada com co
 
 Os cenários individuais estão descritos na seção 9.
 
+### `aiquerque/board.py` — classe `Board`
+
+A matriz `_cells` tem oito listas independentes de oito elementos. Cada casa contém `None` (vazia) ou uma instância de `Piece`. O tabuleiro é responsável pelas posições; a peça mantém a cor e seu estado de promoção.
+
+| Elemento | Explicação |
+|---|---|
+| `from .move import Square, _validate_square` | Reutiliza o tipo de coordenada e a função de validação interna do pacote, evitando duplicar as regras de formato e limites. |
+| `from .piece import Piece` | Permite criar e consultar objetos que representam as peças. |
+| `__init__(setup=True)` | Cria 64 casas vazias; se `setup` for verdadeiro, posiciona as 24 peças comuns. Rejeita valores não booleanos. |
+| `[None for _ in range(8)]` | Cria uma linha com oito casas vazias; a compreensão externa cria oito linhas independentes. `_` indica uma variável de repetição não utilizada. |
+| `(row + col) % 2 == 1` | Identifica casas escuras pelo resto ímpar da soma das coordenadas. |
+| `row < 3` / `row > 4` | Coloca pretas nas linhas 0 a 2 e brancas nas linhas 5 a 7. |
+| `_cells` | Matriz interna de objetos `Piece` ou `None`. O sublinhado indica uso interno por convenção. |
+| `cells` | Propriedade de leitura que converte linhas e matriz em tuplas, impedindo substituir casas por essa interface. É uma visão superficial: as peças continuam mutáveis. |
+| `get_piece(square)` | Valida e desempacota `(linha, coluna)`; retorna a peça original ou `None`. |
+| `place_piece(square, piece)` | Posiciona uma peça em casa escura vazia; rejeita coordenadas inválidas, objetos de outro tipo, casas ocupadas e a mesma instância repetida no tabuleiro. Não é uma jogada. |
+| `any(cell is piece for cell in line)` | Verifica se a identidade do objeto já aparece na linha; evita que uma peça ocupe duas casas. |
+| `count_pieces(color)` | Percorre a matriz e soma peças da cor solicitada, incluindo damas; rejeita cores inválidas. |
+| `copy()` | Cria um tabuleiro vazio e novas instâncias de cada peça, preservando cor, promoção e posição. |
+| `__str__()` | Converte a matriz em texto com coordenadas, `b`/`p` para peças comuns, `B`/`P` para damas e `.` para casas vazias. |
+| `enumerate()` / `join()` | Obtém o índice da linha e concatena os símbolos e linhas em uma string. |
+
+A cópia independente será importante para simular jogadas no Minimax sem alterar o estado da partida real. As propriedades `cells` e `get_piece()` não criam cópias das peças: quando for necessário isolar o estado de uma simulação, use `copy()`.
+
+Exemplo de uso:
+
+```python
+from aiquerque.board import Board
+from aiquerque.piece import Piece
+
+board = Board()
+print(board)
+print(board.count_pieces("white"))  # 12
+print(board.get_piece((0, 1)).color)  # black
+
+# Cenário artificial para testar uma peça promovida.
+empty = Board(setup=False)
+empty.place_piece((5, 0), Piece("white"))
+clone = empty.copy()
+clone.get_piece((5, 0)).promote()
+print(empty.get_piece((5, 0)).is_king)  # False
+print(clone.get_piece((5, 0)).is_king)  # True
+```
+
+`place_piece()` é um método de preparação de cenários: não aplica regras de movimentação, promoção, turnos ou limite de material de uma partida real. `legal_moves()` e `apply_move()` permanecem planejados no UML da Fase 01. A arquitetura original continua válida como planejamento.
+
+### `tests/test_board.py`
+
+`TestBoard(unittest.TestCase)` contém 18 testes independentes. `assertEqual` compara valores, `assertIs` e `assertIsNot` comparam identidades, `assertIsNone` verifica casas vazias, `assertIsInstance` verifica tipos, `assertTrue`/`assertFalse` verificam condições e `assertRaises` verifica erros esperados. `subTest` identifica entradas ou casas específicas nos laços. `all` verifica se todas as condições são verdadeiras; `sum` conta casas vazias e `id` identifica instâncias. Os cenários são descritos na seção 9.
+
 ## 6. Regras planejadas do jogo
 
 Variante didática de damas, não uma implementação integral das regras brasileiras oficiais:
@@ -227,7 +285,7 @@ Variante didática de damas, não uma implementação integral das regras brasil
 - O jogador sem peças ou sem movimentos legais perde.
 - Empate após três ocorrências do mesmo tabuleiro e jogador da vez (contadas entre turnos completos), ou 40 turnos individuais consecutivos sem captura nem promoção. Vitória tem precedência sobre empate.
 
-A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada internamente na etapa 2.2. As regras de movimentação, captura, momento da promoção e encerramento da partida ainda não foram implementadas.
+A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada na etapa 2.2; a configuração inicial do tabuleiro foi implementada e testada internamente na etapa 2.3. As regras de movimentação, captura, momento da promoção e encerramento da partida ainda não foram implementadas.
 
 ## 7. IA planejada
 
@@ -273,7 +331,7 @@ Ran 2 tests
 OK
 ```
 
-Dois testes aprovados, zero falhas. Importação de Tkinter validada; abertura da janela não testada no ambiente interno. Consulte [log interno](docs/testes-fase01.txt). 
+Dois testes aprovados, zero falhas. Importação de Tkinter validada; abertura da janela não testada no ambiente interno. Consulte [log interno](docs/testes-fase01.txt).
 
 ### Etapa 2.1 — classe Piece (v0.2.1)
 
@@ -355,14 +413,68 @@ Move(path=((5, 0), (4, 1)), captures=())
 Move(path=((5, 0), (3, 2), (1, 4)), captures=((4, 1), (2, 3)))
 ```
 
-**Validação local da etapa 2.2:** Em caso de erro na execução, confira a pasta atual e o ambiente virtual.
+**Validação local da etapa 2.2:** concluída. Os testes comprovam a estrutura dos dados, não a legalidade das jogadas. Em caso de erro na execução, confira a pasta atual e o ambiente virtual.
+
+### Etapa 2.3 — classe Board (v0.2.3)
+
+| Teste | Cenário e resultado esperado |
+|---|---|
+| `test_dimensions` | Oito linhas com oito casas cada. |
+| `test_initial_counts` | 12 peças brancas, 12 pretas e 40 casas vazias. |
+| `test_initial_positions` | Confere as 64 casas, cores e ausência de damas na configuração inicial. |
+| `test_empty_board` | 64 casas vazias com `setup=False`. |
+| `test_invalid_setup` | Rejeita configuração que não seja booleana. |
+| `test_get_piece` | Distingue casa vazia de peça branca ou preta. |
+| `test_invalid_coordinates` | Consulta e inserção rejeitam coordenadas inválidas. |
+| `test_place_piece` | Insere uma peça válida sem modificar outra casa. |
+| `test_reject_light_square` | Rejeita inserção em casa clara. |
+| `test_reject_occupied_square` | Não substitui peça existente. |
+| `test_reject_invalid_piece` | Rejeita objeto que não seja Piece. |
+| `test_reject_same_instance_twice` | Uma instância não ocupa duas casas. |
+| `test_invalid_color` | Rejeita cor desconhecida na contagem. |
+| `test_cells_read_only` | Impede substituir casas pela visão em tuplas. |
+| `test_independent_pieces_and_boards` | Peças iniciais e tabuleiros não compartilham instâncias. |
+| `test_copy_preserves_state` | Cópia mantém cor, promoção e posição, criando objetos independentes. |
+| `test_copy_independent` | Alterações na cópia não afetam o original. |
+| `test_text_representation` | Texto mostra coordenadas, casas vazias e os quatro tipos de peça. |
+
+Os testes de `Piece` e `Move` permanecem inalterados. `test_version` e `test_main_output` foram ajustados à nova versão e à exibição do tabuleiro.
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest tests.test_board -v
+.\.venv\Scripts\python.exe -m unittest tests.test_board.TestBoard.test_copy_independent -v
+```
+
+Resultado interno em Python 3.13.5: **43 testes aprovados, zero falhas** (25 anteriores + 18 de Board). A suíte isolada passou com 18 testes. Consulte [o log da etapa 2.3](docs/testes-etapa02-03.txt).
+
+Saída do programa:
+
+```text
+AIquerque - v0.2.3
+Ambiente configurado com sucesso!
+  0 1 2 3 4 5 6 7
+0 . p . p . p . p
+1 p . p . p . p .
+2 . p . p . p . p
+3 . . . . . . . .
+4 . . . . . . . .
+5 b . b . b . b .
+6 . b . b . b . b
+7 b . b . b . b .
+Legenda: b/p = branca/preta; B/P = damas; . = vazia
+Brancas: 12 | Pretas: 12
+```
+
+**Validação local da etapa 2.3:**
 
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
 |---|---|---|
 | 01 — Definição e estrutura | 26/11/2026 | Concluída conforme confirmação do integrante (v0.1.0). |
-| 02 — Corpo do sistema | 03/12/2026 | Em andamento: Piece validada localmente (v0.2.1); Move implementada e testada internamente (v0.2.2). Tabuleiro e demais regras pendentes. |
+| 02 — Corpo do sistema | 03/12/2026 | Em andamento: Piece (v0.2.1) e Move (v0.2.2) validadas localmente; estrutura do Board (v0.2.3) testada internamente. Movimentação e demais regras pendentes. |
 | 03 — Cérebro do sistema | 10/12/2026 | Planejada: Minimax, Alfa-Beta e métricas. |
 | 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
 
