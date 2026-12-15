@@ -1,0 +1,296 @@
+AIquerque — v0.2.5 | Evidências internas da etapa 2.5
+Python 3.13.5
+
+$ python main.py
+AIquerque - v0.2.5
+Ambiente configurado com sucesso!
+  0 1 2 3 4 5 6 7
+0 . p . p . p . p
+1 p . p . p . p .
+2 . p . p . p . p
+3 . . . . . . . .
+4 . . . . . . . .
+5 b . b . b . b .
+6 . b . b . b . b
+7 b . b . b . b .
+Legenda: b/p = branca/preta; B/P = damas; . = vazia
+Brancas: 12 | Pretas: 12
+Movimentos comuns das brancas: 7
+Movimento: (5, 0) -> (4, 1)
+  0 1 2 3 4 5 6 7
+0 . p . p . p . p
+1 p . p . p . p .
+2 . p . p . p . p
+3 . . . . . . . .
+4 . b . . . . . .
+5 . . b . b . b .
+6 . b . b . b . b
+7 b . b . b . b .
+
+Cenario de captura:
+  0 1 2 3 4 5 6 7
+0 . . . . . . . .
+1 . . . . . . . .
+2 . . . p . . . .
+3 . . . . . . . .
+4 . p . . . . . .
+5 b . . . . . . .
+6 . . . . . . . .
+7 . . . . . . . .
+Jogadas legais das brancas: 1
+Caminho: ((5, 0), (3, 2), (1, 4))
+Capturas: ((4, 1), (2, 3))
+Tabuleiro apos a captura:
+  0 1 2 3 4 5 6 7
+0 . . . . . . . .
+1 . . . . b . . .
+2 . . . . . . . .
+3 . . . . . . . .
+4 . . . . . . . .
+5 . . . . . . . .
+6 . . . . . . . .
+7 . . . . . . . .
+Brancas: 1 | Pretas: 0
+
+$ python -m unittest discover -s tests -v
+test_cells_read_only (test_board.TestBoard.test_cells_read_only)
+A visão pública não permite substituir diretamente uma casa. ... ok
+test_copy_independent (test_board.TestBoard.test_copy_independent)
+Alterar uma peça ou preencher uma casa na cópia não afeta a origem. ... ok
+test_copy_preserves_state (test_board.TestBoard.test_copy_preserves_state)
+A cópia conserva posições, cores e damas, com objetos distintos. ... ok
+test_dimensions (test_board.TestBoard.test_dimensions)
+O tabuleiro possui oito linhas de oito casas. ... ok
+test_empty_board (test_board.TestBoard.test_empty_board)
+setup=False cria 64 casas vazias e nenhuma peça. ... ok
+test_get_piece (test_board.TestBoard.test_get_piece)
+A consulta distingue uma casa ocupada de uma casa vazia. ... ok
+test_independent_pieces_and_boards (test_board.TestBoard.test_independent_pieces_and_boards)
+Peças iniciais e tabuleiros distintos não compartilham instâncias. ... ok
+test_initial_counts (test_board.TestBoard.test_initial_counts)
+A posição inicial possui doze peças de cada cor e 40 vazias. ... ok
+test_initial_positions (test_board.TestBoard.test_initial_positions)
+Confere cada uma das 64 casas da posição inicial. ... ok
+test_invalid_color (test_board.TestBoard.test_invalid_color)
+Contagens de cores desconhecidas são rejeitadas. ... ok
+test_invalid_coordinates (test_board.TestBoard.test_invalid_coordinates)
+Consulta e inserção rejeitam casas fora dos limites ou malformadas. ... ok
+test_invalid_setup (test_board.TestBoard.test_invalid_setup)
+Valores que não são booleanos não configuram o tabuleiro. ... ok
+test_place_piece (test_board.TestBoard.test_place_piece)
+Uma casa escura livre recebe a peça informada, sem mudar outras casas. ... ok
+test_reject_invalid_piece (test_board.TestBoard.test_reject_invalid_piece)
+A casa só aceita objetos Piece, não textos ou None. ... ok
+test_reject_light_square (test_board.TestBoard.test_reject_light_square)
+Uma casa clara não pode receber uma peça. ... ok
+test_reject_occupied_square (test_board.TestBoard.test_reject_occupied_square)
+A inserção não substitui uma peça existente. ... ok
+test_reject_same_instance_twice (test_board.TestBoard.test_reject_same_instance_twice)
+Uma instância de peça não ocupa duas casas ao mesmo tempo. ... ok
+test_text_representation (test_board.TestBoard.test_text_representation)
+O texto mostra coordenadas, casas vazias e os quatro tipos de peça. ... ok
+test_apply_black_capture (test_capture.TestCapture.test_apply_black_capture)
+A aplicação de uma captura funciona também para as pretas. ... ok
+test_apply_single_capture (test_capture.TestCapture.test_apply_single_capture)
+Uma captura retira o adversário e transfere a mesma instância. ... ok
+test_black_capture (test_capture.TestCapture.test_black_capture)
+Pretas saltam para linhas maiores. ... ok
+test_branching_sequences (test_capture.TestCapture.test_branching_sequences)
+Após um salto, as duas continuações são exploradas separadamente. ... ok
+test_capture_both_diagonals (test_capture.TestCapture.test_capture_both_diagonals)
+Uma peça pode escolher entre capturas à esquerda e à direita. ... ok
+test_capture_edges (test_capture.TestCapture.test_capture_edges)
+Saltos fora dos limites não acessam índices negativos ou inexistentes. ... ok
+test_copy_capture_independent (test_capture.TestCapture.test_copy_capture_independent)
+Executar uma captura em uma cópia não modifica o tabuleiro original. ... ok
+test_friendly_piece (test_capture.TestCapture.test_friendly_piece)
+Não é permitido capturar uma peça da própria cor. ... ok
+test_generation_preserves_board (test_capture.TestCapture.test_generation_preserves_board)
+Explorar caminhos alternativos não altera peças nem a matriz real. ... ok
+test_invalid_color (test_capture.TestCapture.test_invalid_color)
+Ambas as consultas rejeitam cores desconhecidas. ... ok
+test_king_capture_scope (test_capture.TestCapture.test_king_capture_scope)
+Damas não iniciam capturas nesta versão, mas podem ser capturadas. ... ok
+test_last_row_ends_capture (test_capture.TestCapture.test_last_row_ends_capture)
+Chegar à última linha encerra a sequência; promoção é etapa 2.6. ... ok
+test_legal_moves_without_capture (test_capture.TestCapture.test_legal_moves_without_capture)
+Sem capturas, a geração legal reutiliza os movimentos comuns. ... ok
+test_mandatory_capture (test_capture.TestCapture.test_mandatory_capture)
+Captura de uma peça impede um passo comum de outra peça da cor. ... ok
+test_multiple_captures (test_capture.TestCapture.test_multiple_captures)
+Dois saltos são gerados e aplicados como um turno único. ... ok
+test_no_backward_capture (test_capture.TestCapture.test_no_backward_capture)
+Peças comuns não capturam para trás nesta variante. ... ok
+test_no_enemy (test_capture.TestCapture.test_no_enemy)
+Uma casa intermediária vazia não permite saltar. ... ok
+test_no_maximum_capture_rule (test_capture.TestCapture.test_no_maximum_capture_rule)
+Sequências completas de tamanhos diferentes são igualmente legais. ... ok
+test_occupied_landing (test_capture.TestCapture.test_occupied_landing)
+A chegada precisa estar vazia, independentemente da cor ocupante. ... ok
+test_reject_incomplete_sequence (test_capture.TestCapture.test_reject_incomplete_sequence)
+É inválido parar no primeiro salto quando a mesma peça pode continuar. ... ok
+test_same_piece_continuation (test_capture.TestCapture.test_same_piece_continuation)
+A existência de outra peça que captura não prolonga o turno atual. ... ok
+test_three_captures (test_capture.TestCapture.test_three_captures)
+A recursão não limita a sequência a apenas dois saltos. ... ok
+test_white_capture (test_capture.TestCapture.test_white_capture)
+Brancas saltam para linhas menores e registram a casa adversária. ... ok
+test_wrong_capture_data (test_capture.TestCapture.test_wrong_capture_data)
+Casas capturadas incorretas ou em ordem errada não alteram o estado. ... ok
+test_coordinate_out_of_bounds (test_move.TestMove.test_coordinate_out_of_bounds)
+As linhas e colunas devem estar entre 0 e 7. ... ok
+test_equality_by_value (test_move.TestMove.test_equality_by_value)
+Jogadas de mesmo conteúdo são iguais, mesmo sendo objetos distintos. ... ok
+test_immutable_move (test_move.TestMove.test_immutable_move)
+Não é possível substituir o caminho ou as capturas de uma jogada. ... ok
+test_inconsistent_capture_count (test_move.TestMove.test_inconsistent_capture_count)
+O número de capturas deve coincidir com o número de saltos. ... ok
+test_invalid_capture_coordinate (test_move.TestMove.test_invalid_capture_coordinate)
+As casas capturadas também precisam estar dentro do tabuleiro. ... ok
+test_invalid_coordinate_format (test_move.TestMove.test_invalid_coordinate_format)
+Rejeita casas sem exatamente duas coordenadas em uma tupla. ... ok
+test_invalid_coordinate_type (test_move.TestMove.test_invalid_coordinate_type)
+Rejeita valores que não são inteiros, inclusive booleanos. ... ok
+test_multiple_captures (test_move.TestMove.test_multiple_captures)
+Dois saltos são armazenados como um único turno. ... ok
+test_multiple_steps_without_capture (test_move.TestMove.test_multiple_steps_without_capture)
+Uma jogada comum não pode representar vários deslocamentos. ... ok
+test_mutable_sequences_rejected (test_move.TestMove.test_mutable_sequences_rejected)
+Listas não são aceitas, pois poderiam alterar a jogada depois. ... ok
+test_normal_move (test_move.TestMove.test_normal_move)
+Uma jogada comum armazena origem e destino, sem capturas. ... ok
+test_short_path (test_move.TestMove.test_short_path)
+Sem origem e destino, a representação deve ser rejeitada. ... ok
+test_single_capture (test_move.TestMove.test_single_capture)
+Uma captura armazena o salto e a casa da peça adversária. ... ok
+test_apply_black_move (test_movement.TestMovement.test_apply_black_move)
+A aplicação funciona também para uma peça preta. ... ok
+test_apply_valid_move (test_movement.TestMovement.test_apply_valid_move)
+A aplicação transfere a mesma peça e conserva as contagens. ... ok
+test_black_direction (test_movement.TestMovement.test_black_direction)
+Pretas avançam para linhas maiores, em duas diagonais. ... ok
+test_board_edges (test_movement.TestMovement.test_board_edges)
+Não há retorno pela borda nem acesso a índices fora da matriz. ... ok
+test_copy_move_independent (test_movement.TestMovement.test_copy_move_independent)
+Mover uma peça na cópia conserva o estado do original. ... ok
+test_empty_board (test_movement.TestMovement.test_empty_board)
+Sem peças, a lista de movimentos é vazia para ambas as cores. ... ok
+test_generation_preserves_board (test_movement.TestMovement.test_generation_preserves_board)
+Consultar movimentos não altera nenhuma peça ou casa. ... ok
+test_initial_moves (test_movement.TestMovement.test_initial_moves)
+Cada jogador começa com exatamente sete deslocamentos comuns. ... ok
+test_invalid_color (test_movement.TestMovement.test_invalid_color)
+Uma cor desconhecida é rejeitada. ... ok
+test_king_movement_scope (test_movement.TestMovement.test_king_movement_scope)
+Damas são representadas, mas não se movem nesta etapa isolada. ... ok
+test_last_row (test_movement.TestMovement.test_last_row)
+Peças comuns na última linha não geram passos fora do tabuleiro. ... ok
+test_occupied_destinations (test_movement.TestMovement.test_occupied_destinations)
+Casas ocupadas por qualquer cor bloqueiam o movimento comum. ... ok
+test_reject_capture (test_movement.TestMovement.test_reject_capture)
+Uma captura com casa intermediária incorreta é rejeitada. ... ok
+test_reject_empty_origin (test_movement.TestMovement.test_reject_empty_origin)
+Não é possível mover uma casa vazia. ... ok
+test_reject_invalid_geometry (test_movement.TestMovement.test_reject_invalid_geometry)
+Horizontal, vertical, retorno e salto sem captura são recusados. ... ok
+test_reject_occupied_destination (test_movement.TestMovement.test_reject_occupied_destination)
+Uma tentativa inválida não substitui a peça que ocupa o destino. ... ok
+test_reject_wrong_type (test_movement.TestMovement.test_reject_wrong_type)
+A aplicação exige uma instância da classe Move. ... ok
+test_white_direction (test_movement.TestMovement.test_white_direction)
+Brancas avançam para linhas menores, em duas diagonais. ... ok
+test_black_piece (test_piece.TestPiece.test_black_piece)
+Uma peça preta começa como peça comum. ... ok
+test_color_read_only (test_piece.TestPiece.test_color_read_only)
+A interface pública não permite trocar a cor por atribuição. ... ok
+test_create_king (test_piece.TestPiece.test_create_king)
+É possível criar diretamente uma dama para cenários de teste. ... ok
+test_independent_pieces (test_piece.TestPiece.test_independent_pieces)
+Promover uma instância não promove outra peça da mesma cor. ... ok
+test_invalid_color (test_piece.TestPiece.test_invalid_color)
+Cores fora do conjunto permitido são rejeitadas. ... ok
+test_invalid_king_value (test_piece.TestPiece.test_invalid_king_value)
+O estado de promoção deve ser booleano, não texto ou número. ... ok
+test_king_read_only (test_piece.TestPiece.test_king_read_only)
+A promoção deve acontecer pelo método, não por atribuição pública. ... ok
+test_promote (test_piece.TestPiece.test_promote)
+Promover transforma uma peça comum em dama. ... ok
+test_promote_twice (test_piece.TestPiece.test_promote_twice)
+Promover uma dama novamente não altera sua cor ou seu tipo. ... ok
+test_white_piece (test_piece.TestPiece.test_white_piece)
+Uma peça branca começa como peça comum. ... ok
+test_main_output (test_startup.TestStartup.test_main_output)
+Verifica a saída completa, incluindo a captura consecutiva. ... ok
+test_version (test_startup.TestStartup.test_version)
+Confirma que a versão desta etapa está definida no pacote. ... ok
+
+----------------------------------------------------------------------
+Ran 85 tests in 0.004s
+
+OK
+
+$ python -m unittest tests.test_capture -v
+test_apply_black_capture (tests.test_capture.TestCapture.test_apply_black_capture)
+A aplicação de uma captura funciona também para as pretas. ... ok
+test_apply_single_capture (tests.test_capture.TestCapture.test_apply_single_capture)
+Uma captura retira o adversário e transfere a mesma instância. ... ok
+test_black_capture (tests.test_capture.TestCapture.test_black_capture)
+Pretas saltam para linhas maiores. ... ok
+test_branching_sequences (tests.test_capture.TestCapture.test_branching_sequences)
+Após um salto, as duas continuações são exploradas separadamente. ... ok
+test_capture_both_diagonals (tests.test_capture.TestCapture.test_capture_both_diagonals)
+Uma peça pode escolher entre capturas à esquerda e à direita. ... ok
+test_capture_edges (tests.test_capture.TestCapture.test_capture_edges)
+Saltos fora dos limites não acessam índices negativos ou inexistentes. ... ok
+test_copy_capture_independent (tests.test_capture.TestCapture.test_copy_capture_independent)
+Executar uma captura em uma cópia não modifica o tabuleiro original. ... ok
+test_friendly_piece (tests.test_capture.TestCapture.test_friendly_piece)
+Não é permitido capturar uma peça da própria cor. ... ok
+test_generation_preserves_board (tests.test_capture.TestCapture.test_generation_preserves_board)
+Explorar caminhos alternativos não altera peças nem a matriz real. ... ok
+test_invalid_color (tests.test_capture.TestCapture.test_invalid_color)
+Ambas as consultas rejeitam cores desconhecidas. ... ok
+test_king_capture_scope (tests.test_capture.TestCapture.test_king_capture_scope)
+Damas não iniciam capturas nesta versão, mas podem ser capturadas. ... ok
+test_last_row_ends_capture (tests.test_capture.TestCapture.test_last_row_ends_capture)
+Chegar à última linha encerra a sequência; promoção é etapa 2.6. ... ok
+test_legal_moves_without_capture (tests.test_capture.TestCapture.test_legal_moves_without_capture)
+Sem capturas, a geração legal reutiliza os movimentos comuns. ... ok
+test_mandatory_capture (tests.test_capture.TestCapture.test_mandatory_capture)
+Captura de uma peça impede um passo comum de outra peça da cor. ... ok
+test_multiple_captures (tests.test_capture.TestCapture.test_multiple_captures)
+Dois saltos são gerados e aplicados como um turno único. ... ok
+test_no_backward_capture (tests.test_capture.TestCapture.test_no_backward_capture)
+Peças comuns não capturam para trás nesta variante. ... ok
+test_no_enemy (tests.test_capture.TestCapture.test_no_enemy)
+Uma casa intermediária vazia não permite saltar. ... ok
+test_no_maximum_capture_rule (tests.test_capture.TestCapture.test_no_maximum_capture_rule)
+Sequências completas de tamanhos diferentes são igualmente legais. ... ok
+test_occupied_landing (tests.test_capture.TestCapture.test_occupied_landing)
+A chegada precisa estar vazia, independentemente da cor ocupante. ... ok
+test_reject_incomplete_sequence (tests.test_capture.TestCapture.test_reject_incomplete_sequence)
+É inválido parar no primeiro salto quando a mesma peça pode continuar. ... ok
+test_same_piece_continuation (tests.test_capture.TestCapture.test_same_piece_continuation)
+A existência de outra peça que captura não prolonga o turno atual. ... ok
+test_three_captures (tests.test_capture.TestCapture.test_three_captures)
+A recursão não limita a sequência a apenas dois saltos. ... ok
+test_white_capture (tests.test_capture.TestCapture.test_white_capture)
+Brancas saltam para linhas menores e registram a casa adversária. ... ok
+test_wrong_capture_data (tests.test_capture.TestCapture.test_wrong_capture_data)
+Casas capturadas incorretas ou em ordem errada não alteram o estado. ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.002s
+
+OK
+
+$ python -m unittest tests.test_capture.TestCapture.test_multiple_captures tests.test_capture.TestCapture.test_mandatory_capture -v
+test_multiple_captures (tests.test_capture.TestCapture.test_multiple_captures)
+Dois saltos são gerados e aplicados como um turno único. ... ok
+test_mandatory_capture (tests.test_capture.TestCapture.test_mandatory_capture)
+Captura de uma peça impede um passo comum de outra peça da cor. ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
