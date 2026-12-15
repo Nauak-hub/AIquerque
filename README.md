@@ -2,7 +2,7 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.2.8 — Fase 02, etapa 2.8: vitória, derrota e empate  
+**Versão:** v0.2.9 — Fase 02, etapa 2.9: partida funcional pelo terminal  
 **Integrante:** Kauan Gutierrez Santos Estacio  
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
@@ -11,7 +11,7 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária.
 
 ## 2. Fundamentação e tecnologias
 
@@ -33,7 +33,8 @@ AIquerque/
 │   ├── move.py
 │   ├── board.py
 │   ├── player.py
-│   └── game.py
+│   ├── game.py
+│   └── terminal.py
 ├── docs/
 │   ├── definicao-projeto.pdf
 │   ├── definicao-projeto.docx
@@ -47,7 +48,8 @@ AIquerque/
 │   ├── testes-etapa02-05.txt
 │   ├── testes-etapa02-06.txt
 │   ├── testes-etapa02-07.txt
-│   └── testes-etapa02-08.txt
+│   ├── testes-etapa02-08.txt
+│   └── testes-etapa02-09.txt
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
@@ -59,7 +61,8 @@ AIquerque/
 │   ├── test_king.py
 │   ├── test_player.py
 │   ├── test_game.py
-│   └── test_result.py
+│   ├── test_result.py
+│   └── test_terminal.py
 ├── main.py
 ├── README.md
 ├── requirements.txt
@@ -75,6 +78,7 @@ AIquerque/
 | `aiquerque/board.py` | Armazena, consulta, copia e exibe o tabuleiro; gera e aplica movimentos comuns, capturas completas e promoção. |
 | `aiquerque/player.py` | Define Player e HumanPlayer, incluindo escolha humana. |
 | `aiquerque/game.py` | Gerencia a partida, a vez, os turnos válidos, o histórico de posições e o resultado. |
+| `aiquerque/terminal.py` | Integra o ciclo de partida, exibição, seleção, resultado e saída voluntária. |
 | `docs/` | Documentação, UML e evidências de testes. |
 | `docs/definicao-projeto.pdf` | Documento exigido na primeira entrega. |
 | `docs/definicao-projeto.docx` | Versão editável do documento. |
@@ -89,6 +93,7 @@ AIquerque/
 | `docs/testes-etapa02-06.txt` | Evidências da promoção, das damas e dos testes de regressão. |
 | `docs/testes-etapa02-07.txt` | Evidências dos testes de jogadores, turnos e regressão. |
 | `docs/testes-etapa02-08.txt` | Evidências de vitória, bloqueio, repetição, limite de turnos e regressão. |
+| `docs/testes-etapa02-09.txt` | Evidência dos testes de integração e de uma partida completa por entrada padrão. |
 | `tests/` | Testes automatizados separados do código principal. |
 | `tests/__init__.py` | Identifica o pacote de testes. |
 | `tests/test_startup.py` | Valida versão e mensagem de inicialização. |
@@ -101,7 +106,8 @@ AIquerque/
 | `tests/test_player.py` | Valida abstração, herança, cor e escolha humana. |
 | `tests/test_game.py` | Valida composição, polimorfismo, alternância e rejeição de jogadas inválidas. |
 | `tests/test_result.py` | Valida resultados, histórico de posições, contagem de turnos sem captura/promoção e bloqueio após encerramento. |
-| `main.py` | Ponto de entrada do programa. |
+| `tests/test_terminal.py` | Valida a partida interativa, entradas, encerramento e modos de execução. |
+| `main.py` | Seleciona a partida interativa ou as demonstrações anteriores. |
 | `README.md` | Manual cumulativo do projeto. |
 | `requirements.txt` | Dependências externas; atualmente apenas comentários. |
 | `.gitignore` | Impede publicar ambiente virtual, caches e arquivos locais. |
@@ -124,13 +130,13 @@ O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão
 | `Minimax` | Busca competitiva e avaliação do tabuleiro. |
 | `GameUI` | Interface gráfica, independente do núcleo de regras. |
 
-A composição do tabuleiro e a associação de Game com dois jogadores estão implementadas. HumanPlayer herda Player e implementa `choose_move(board)`. Game aceita qualquer subclasse concreta de Player com a cor correta, permitindo polimorfismo. O UML original permanece como visão planejada da arquitetura; os detalhes atuais estão na seção 5.
+A composição do tabuleiro e a associação de Game com dois jogadores estão implementadas. HumanPlayer herda Player e implementa `choose_move(board)`. Game aceita qualquer subclasse concreta de Player com a cor correta, permitindo polimorfismo. O UML original permanece como visão planejada da arquitetura; os detalhes atuais estão na seção 5. O módulo funcional `terminal.py` integra `Game` e os jogadores sem adicionar classes ao modelo de regras. A interface de terminal é separada do núcleo, assim como será a futura interface gráfica.
 
 ## 5. Explicação do código atual
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.2.8"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`. A docstring explica a finalidade do pacote.
+`__version__ = "0.2.9"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
@@ -139,7 +145,10 @@ A composição do tabuleiro e a associação de Game com dois jogadores estão i
 - `from aiquerque.move import Move`: importa a representação de uma jogada.
 - `from aiquerque.piece import Piece`: cria as peças de um cenário isolado de captura.
 - `from aiquerque.game import Game`: importa o controlador dos jogadores e turnos.
-- `main()`: exibe o nome, a versão e a mensagem de sucesso; cria um `Board()`, imprime o tabuleiro, a legenda e a contagem de peças de cada cor. Lista a quantidade de movimentos comuns das brancas, aplica a jogada `(5, 0) → (4, 1)` e imprime o estado resultante. Em seguida, cria um tabuleiro vazio (`scenario`), posiciona uma branca e duas pretas, consulta `legal_moves("white")`, exibe o caminho e as capturas, aplica a sequência e imprime a contagem final. Depois demonstra a promoção branca na linha 0 e o recuo da dama. Depois, cria uma partida Game e executa dois turnos válidos, exibindo a sequência white → black → white e o total de 2 turnos. Por fim, demonstra uma vitória branca pela captura da última peça preta e um empate por repetição após oito turnos. Não recebe parâmetros e retorna `None`.
+- `demo()`: exibe o nome, a versão e a mensagem de sucesso; cria um `Board()`, imprime o tabuleiro, a legenda e a contagem de peças de cada cor. Lista a quantidade de movimentos comuns das brancas, aplica a jogada `(5, 0) → (4, 1)` e imprime o estado resultante. Em seguida, cria um tabuleiro vazio (`scenario`), posiciona uma branca e duas pretas, consulta `legal_moves("white")`, exibe o caminho e as capturas, aplica a sequência e imprime a contagem final. Depois demonstra a promoção branca na linha 0 e o recuo da dama. Depois, cria uma partida Game e executa dois turnos válidos, exibindo a sequência white → black → white e o total de 2 turnos. Por fim, demonstra uma vitória branca pela captura da última peça preta e um empate por repetição após oito turnos. Não recebe parâmetros e retorna `None`.
+- `import argparse`: importa o interpretador nativo de opções da linha de comando.
+- `from aiquerque.terminal import run_match`: importa o ciclo de partida.
+- `main(argv=None)`: cria um `ArgumentParser`, registra a opção `--demo` com `action="store_true"` e interpreta os argumentos com `parse_args(argv)`. Sem argumentos, imprime a versão e chama `run_match()`; com `--demo`, chama `demo()`. O parâmetro opcional `argv` permite testar a seleção do modo sem depender dos argumentos do executor de testes.
 - `print(board)`: chama `Board.__str__()` para transformar o objeto em texto.
 - `print()`: escreve mensagens no terminal; a f-string insere o valor da versão.
 - `if __name__ == "__main__"`: só chama `main()` na execução direta, evitando efeitos colaterais quando os testes importam a função.
@@ -150,8 +159,8 @@ A composição do tabuleiro e a associação de Game com dois jogadores estão i
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.2.8`; a expectativa acompanha a versão de cada incremento.
-- `test_main_output()`: executa `main()` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e os cenários de captura consecutiva, promoção, alternância de turnos e resultados.
+- `test_version()`: compara a versão com `0.2.9`; a expectativa acompanha a versão de cada incremento.
+- `test_main_output()`: executa `main(["--demo"])` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e os cenários de captura consecutiva, promoção, alternância de turnos e resultados.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
 ### `aiquerque/piece.py` — classe `Piece`
@@ -440,7 +449,7 @@ board.apply_move(Move(((0, 3), (1, 2))))
 print(board.get_piece((1, 2)).is_king)  # True
 ```
 
-O exemplo executa duas jogadas da mesma cor para demonstrar o modelo isolado; não representa turnos consecutivos de uma partida. `main()` demonstra esse cenário em um tabuleiro separado, após os exemplos anteriores. O UML planejado mantém as mesmas classes e os contratos públicos de `Board` e `Piece`.
+O exemplo executa duas jogadas da mesma cor para demonstrar o modelo isolado; não representa turnos consecutivos de uma partida. `demo()` demonstra esse cenário em um tabuleiro separado, após os exemplos anteriores. O UML planejado mantém as mesmas classes e os contratos públicos de `Board` e `Piece`.
 
 ### `tests/test_king.py`
 
@@ -457,18 +466,20 @@ O contrato comum de um jogador é possuir uma cor e escolher uma jogada. A sele�
 | `__init__(color)` / `_color` | Valida e armazena a cor `white` ou `black`. |
 | `@property color` | Retorna a cor, sem setter público. |
 | `@abstractmethod` | Exige que subclasses concretas implementem `choose_move(board)`. |
-| `choose_move(board) -> Move \| None` | Contrato de escolha de uma jogada legal; retorna `None` se não há alternativas. |
+| `choose_move(board) -> Move \| None` | Contrato de escolha de uma jogada legal; retorna `None` se não há alternativas ou se a sessão é interrompida voluntariamente. |
 | `class HumanPlayer(Player)` | Herda o construtor e a propriedade `color`; redefine a escolha para ler o terminal. |
 | `board.legal_moves(self.color)` | Consulta alternativas da cor, respeitando a captura obrigatória. |
 | `if not moves: return None` | Evita pedir entrada se não há opções. |
 | `enumerate(moves, start=1)` | Numera as alternativas a partir de 1; cada opção mostra o caminho e as capturas. |
 | `while True` | Repete a leitura até a pessoa informar uma opção válida. |
-| `int(input(...))` | Lê texto do teclado e tenta convertê-lo em inteiro. |
+| `input(...).strip()` | Lê texto e remove espaços das extremidades. |
+| `answer.lower() == "q"` | Aceita q ou Q para sair, retornando `None` sem jogar. |
+| `int(answer)` | Tenta converter a entrada em inteiro. |
 | `try` / `except ValueError` / `continue` | Trata texto inválido e reinicia a leitura. |
 | `1 <= choice <= len(moves)` | Impede que zero, negativos e índices acima do limite sejam usados. |
 | `moves[choice - 1]` | Converte a numeração humana (base 1) para o índice Python (base 0). |
 
-`HumanPlayer` não chama `apply_move()`; escolher e executar são responsabilidades distintas. A leitura por `input()` é usada nesta etapa para facilitar a demonstração no terminal.
+`HumanPlayer` não chama `apply_move()`; escolher e executar são responsabilidades distintas. A leitura por `input()` permite selecionar uma jogada no terminal. A etapa 2.9 acrescenta a opção `q`; os testes da etapa 2.7 continuam válidos.
 
 ### `aiquerque/game.py` — classe `Game`
 
@@ -565,7 +576,34 @@ O resultado é calculado ao consultar o estado, sem alterar o histórico. O mét
 
 `make_game(*pieces)` monta cenários personalizados antes de criar a partida. `distant_kings()` cria duas damas afastadas e `play_cycle(game)` executa quatro turnos reais que restauram a posição inicial. `TestResult` reúne 26 testes independentes. `assertIsNone` verifica partida em andamento; `assertEqual` e `assertNotEqual` comparam resultados, chaves e contadores; `assertRaisesRegex` verifica exceção e mensagem; `dict.copy()` preserva uma fotografia das contagens para verificar que jogadas rejeitadas não alteram o histórico. Os testes de chave e prioridade isolam condições internas; os testes de repetição e de 40 turnos utilizam jogadas reais por `play_turn()`.
 
-## 6. Regras planejadas do jogo
+### `aiquerque/terminal.py` — ciclo de partida (etapa 2.9)
+
+O módulo implementa `run_match(game: Game | None = None) -> str | None`, uma função de integração que reutiliza as classes existentes, sem duplicar regras. Quando não recebe uma partida, cria `Game()` com dois jogadores humanos e 24 peças. O parâmetro `game` permite fornecer cenários menores para testes.
+
+| Elemento | Explicação |
+|---|---|
+| `from .game import Game` | Importa o controlador das regras, dos jogadores, dos turnos e do resultado. |
+| `if game is None: game = Game()` | Cria uma partida independente quando nenhum objeto foi fornecido. |
+| `while True` | Repete a exibição e a execução até vitória, empate ou interrupção. |
+| `print(game.board)` | Usa `Board.__str__()` para mostrar a matriz com coordenadas. |
+| `game.board.count_pieces(color)` | Exibe a quantidade de peças de cada cor. |
+| `game.turn_count` / `game.quiet_turns` | Exibe turnos completos e o contador de empate sem captura ou promoção. |
+| `result = game.result()` | Consulta as condições de encerramento antes de solicitar uma nova jogada. |
+| `if result is not None` | Mostra vitória ou empate e encerra a função retornando `white`, `black` ou `draw`. |
+| `player = game.current_player` | Obtém o objeto do jogador da vez, independentemente da sua estratégia. |
+| `any(move.captures for move in game.legal_moves())` | Detecta se a lista legal contém captura e exibe o aviso de obrigatoriedade. |
+| `player.choose_move(game.board)` | Solicita a escolha numerada; o jogador não modifica o tabuleiro. |
+| `except (KeyboardInterrupt, EOFError)` | Encerra a sessão sem traceback se houver Ctrl+C durante a escolha ou fim de entrada. |
+| `if move is None: return None` | Encerra a sessão voluntariamente, sem registrar derrota ou empate. |
+| `game.play_turn(move)` | Valida a jogada completa, executa as regras de Board, registra o histórico e alterna a vez. |
+
+O resultado é verificado antes de cada escolha, portanto a posição final é exibida e nenhum jogador recebe opções após o término. Capturas múltiplas continuam sendo um único turno. A escolha inválida é tratada no laço de leitura de `HumanPlayer` e não modifica o estado. `q` encerra a sessão sem atribuir resultado esportivo; para começar outra partida, execute o programa novamente. O estado fica em memória, sem gravação de partidas. Nenhuma dependência externa foi adicionada.
+
+### `tests/test_terminal.py`
+
+`make_game(*pieces)` monta cenários personalizados a partir de triplas `(casa, cor, is_king)`. `TestTerminal(unittest.TestCase)` reúne 15 testes. `run_input(game, answers)` utiliza `patch("builtins.input", side_effect=answers)`, `StringIO` e `redirect_stdout` para simular escolhas, guardar a saída e contar quantas leituras foram solicitadas. `assertIn` verifica mensagens, `assertEqual` compara o estado real, `assertIsNone` valida interrupções e `assert_not_called`/`assert_called_once_with` verificam o despacho do modo de execução. O teste de partida completa escolhe sempre a primeira alternativa a partir das 24 peças iniciais, sem substituir as regras de Game ou Board. Os cenários estão na seção 9.
+
+## 6. Regras do jogo
 
 Variante didática de damas, não uma implementação integral das regras brasileiras oficiais:
 
@@ -577,7 +615,7 @@ Variante didática de damas, não uma implementação integral das regras brasil
 - O jogador sem peças ou sem movimentos legais perde.
 - Empate após três ocorrências do mesmo tabuleiro e jogador da vez (contadas entre turnos completos), ou 40 turnos individuais consecutivos sem captura nem promoção. Vitória tem precedência sobre empate.
 
-A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada na etapa 2.2; a configuração inicial do tabuleiro foi validada na etapa 2.3. A etapa 2.4 implementa deslocamentos comuns de peças não promovidas. `simple_moves()` lista deslocamentos sem considerar captura obrigatória. A etapa 2.5 acrescenta capturas simples e consecutivas, com prioridade obrigatória em `legal_moves()` e validação em `apply_move()`. A etapa 2.6 integra a promoção automática e os deslocamentos e capturas das damas. A etapa 2.7 implementa o controle de turnos em Game: brancas começam, apenas a cor da vez pode jogar e cada jogada completa válida alterna o jogador. A escolha humana utiliza a lista de jogadas legais do tabuleiro. A etapa 2.8 implementa vitória por ausência de peças ou bloqueio do jogador da vez, empate por três ocorrências da mesma posição ou 40 turnos individuais consecutivos sem captura/promoção, e impede novas jogadas após o encerramento.
+A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada na etapa 2.2; a configuração inicial do tabuleiro foi validada na etapa 2.3. A etapa 2.4 implementa deslocamentos comuns de peças não promovidas. `simple_moves()` lista deslocamentos sem considerar captura obrigatória. A etapa 2.5 acrescenta capturas simples e consecutivas, com prioridade obrigatória em `legal_moves()` e validação em `apply_move()`. A etapa 2.6 integra a promoção automática e os deslocamentos e capturas das damas. A etapa 2.7 implementa o controle de turnos em Game: brancas começam, apenas a cor da vez pode jogar e cada jogada completa válida alterna o jogador. A escolha humana utiliza a lista de jogadas legais do tabuleiro. A etapa 2.8 implementa vitória por ausência de peças ou bloqueio do jogador da vez, empate por três ocorrências da mesma posição ou 40 turnos individuais consecutivos sem captura/promoção, e impede novas jogadas após o encerramento. A etapa 2.9 integra todas essas regras ao ciclo interativo de uma partida humana.
 
 ## 7. IA planejada
 
@@ -597,11 +635,12 @@ Não é necessário ativar o ambiente virtual. Use seu executável diretamente, 
 
 ```powershell
 .\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m tkinter
 ```
 
-O último comando deve abrir uma janela de demonstração do Tkinter. Feche-a para retornar ao terminal. Caso o Python não seja encontrado, verifique sua instalação e PATH. Em Linux, use `python3 -m venv .venv` e `.venv/bin/python` (Tkinter pode exigir pacote do sistema).
+O primeiro comando inicia uma partida Humano × Humano. Escolha os números exibidos (1, 2, etc.) e pressione Enter. Quando uma captura é obrigatória, somente sequências de captura são numeradas. Digite `q` para sair. `--demo` executa os exemplos das versões anteriores sem pedir entrada e termina automaticamente. O último comando deve abrir uma janela de demonstração do Tkinter. Feche-a para retornar ao terminal. Caso o Python não seja encontrado, verifique sua instalação e PATH. Em Linux, use `python3 -m venv .venv` e `.venv/bin/python` (Tkinter pode exigir pacote do sistema).
 
 ## 9. Testes e resultados
 
@@ -690,7 +729,7 @@ Exemplo de entrada inválida: `Piece("red")` produz `ValueError: A cor deve ser 
 Execução completa, isolada e individual:
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest tests.test_move -v
 .\.venv\Scripts\python.exe -m unittest tests.test_move.TestMove.test_multiple_captures -v
@@ -733,7 +772,7 @@ Move(path=((5, 0), (3, 2), (1, 4)), captures=((4, 1), (2, 3)))
 Os testes de `Piece` e `Move` permanecem inalterados. `test_version` e `test_main_output` foram ajustados à nova versão e à exibição do tabuleiro.
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest tests.test_board -v
 .\.venv\Scripts\python.exe -m unittest tests.test_board.TestBoard.test_copy_independent -v
@@ -787,7 +826,7 @@ Brancas: 12 | Pretas: 12
 Os 43 testes anteriores foram preservados, com atualização das expectativas de versão e saída em `test_startup.py`.
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest tests.test_movement -v
 .\.venv\Scripts\python.exe -m unittest tests.test_movement.TestMovement.test_apply_valid_move -v
@@ -847,7 +886,7 @@ Na v0.2.4, um exemplo de entrada inválida é `board.apply_move(Move(((5, 2), (5
 Os 61 testes anteriores continuam na suíte. `test_version` e `test_main_output` acompanham a nova versão e a demonstração; `test_reject_capture` agora rejeita uma captura com coordenada intermediária incorreta, pois capturas válidas passaram a ser aceitas. Os demais testes anteriores foram preservados.
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest tests.test_capture -v
 .\.venv\Scripts\python.exe -m unittest tests.test_capture.TestCapture.test_multiple_captures -v
@@ -908,7 +947,7 @@ No cenário de captura dupla, tentar aplicar apenas `Move(((5, 0), (3, 2)), ((4,
 Execução completa e isolada:
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest tests.test_king -v
 .\.venv\Scripts\python.exe -m unittest tests.test_king.TestKing.test_promotion_ends_sequence -v
@@ -965,7 +1004,7 @@ Trecho da demonstração: `Promovida: True`, seguido de `Dama apos recuar:`. O s
 Execução completa e isolada:
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest tests.test_player tests.test_game -v
 .\.venv\Scripts\python.exe -m unittest tests.test_game.TestGame.test_multiple_capture_one_turn -v
@@ -1020,7 +1059,7 @@ A demonstração principal não solicita entrada; o método `HumanPlayer.choose_
 O teste anterior `test_promotion_passes_turn` conserva o objetivo original, mas o cenário inclui uma peça preta para que a partida não comece encerrada por ausência de adversários. Os testes de inicialização acompanham a versão e a nova demonstração. As demais suítes foram preservadas.
 
 ```powershell
-.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest tests.test_result -v
 .\.venv\Scripts\python.exe -m unittest tests.test_result.TestResult.test_threefold_repetition -v
@@ -1041,12 +1080,44 @@ Turnos sem captura ou promocao: 8
 
 O teste de repetição executa dois ciclos de quatro turnos: a posição inicial aparece três vezes no total. O teste do limite de 40 turnos usa ciclos de comprimentos 4 e 6 para as duas damas, mantendo a partida ativa até o 39º turno e evitando a terceira ocorrência antes do 40º. Capturas e promoções zeram o contador, e uma dama já promovida não reinicia a contagem apenas por retornar à última linha.
 
+### Etapa 2.9 — partida funcional pelo terminal (v0.2.9)
+
+| Teste | Cenário e resultado esperado |
+|---|---|
+| `test_initial_display` | Exibe as 24 peças, a vez branca e as sete opções iniciais. |
+| `test_alternating_turns` | Duas escolhas válidas alteram o tabuleiro e alternam os jogadores. |
+| `test_invalid_inputs` | Texto, zero e opção fora da lista não contam como turnos. |
+| `test_quit` | q interrompe sem resultado esportivo e sem modificar a partida. |
+| `test_uppercase_quit` | Q maiúsculo com espaços também encerra. |
+| `test_eof` | Fim de entrada encerra normalmente. |
+| `test_keyboard_interrupt` | Ctrl+C durante a escolha encerra normalmente. |
+| `test_capture_and_white_win` | Última captura exibe vitória e não solicita nova entrada. |
+| `test_multiple_capture` | Dois saltos são executados em um turno e removem as duas adversárias. |
+| `test_promotion` | A peça promovida é exibida como B e a vez passa às pretas. |
+| `test_black_win` | Bloqueio branco inicial exibe vitória preta sem solicitar entrada. |
+| `test_threefold_draw` | Oito escolhas numeradas reproduzem a terceira ocorrência e o empate. |
+| `test_complete_match_from_initial_board` | Partida completa desde as 24 peças, com escolhas numeradas até o resultado. |
+| `test_main_default` | Sem opções, main chama run_match. |
+| `test_main_demo` | --demo chama apenas as demonstrações. |
+
+Os 161 testes anteriores foram preservados, com atualização da versão e do argumento `--demo` nos testes de inicialização. Resultado interno (Python 3.13.5): **176 testes aprovados, zero falhas** (161 anteriores + 15 novos). A suíte isolada passou com 15 testes. Consulte [o log da etapa 2.9](docs/testes-etapa02-09.txt).
+
+```powershell
+.\.venv\Scripts\python.exe main.py
+.\.venv\Scripts\python.exe main.py --demo
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest tests.test_terminal -v
+.\.venv\Scripts\python.exe -m unittest tests.test_terminal.TestTerminal.test_complete_match_from_initial_board -v
+```
+
+Uma execução adicional do programa como processo independente, alimentando a entrada padrão com a opção `1` repetidamente, encerrou com vitória das pretas em 44 turnos, 0 peças brancas e 8 pretas, código de saída 0 e sem mensagens de erro. Trata-se de uma demonstração determinística da integração, não de uma estratégia inteligente. Para testar manualmente, execute `main.py`, escolha `1` nas duas primeiras vezes, confirme a alternância branca → preta → branca e digite `q`. Para uma partida completa, continue escolhendo opções até o resultado ser exibido.
+
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
 |---|---|---|
 | 01 — Definição e estrutura | 26/11/2026 | Concluída (v0.1.0). |
-| 02 — Corpo do sistema | 03/12/2026 | Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) e resultados da partida (v0.2.8). |
+| 02 — Corpo do sistema | 03/12/2026 | Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) resultados da partida (v0.2.8) e partida interativa pelo terminal (v0.2.9). |
 | 03 — Cérebro do sistema | 10/12/2026 | Planejada: Minimax, Alfa-Beta e métricas. |
 | 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
 
