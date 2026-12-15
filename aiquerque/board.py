@@ -1,8 +1,8 @@
-"""Armazena o estado do tabuleiro; as regras de jogadas virão depois."""
+"""Armazena o tabuleiro e implementa os deslocamentos comuns das peças."""
 
 # Reutilizamos a representação e a validação de coordenadas de Move,
 # evitando repetir a mesma regra de limites em arquivos diferentes.
-from .move import Square, _validate_square
+from .move import Move, Square, _validate_square
 from .piece import Piece
 
 
@@ -64,6 +64,74 @@ class Board:
                 raise ValueError("A peça já está no tabuleiro.")
 
         self._cells[row][col] = piece
+
+    def simple_moves(self, color: str) -> list[Move]:
+        """Lista deslocamentos comuns de uma cor, sem considerar capturas.
+
+        Nesta etapa, somente peças comuns podem se deslocar. A regra de
+        captura obrigatória e os movimentos de damas serão incorporados
+        nas etapas seguintes. Este método não modifica o tabuleiro.
+        """
+        if color not in ("white", "black"):
+            raise ValueError("A cor deve ser 'white' ou 'black'.")
+
+        moves: list[Move] = []
+
+        # As brancas sobem (linha diminui); as pretas descem (linha aumenta).
+        direction = -1 if color == "white" else 1
+
+        # Percorremos todas as casas para encontrar as peças da cor pedida.
+        for row in range(8):
+            for col in range(8):
+                piece = self._cells[row][col]
+                if piece is None or piece.color != color or piece.is_king:
+                    continue
+
+                # Uma peça comum pode avançar na diagonal esquerda ou direita.
+                for col_step in (-1, 1):
+                    new_row = row + direction
+                    new_col = col + col_step
+
+                    # Verificamos os limites ANTES de acessar a matriz.
+                    # Isso também impede índices negativos de voltar ao fim.
+                    if not (0 <= new_row < 8 and 0 <= new_col < 8):
+                        continue
+
+                    # A casa precisa estar vazia. Um passo diagonal a partir
+                    # de uma casa escura sempre termina em outra casa escura.
+                    if self._cells[new_row][new_col] is None:
+                        moves.append(Move(((row, col), (new_row, new_col))))
+
+        return moves
+
+    def apply_move(self, move: Move) -> None:
+        """Aplica um deslocamento comum válido, sem capturas ou promoção.
+
+        O controle de turnos será responsabilidade de Game. Nesta etapa,
+        não é uma validação completa das regras de uma partida de damas.
+        """
+        # Rejeitamos entradas que não representam uma jogada desta etapa.
+        if not isinstance(move, Move):
+            raise ValueError("Informe um objeto Move.")
+        if move.captures:
+            raise ValueError("Capturas ainda não são aceitas nesta etapa.")
+
+        # Move já validou o formato das coordenadas e o tamanho do caminho.
+        origin, destination = move.path
+        piece = self.get_piece(origin)
+        if piece is None:
+            raise ValueError("A origem não possui peça.")
+
+        # A comparação por conteúdo de Move permite reutilizar a geração
+        # de movimentos. A matriz só é alterada depois de todas as validações.
+        if move not in self.simple_moves(piece.color):
+            raise ValueError("Movimento comum inválido.")
+
+        # Transferimos a mesma instância de Piece, sem criar outra peça.
+        row, col = origin
+        new_row, new_col = destination
+        self._cells[row][col] = None
+        self._cells[new_row][new_col] = piece
 
     def count_pieces(self, color: str) -> int:
         """Conta peças comuns e damas da cor informada."""
