@@ -141,3 +141,23 @@ class Game:
         # disposição das peças com a outra cor na vez é outro estado.
         key = self._position_key()
         self._position_counts[key] = self._position_counts.get(key, 0) + 1
+
+    def copy(self) -> "Game":
+        """Copia o estado para busca, sem compartilhar peças nem histórico.
+
+        Os jogadores da cópia são humanos inertes: a busca nunca pede input.
+        Apenas suas cores importam; estratégias e geradores não são copiados.
+        """
+        clone = Game(board=self._board.copy())
+        clone._current_index = self._current_index
+        clone._turn_count = self._turn_count
+        clone._quiet_turns = self._quiet_turns
+        # Chaves são tuplas imutáveis; valores são inteiros.
+        clone._position_counts = self._position_counts.copy()
+        return clone
+
+    def successor(self, move: Move) -> "Game":
+        """Retorna um novo estado após uma jogada completa, sem alterar este."""
+        clone = self.copy()
+        clone.play_turn(move)
+        return clone

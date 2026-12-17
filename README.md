@@ -2,7 +2,7 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.2.10 — Fase 02: validação integrada do corpo do sistema  
+**Versão:** v0.3.1 — Fase 03, parte 1: avaliação, estados e Minimax  
 **Integrante:** Kauan Gutierrez Santos Estacio  
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
@@ -11,11 +11,12 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária. A etapa 2.10 consolida o núcleo com testes integrados, partidas reproduzíveis e um diagrama atualizado da arquitetura implementada.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária. A etapa 2.10 consolidou o núcleo com testes integrados, partidas reproduzíveis e um diagrama atualizado da arquitetura implementada. A parte 1 da Fase 03 implementa avaliação de material, estados sucessores e Minimax sem poda.
 
 ## 2. Fundamentação e tecnologias
 
-- **Minimax (planejado):** avalia alternativas de jogo, maximizando a pontuação da IA e minimizando-a no turno adversário. A profundidade limitada permite controlar o custo da busca.
+- **Avaliação heurística de material:** atribui peso 1 a peças comuns e 3 a damas, calculando a diferença entre o material da cor avaliada e o adversário.
+- **Minimax:** avalia alternativas de jogo, maximizando a pontuação da IA e minimizando-a no turno adversário. A profundidade limitada permite controlar o custo da busca.
 - **Poda Alfa-Beta (planejada):** evita explorar ramos que não podem alterar o valor ótimo do Minimax na mesma profundidade.
 - **Python 3.10+**: linguagem do projeto, com suporte a POO.
 - **Tkinter**: interface gráfica futura, distribuída com instalações Python que incluem Tcl/Tk.
@@ -34,7 +35,9 @@ AIquerque/
 │   ├── board.py
 │   ├── player.py
 │   ├── game.py
-│   └── terminal.py
+│   ├── terminal.py
+│   ├── evaluation.py
+│   └── minimax.py
 ├── docs/
 │   ├── definicao-projeto.pdf
 │   ├── definicao-projeto.docx
@@ -53,7 +56,9 @@ AIquerque/
 │   ├── testes-etapa02-07.txt
 │   ├── testes-etapa02-08.txt
 │   ├── testes-etapa02-09.txt
-│   └── testes-etapa02-10.txt
+│   ├── testes-etapa02-10.txt
+│   ├── testes-etapa03-01.txt
+│   └── testes-fase03-parte1.txt
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
@@ -67,7 +72,9 @@ AIquerque/
 │   ├── test_game.py
 │   ├── test_result.py
 │   ├── test_terminal.py
-│   └── test_phase02.py
+│   ├── test_phase02.py
+│   ├── test_evaluation.py
+│   └── test_minimax.py
 ├── main.py
 ├── README.md
 ├── requirements.txt
@@ -76,7 +83,7 @@ AIquerque/
 
 | Arquivo/pasta | Finalidade |
 |---|---|
-| `aiquerque/` | Pacote do modelo do jogo e da futura IA. |
+| `aiquerque/` | Pacote do modelo do jogo e dos componentes de IA. |
 | `aiquerque/__init__.py` | Identifica o pacote e centraliza sua versão. |
 | `aiquerque/piece.py` | Representa a cor, o tipo e a promoção de uma peça. |
 | `aiquerque/move.py` | Representa o caminho e as capturas de um turno completo. |
@@ -84,6 +91,10 @@ AIquerque/
 | `aiquerque/player.py` | Define Player e HumanPlayer, incluindo escolha humana. |
 | `aiquerque/game.py` | Gerencia a partida, a vez, os turnos válidos, o histórico de posições e o resultado. |
 | `aiquerque/terminal.py` | Integra o ciclo de partida, exibição, seleção, resultado e saída voluntária. |
+| `aiquerque/minimax.py` | Busca Minimax e métricas. |
+| `tests/test_minimax.py` | Estados sucessores e decisões estratégicas. |
+| `docs/testes-fase03-parte1.txt` | Log da suíte completa da primeira parte. |
+| `aiquerque/evaluation.py` | Calcula a diferença de material na perspectiva de uma cor. |
 | `docs/` | Documentação, UML e evidências de testes. |
 | `docs/definicao-projeto.pdf` | Documento exigido na primeira entrega. |
 | `docs/definicao-projeto.docx` | Versão editável do documento. |
@@ -103,6 +114,7 @@ AIquerque/
 | `docs/testes-etapa02-08.txt` | Evidências de vitória, bloqueio, repetição, limite de turnos e regressão. |
 | `docs/testes-etapa02-09.txt` | Evidência dos testes de integração e de uma partida completa por entrada padrão. |
 | `docs/testes-etapa02-10.txt` | Logs da regressão, execução real do terminal e métricas de 28 partidas reproduzíveis. |
+| `docs/testes-etapa03-01.txt` | Logs dos testes de avaliação, regressão e demonstração manual. |
 | `tests/` | Testes automatizados separados do código principal. |
 | `tests/__init__.py` | Identifica o pacote de testes. |
 | `tests/test_startup.py` | Valida versão e mensagem de inicialização. |
@@ -117,6 +129,7 @@ AIquerque/
 | `tests/test_result.py` | Valida resultados, histórico de posições, contagem de turnos sem captura/promoção e bloqueio após encerramento. |
 | `tests/test_terminal.py` | Valida a partida interativa, entradas, encerramento e modos de execução. |
 | `tests/test_phase02.py` | Valida invariantes em partidas completas e testa o programa em processos independentes. |
+| `tests/test_evaluation.py` | Verifica pesos, perspectivas, validações e efeitos de captura e promoção na avaliação. |
 | `main.py` | Seleciona a partida interativa ou as demonstrações anteriores. |
 | `README.md` | Manual cumulativo do projeto. |
 | `requirements.txt` | Dependências externas; atualmente apenas comentários. |
@@ -150,11 +163,21 @@ O novo UML registra as seis classes implementadas (`Piece`, `Move`, `Board`, `Pl
 
 A imagem foi renderizada com Graphviz a partir de `docs/diagrama-classes-fase02.dot`; a fonte PlantUML equivalente está em `docs/diagrama-classes-fase02.puml`. Essas ferramentas não são dependências do jogo.
 
+### Extensão da arquitetura — etapa 3.1
+
+O módulo `evaluation.py` contém a função `evaluate(board, color)`, que consulta `Board.cells` e as propriedades públicas de `Piece`. A função não modifica o tabuleiro. `Minimax` utiliza diretamente essa função nos estados não terminais no limite da profundidade. O diagrama da Fase 02 permanece como registro histórico.
+
+```mermaid
+flowchart LR
+    E["evaluation.py: evaluate(board, color)"] -->|consulta| B[Board]
+    B -->|contém| P[Piece]
+```
+
 ## 5. Explicação do código atual
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.2.10"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`; na etapa 2.9, `0.2.9`. A docstring explica a finalidade do pacote.
+`__version__ = "0.3.1"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`; na etapa 2.9, `0.2.9`; na etapa 2.10, `0.2.10`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
@@ -177,7 +200,7 @@ A imagem foi renderizada com Graphviz a partir de `docs/diagrama-classes-fase02.
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.2.10`; a expectativa acompanha a versão de cada incremento.
+- `test_version()`: compara a versão com `0.3.1`; a expectativa acompanha a versão de cada incremento.
 - `test_main_output()`: executa `main(["--demo"])` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e os cenários de captura consecutiva, promoção, alternância de turnos e resultados.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
@@ -640,6 +663,74 @@ O módulo não altera as regras nem implementa inteligência artificial. Ele exe
 
 A comparação de estados e contadores verifica integração, não prova formalmente que todos os estados possíveis do jogo foram explorados. Os testes específicos das etapas anteriores continuam responsáveis pela cobertura das regras individuais.
 
+### `aiquerque/evaluation.py` — função de avaliação (etapa 3.1)
+
+A função heurística mede a diferença de material de um tabuleiro, sem escolher jogadas e sem verificar resultados terminais. Uma peça comum vale 1 e uma dama vale 3 pontos no total. O valor é calculado da perspectiva da cor recebida, que não precisa ser a cor da vez. A futura busca manterá fixa a perspectiva da IA durante a exploração da árvore.
+
+| Elemento | Explicação |
+|---|---|
+| `from .board import Board` | Importa o modelo do tabuleiro para a anotação de tipo e validação. |
+| `MAN_VALUE = 1` | Peso de uma peça comum. Nome em maiúsculas por convenção de constante em Python. |
+| `KING_VALUE = 3` | Peso de uma dama, não um bônus de três pontos. |
+| `evaluate(board: Board, color: str) -> int` | Recebe o tabuleiro e a perspectiva (`white` ou `black`); devolve a diferença inteira de material. |
+| `isinstance(board, Board)` | Valida se o objeto é um tabuleiro. |
+| `color not in ("white", "black")` | Rejeita perspectivas inválidas com `ValueError`. |
+| `score = 0` | Inicia a diferença de material em zero. |
+| `for row in board.cells` / `for piece in row` | Percorre as 64 casas através da interface pública, sem acessar `_cells`. |
+| `if piece is None: continue` | Ignora casas vazias. |
+| `KING_VALUE if piece.is_king else MAN_VALUE` | Seleciona o peso conforme o tipo da peça. |
+| `score += value` / `score -= value` | Soma o material próprio e subtrai o adversário. |
+| `return score` | Devolve a pontuação calculada, sem alterar o tabuleiro. |
+
+Fórmula: E(c) = (P_c + 3D_c) - (P_adversário + 3D_adversário), sendo P o número de peças comuns e D o número de damas. Inverter a perspectiva inverte o sinal: `evaluate(board, "white") == -evaluate(board, "black")`. O custo é O(n) para n casas; no tabuleiro fixo são 64 casas. A visão em tuplas de `Board.cells` também ocupa espaço proporcional ao número de casas; não são copiadas as instâncias de Piece.
+
+Exemplo:
+
+```python
+from aiquerque.board import Board
+from aiquerque.piece import Piece
+from aiquerque.evaluation import evaluate
+
+board = Board(setup=False)
+board.place_piece((5, 0), Piece("white"))
+board.place_piece((5, 2), Piece("white"))
+board.place_piece((7, 0), Piece("white", True))
+board.place_piece((0, 7), Piece("black", True))
+print(evaluate(board, "white"))  # 2
+print(evaluate(board, "black"))  # -2
+```
+
+Uma captura de peça comum aumenta a avaliação de quem captura em 1; capturar uma dama aumenta em 3. A promoção aumenta em 2 (de 1 para 3). Uma movimentação sem captura ou promoção não altera o material. A avaliação não considera mobilidade, posição, ameaças, histórico ou jogador da vez. Zero significa equilíbrio material, não empate. `Game.result()` determina o encerramento; a busca verificará estados terminais separadamente antes de usar esta heurística.
+
+### `tests/test_evaluation.py`
+
+`TestEvaluation` agrupa 15 testes independentes. Os imports `Board`, `Piece`, `Move` e `Game` permitem montar cenários e validar a integração com o núcleo. `evaluate`, `MAN_VALUE` e `KING_VALUE` são os elementos avaliados. `subTest` distingue entradas de teste; `assertEqual`, `assertIs`, `assertFalse` e `assertRaises` verificam pontuação, identidade, estado e exceções esperadas. Os cenários completos estão na seção 9.
+
+### `Game.copy()` e `Game.successor(move)`
+
+`copy()` cria novas peças via `Board.copy()`, preserva o índice da vez, a contagem de turnos, o contador sem progresso e uma cópia do dicionário de repetição. Os jogadores simulados são humanos inertes: a busca nunca chama `input()`. `successor()` aplica a jogada completa somente à cópia usando `play_turn()`. Dessa forma, regras de empate, vitória e captura obrigatória são reutilizadas sem duplicação.
+
+### `aiquerque/minimax.py` — busca competitiva
+
+| Elemento | Responsabilidade |
+|---|---|
+| `WIN_SCORE = 1000` | Vitória e derrota têm valor superior ao material possível. Empate vale zero. |
+| `SearchResult` | Dataclass imutável: `move`, `score`, `nodes` (inclui a raiz). |
+| `Minimax(depth)` | Valida profundidade inteira positiva, em turnos completos. |
+| `analyze(game)` | Fixa a perspectiva da cor da vez e retorna decisão e métricas. |
+| `choose_move(game)` | Retorna somente a jogada, ou None se terminal. |
+| `_search(game, depth, color)` | Recursão MAX/MIN; primeiro verifica `result()`, depois o limite de profundidade. |
+| `inf`, `-inf` | Valores iniciais para comparar qualquer pontuação real. |
+
+A busca percorre todos os sucessores sem poda. MAX escolhe o maior valor; MIN, o menor. A perspectiva não muda. Empates entre alternativas preservam a primeira jogada legal. Complexidade de tempo em número de nós: O(b^d), para fator de ramificação b e profundidade d; copiar histórico acrescenta custo por nó. A heurística não considera mobilidade ou posicionamento. Não há treinamento.
+
+```python
+from aiquerque.game import Game
+from aiquerque.minimax import Minimax
+result = Minimax(3).analyze(Game())
+print(result.move, result.score, result.nodes)
+```
+
 ## 6. Regras do jogo
 
 Variante didática de damas, não uma implementação integral das regras brasileiras oficiais:
@@ -654,9 +745,9 @@ Variante didática de damas, não uma implementação integral das regras brasil
 
 A representação e a promoção da peça foram validadas na etapa 2.1; a representação de jogadas foi validada na etapa 2.2; a configuração inicial do tabuleiro foi validada na etapa 2.3. A etapa 2.4 implementa deslocamentos comuns de peças não promovidas. `simple_moves()` lista deslocamentos sem considerar captura obrigatória. A etapa 2.5 acrescenta capturas simples e consecutivas, com prioridade obrigatória em `legal_moves()` e validação em `apply_move()`. A etapa 2.6 integra a promoção automática e os deslocamentos e capturas das damas. A etapa 2.7 implementa o controle de turnos em Game: brancas começam, apenas a cor da vez pode jogar e cada jogada completa válida alterna o jogador. A escolha humana utiliza a lista de jogadas legais do tabuleiro. A etapa 2.8 implementa vitória por ausência de peças ou bloqueio do jogador da vez, empate por três ocorrências da mesma posição ou 40 turnos individuais consecutivos sem captura/promoção, e impede novas jogadas após o encerramento. A etapa 2.9 integra todas essas regras ao ciclo interativo de uma partida humana.
 
-## 7. IA planejada
+## 7. Inteligência artificial
 
-Minimax com profundidade limitada; avaliação inicial por diferença de material, atribuindo peso 1 a peças comuns e 3 a damas. Vitória, derrota e empate terão tratamento terminal próprio. Uma sequência de capturas representa um único turno na árvore de busca. A poda Alfa-Beta será implementada e comparada com a versão sem poda. Nenhum algoritmo de IA foi implementado nesta versão.
+A parte 1 implementa a função de avaliação por diferença de material (pesos 1 e 3) e o Minimax com profundidade limitada, perspectiva fixa e alternância MAX/MIN. Vitória, derrota e empate terão tratamento terminal próprio; a avaliação material não substitui `Game.result()`. Uma sequência de capturas representa um único turno na árvore de busca. A poda Alfa-Beta será implementada e comparada com a versão sem poda. A busca Minimax já está implementada e pode ser chamada programaticamente; o modo de partida continua Humano × Humano.
 
 ## 8. Instalação e execução (Windows / PowerShell)
 
@@ -1185,13 +1276,45 @@ Essas escolhas servem apenas para exercitar cenários do jogo. As proporções d
 
 O núcleo das regras e o terminal foram preservados. A versão atual continua sendo um jogo Humano × Humano, sem Minimax implementado. A validação integrada estabelece uma base de regressão para o desenvolvimento do agente computacional.
 
+### Etapa 3.1 — avaliação heurística (v0.3.1)
+
+| Teste | Cenário e resultado esperado |
+|---|---|
+| `test_weights` | Pesos 1 e 3. |
+| `test_initial_board` | Avaliação zero para ambas as cores. |
+| `test_empty_board` | Diferença de material zero. |
+| `test_common_piece` | Uma peça comum vale 1. |
+| `test_king_value` | Uma dama vale 3. |
+| `test_mixed_material` | Material 5 contra 3: +2 e -2. |
+| `test_equal_material_different_counts` | Três comuns equivalem materialmente a uma dama. |
+| `test_opposite_perspectives` | A inversão da perspectiva inverte o sinal. |
+| `test_invalid_color` | Perspectivas inválidas lançam ValueError. |
+| `test_invalid_board` | Objetos que não são Board lançam ValueError. |
+| `test_evaluation_does_not_mutate` | Avaliações repetidas preservam estado e identidade da peça. |
+| `test_simple_move_preserves_score` | Deslocamento sem captura ou promoção preserva a avaliação. |
+| `test_capture_king_changes_score` | Captura de dama melhora a pontuação em 3. |
+| `test_promotion_changes_score_in_copy` | Promoção na cópia melhora em 2 sem alterar o original. |
+| `test_material_is_not_terminal_result` | Avaliação zero pode coexistir com derrota por bloqueio. |
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest tests.test_evaluation -v
+.\.venv\Scripts\python.exe -c "from aiquerque.board import Board; from aiquerque.evaluation import evaluate; print(evaluate(Board(), 'white'))"
+```
+
+Resultado interno (Python 3.13.5): **197 testes aprovados, zero falhas** (182 anteriores + 15 novos). A suíte isolada passou com 15 testes. A demonstração do tabuleiro inicial retorna 0; o exemplo de material misto retorna 2 e -2. Consulte [o log da etapa 3.1](docs/testes-etapa03-01.txt).
+
+### Parte 1 — estados e Minimax (v0.3.1)
+
+16 testes adicionais em `tests/test_minimax.py`: validação de profundidade e Game, cópia de histórico, isolamento de sucessores, repetição, jogada inválida, árvore inicial, vitória/derrota/empate terminais, captura final, captura múltipla, preferência por capturar dama, antecipação de resposta adversária, perspectiva preta e preservação da partida. **213 testes aprovados** (182 da Fase 02 + 15 de avaliação + 16 novos). Consulte [log completo](docs/testes-fase03-parte1.txt).
+
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
 |---|---|---|
 | 01 — Definição e estrutura | 26/11/2026 | Concluída (v0.1.0). |
-| 02 — Corpo do sistema | 03/12/2026 | Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) resultados da partida (v0.2.8) e partida interativa pelo terminal (v0.2.9); validação integrada e UML implementado (v0.2.10). |
-| 03 — Cérebro do sistema | 10/12/2026 | Planejada: Minimax, Alfa-Beta e métricas. |
+| 02 — Corpo do sistema | 03/12/2026 | Concluída: Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) resultados da partida (v0.2.8) e partida interativa pelo terminal (v0.2.9); validação integrada e UML implementado (v0.2.10). |
+| 03 — Cérebro do sistema | 10/12/2026 | Parte 1: avaliação, estados e Minimax (v0.3.1). |
 | 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
 
 
@@ -1200,3 +1323,11 @@ O núcleo das regras e o terminal foram preservados. A versão atual continua se
 - IFS — Campus Itabaiana. *Projeto Inteligência Artificial*. Roteiro da disciplina, 2026.
 - RUSSELL, Stuart; NORVIG, Peter. *Inteligência Artificial: Uma Abordagem Moderna*. 4. ed. Elsevier (referência indicada no roteiro).
 - Documentação Python: https://docs.python.org/3/ (consulta recomendada).
+
+
+### Materiais acadêmicos e videoaulas — Fase 03
+
+- HARVARD. CS50 AI, [Search — notas](https://cs50.harvard.edu/ai/notes/0/) e [aula em vídeo](https://cs50.harvard.edu/ai/weeks/0/): estados, utilidade terminal, Minimax e profundidade limitada.
+- UC BERKELEY. CS 188, [Minimax](https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html): fundamentação da recursão MAX/MIN e poda.
+- TECH WITH TIM. [Python Checkers AI — parte 1](https://www.youtube.com/watch?v=RjdrFHEgV2o) e [parte 2](https://www.youtube.com/watch?v=mYbrH1Cl3nw): material complementar em inglês para entender busca aplicada a damas; o AIquerque possui regras e arquitetura próprias.
+- Python, [dataclasses](https://docs.python.org/3/library/dataclasses.html) e [unittest](https://docs.python.org/3/library/unittest.html): representação de resultados e testes.

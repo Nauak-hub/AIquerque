@@ -1,0 +1,415 @@
+test_cells_read_only (test_board.TestBoard.test_cells_read_only)
+A visão pública não permite substituir diretamente uma casa. ... ok
+test_copy_independent (test_board.TestBoard.test_copy_independent)
+Alterar uma peça ou preencher uma casa na cópia não afeta a origem. ... ok
+test_copy_preserves_state (test_board.TestBoard.test_copy_preserves_state)
+A cópia conserva posições, cores e damas, com objetos distintos. ... ok
+test_dimensions (test_board.TestBoard.test_dimensions)
+O tabuleiro possui oito linhas de oito casas. ... ok
+test_empty_board (test_board.TestBoard.test_empty_board)
+setup=False cria 64 casas vazias e nenhuma peça. ... ok
+test_get_piece (test_board.TestBoard.test_get_piece)
+A consulta distingue uma casa ocupada de uma casa vazia. ... ok
+test_independent_pieces_and_boards (test_board.TestBoard.test_independent_pieces_and_boards)
+Peças iniciais e tabuleiros distintos não compartilham instâncias. ... ok
+test_initial_counts (test_board.TestBoard.test_initial_counts)
+A posição inicial possui doze peças de cada cor e 40 vazias. ... ok
+test_initial_positions (test_board.TestBoard.test_initial_positions)
+Confere cada uma das 64 casas da posição inicial. ... ok
+test_invalid_color (test_board.TestBoard.test_invalid_color)
+Contagens de cores desconhecidas são rejeitadas. ... ok
+test_invalid_coordinates (test_board.TestBoard.test_invalid_coordinates)
+Consulta e inserção rejeitam casas fora dos limites ou malformadas. ... ok
+test_invalid_setup (test_board.TestBoard.test_invalid_setup)
+Valores que não são booleanos não configuram o tabuleiro. ... ok
+test_place_piece (test_board.TestBoard.test_place_piece)
+Uma casa escura livre recebe a peça informada, sem mudar outras casas. ... ok
+test_reject_invalid_piece (test_board.TestBoard.test_reject_invalid_piece)
+A casa só aceita objetos Piece, não textos ou None. ... ok
+test_reject_light_square (test_board.TestBoard.test_reject_light_square)
+Uma casa clara não pode receber uma peça. ... ok
+test_reject_occupied_square (test_board.TestBoard.test_reject_occupied_square)
+A inserção não substitui uma peça existente. ... ok
+test_reject_same_instance_twice (test_board.TestBoard.test_reject_same_instance_twice)
+Uma instância de peça não ocupa duas casas ao mesmo tempo. ... ok
+test_text_representation (test_board.TestBoard.test_text_representation)
+O texto mostra coordenadas, casas vazias e os quatro tipos de peça. ... ok
+test_apply_black_capture (test_capture.TestCapture.test_apply_black_capture)
+A aplicação de uma captura funciona também para as pretas. ... ok
+test_apply_single_capture (test_capture.TestCapture.test_apply_single_capture)
+Uma captura retira o adversário e transfere a mesma instância. ... ok
+test_black_capture (test_capture.TestCapture.test_black_capture)
+Pretas saltam para linhas maiores. ... ok
+test_branching_sequences (test_capture.TestCapture.test_branching_sequences)
+Após um salto, as duas continuações são exploradas separadamente. ... ok
+test_capture_both_diagonals (test_capture.TestCapture.test_capture_both_diagonals)
+Uma peça pode escolher entre capturas à esquerda e à direita. ... ok
+test_capture_edges (test_capture.TestCapture.test_capture_edges)
+Saltos fora dos limites não acessam índices negativos ou inexistentes. ... ok
+test_copy_capture_independent (test_capture.TestCapture.test_copy_capture_independent)
+Executar uma captura em uma cópia não modifica o tabuleiro original. ... ok
+test_friendly_piece (test_capture.TestCapture.test_friendly_piece)
+Não é permitido capturar uma peça da própria cor. ... ok
+test_generation_preserves_board (test_capture.TestCapture.test_generation_preserves_board)
+Explorar caminhos alternativos não altera peças nem a matriz real. ... ok
+test_invalid_color (test_capture.TestCapture.test_invalid_color)
+Ambas as consultas rejeitam cores desconhecidas. ... ok
+test_king_capture_scope (test_capture.TestCapture.test_king_capture_scope)
+Damas podem capturar e também podem ser capturadas. ... ok
+test_last_row_ends_capture (test_capture.TestCapture.test_last_row_ends_capture)
+Chegar à última linha encerra a sequência e promove a peça. ... ok
+test_legal_moves_without_capture (test_capture.TestCapture.test_legal_moves_without_capture)
+Sem capturas, a geração legal reutiliza os movimentos comuns. ... ok
+test_mandatory_capture (test_capture.TestCapture.test_mandatory_capture)
+Captura de uma peça impede um passo comum de outra peça da cor. ... ok
+test_multiple_captures (test_capture.TestCapture.test_multiple_captures)
+Dois saltos são gerados e aplicados como um turno único. ... ok
+test_no_backward_capture (test_capture.TestCapture.test_no_backward_capture)
+Peças comuns não capturam para trás nesta variante. ... ok
+test_no_enemy (test_capture.TestCapture.test_no_enemy)
+Uma casa intermediária vazia não permite saltar. ... ok
+test_no_maximum_capture_rule (test_capture.TestCapture.test_no_maximum_capture_rule)
+Sequências completas de tamanhos diferentes são igualmente legais. ... ok
+test_occupied_landing (test_capture.TestCapture.test_occupied_landing)
+A chegada precisa estar vazia, independentemente da cor ocupante. ... ok
+test_reject_incomplete_sequence (test_capture.TestCapture.test_reject_incomplete_sequence)
+É inválido parar no primeiro salto quando a mesma peça pode continuar. ... ok
+test_same_piece_continuation (test_capture.TestCapture.test_same_piece_continuation)
+A existência de outra peça que captura não prolonga o turno atual. ... ok
+test_three_captures (test_capture.TestCapture.test_three_captures)
+A recursão não limita a sequência a apenas dois saltos. ... ok
+test_white_capture (test_capture.TestCapture.test_white_capture)
+Brancas saltam para linhas menores e registram a casa adversária. ... ok
+test_wrong_capture_data (test_capture.TestCapture.test_wrong_capture_data)
+Casas capturadas incorretas ou em ordem errada não alteram o estado. ... ok
+test_capture_king_changes_score (test_evaluation.TestEvaluation.test_capture_king_changes_score)
+Capturar uma dama adversária melhora a avaliação em três pontos. ... ok
+test_common_piece (test_evaluation.TestEvaluation.test_common_piece)
+Uma peça comum vale exatamente um ponto para a própria cor. ... ok
+test_empty_board (test_evaluation.TestEvaluation.test_empty_board)
+Um tabuleiro vazio tem diferença material zero, não resultado de jogo. ... ok
+test_equal_material_different_counts (test_evaluation.TestEvaluation.test_equal_material_different_counts)
+Três comuns têm o mesmo material de uma dama. ... ok
+test_evaluation_does_not_mutate (test_evaluation.TestEvaluation.test_evaluation_does_not_mutate)
+Consultas repetidas preservam casas, identidade e estado das peças. ... ok
+test_initial_board (test_evaluation.TestEvaluation.test_initial_board)
+As doze peças de cada lado começam com material igual. ... ok
+test_invalid_board (test_evaluation.TestEvaluation.test_invalid_board)
+Somente objetos Board podem ser avaliados. ... ok
+test_invalid_color (test_evaluation.TestEvaluation.test_invalid_color)
+Cores e tipos inválidos não são aceitos. ... ok
+test_king_value (test_evaluation.TestEvaluation.test_king_value)
+Uma dama vale três pontos, em ambas as cores. ... ok
+test_material_is_not_terminal_result (test_evaluation.TestEvaluation.test_material_is_not_terminal_result)
+Material equilibrado pode coexistir com derrota por bloqueio. ... ok
+test_mixed_material (test_evaluation.TestEvaluation.test_mixed_material)
+Duas comuns e uma dama brancas contra uma dama preta: 5 - 3. ... ok
+test_opposite_perspectives (test_evaluation.TestEvaluation.test_opposite_perspectives)
+A troca da perspectiva inverte exatamente o sinal da avaliação. ... ok
+test_promotion_changes_score_in_copy (test_evaluation.TestEvaluation.test_promotion_changes_score_in_copy)
+Promover aumenta em dois pontos e não afeta a posição original. ... ok
+test_simple_move_preserves_score (test_evaluation.TestEvaluation.test_simple_move_preserves_score)
+Deslocar sem capturar ou promover não muda o material. ... ok
+test_weights (test_evaluation.TestEvaluation.test_weights)
+Confirma os pesos definidos para comuns e damas. ... ok
+test_alternating_turns (test_game.TestGame.test_alternating_turns)
+Uma jogada branca e uma preta completam dois turnos. ... ok
+test_custom_board (test_game.TestGame.test_custom_board)
+Um cenário fornecido é utilizado como tabuleiro da partida. ... ok
+test_independent_games (test_game.TestGame.test_independent_games)
+Partidas padrão não compartilham tabuleiros nem jogadores. ... ok
+test_initial_state (test_game.TestGame.test_initial_state)
+Brancas começam, com 24 peças e nenhum turno completo. ... ok
+test_invalid_board (test_game.TestGame.test_invalid_board)
+Rejeita um objeto que não represente um tabuleiro. ... ok
+test_invalid_players (test_game.TestGame.test_invalid_players)
+Rejeita objetos de outro tipo ou jogadores com a cor trocada. ... ok
+test_legal_moves_current_color (test_game.TestGame.test_legal_moves_current_color)
+A consulta acompanha o jogador da vez após uma jogada. ... ok
+test_mandatory_capture (test_game.TestGame.test_mandatory_capture)
+Game mantém a prioridade das capturas determinada pelo tabuleiro. ... ok
+test_multiple_capture_one_turn (test_game.TestGame.test_multiple_capture_one_turn)
+Dois saltos da mesma peça contam como um único turno. ... ok
+test_no_legal_moves (test_game.TestGame.test_no_legal_moves)
+Sem alternativas, a consulta retorna lista vazia sem trocar a vez. ... ok
+test_polymorphism (test_game.TestGame.test_polymorphism)
+Game aceita uma implementação diferente do contrato Player. ... ok
+test_promotion_passes_turn (test_game.TestGame.test_promotion_passes_turn)
+A promoção acontece antes da troca do jogador da vez. ... ok
+test_read_only_properties (test_game.TestGame.test_read_only_properties)
+As propriedades públicas não permitem trocar o estado por atribuição. ... ok
+test_reject_empty_origin (test_game.TestGame.test_reject_empty_origin)
+Não se pode jogar a partir de uma casa vazia. ... ok
+test_reject_incomplete_capture (test_game.TestGame.test_reject_incomplete_capture)
+Uma sequência interrompida não muda o estado nem o turno. ... ok
+test_reject_invalid_geometry (test_game.TestGame.test_reject_invalid_geometry)
+Board rejeita geometria proibida sem passar a vez. ... ok
+test_reject_invalid_type (test_game.TestGame.test_reject_invalid_type)
+Uma string não substitui o objeto Move. ... ok
+test_reject_opponent_move (test_game.TestGame.test_reject_opponent_move)
+Pretas não podem jogar no primeiro turno, mesmo com jogada legal. ... ok
+test_reject_same_player_twice (test_game.TestGame.test_reject_same_player_twice)
+Brancas não podem jogar novamente antes das pretas. ... ok
+test_black_capture_promotion (test_king.TestKing.test_black_capture_promotion)
+Uma captura preta também pode promover a peça. ... ok
+test_black_promotion (test_king.TestKing.test_black_promotion)
+A preta vira dama na linha sete. ... ok
+test_generation_does_not_promote (test_king.TestKing.test_generation_does_not_promote)
+Consultar uma jogada de promoção não altera a peça real. ... ok
+test_king_backward_capture (test_king.TestKing.test_king_backward_capture)
+Damas das duas cores podem capturar para trás. ... ok
+test_king_backward_move (test_king.TestKing.test_king_backward_move)
+Uma dama branca recua e mantém seu estado de promoção. ... ok
+test_king_capture_cycle (test_king.TestKing.test_king_capture_cycle)
+Uma dama pode voltar à origem sem recapturar adversários removidos. ... ok
+test_king_capture_four_directions (test_king.TestKing.test_king_capture_four_directions)
+Uma dama pode iniciar um salto em qualquer diagonal. ... ok
+test_king_capture_mandatory (test_king.TestKing.test_king_capture_mandatory)
+Uma captura de dama impede movimento comum de outra peça. ... ok
+test_king_changes_direction (test_king.TestKing.test_king_changes_direction)
+Uma sequência pode alternar o sentido vertical entre saltos. ... ok
+test_king_crosses_last_row (test_king.TestKing.test_king_crosses_last_row)
+Uma dama já promovida pode continuar capturando após chegar à borda. ... ok
+test_king_edges (test_king.TestKing.test_king_edges)
+No canto, a dama não atravessa as bordas da matriz. ... ok
+test_king_four_directions (test_king.TestKing.test_king_four_directions)
+Damas de ambas as cores podem usar as quatro diagonais. ... ok
+test_king_no_long_slide (test_king.TestKing.test_king_no_long_slide)
+A variante não permite deslizar várias casas vazias. ... ok
+test_king_occupied_destination (test_king.TestKing.test_king_occupied_destination)
+Uma casa ocupada não é destino de movimento comum. ... ok
+test_multiple_capture_promotion (test_king.TestKing.test_multiple_capture_promotion)
+A promoção ocorre após todos os saltos de uma peça comum. ... ok
+test_no_early_promotion (test_king.TestKing.test_no_early_promotion)
+Avançar sem chegar à última linha conserva a peça comum. ... ok
+test_promotion_ends_sequence (test_king.TestKing.test_promotion_ends_sequence)
+A peça não continua como dama no turno em que foi promovida. ... ok
+test_promotion_on_copy (test_king.TestKing.test_promotion_on_copy)
+Promover numa simulação não promove a peça do tabuleiro original. ... ok
+test_reject_incomplete_king_capture (test_king.TestKing.test_reject_incomplete_king_capture)
+Uma dama deve concluir todos os saltos disponíveis da sequência. ... ok
+test_white_capture_promotion (test_king.TestKing.test_white_capture_promotion)
+Uma captura branca também pode promover a peça. ... ok
+test_white_promotion (test_king.TestKing.test_white_promotion)
+A branca vira dama na linha zero, preservando a instância. ... ok
+test_avoids_opponent_capture (test_minimax.TestMinimax.test_avoids_opponent_capture) ... ok
+test_black_perspective (test_minimax.TestMinimax.test_black_perspective) ... ok
+test_capture_win_at_depth_limit (test_minimax.TestMinimax.test_capture_win_at_depth_limit) ... ok
+test_copy_preserves_turn_and_history (test_minimax.TestMinimax.test_copy_preserves_turn_and_history) ... ok
+test_depth_validation (test_minimax.TestMinimax.test_depth_validation) ... ok
+test_initial_depth_one (test_minimax.TestMinimax.test_initial_depth_one) ... ok
+test_invalid_game (test_minimax.TestMinimax.test_invalid_game) ... ok
+test_multiple_capture_one_level (test_minimax.TestMinimax.test_multiple_capture_one_level) ... ok
+test_prefers_capture_king (test_minimax.TestMinimax.test_prefers_capture_king) ... ok
+test_search_does_not_mutate (test_minimax.TestMinimax.test_search_does_not_mutate) ... ok
+test_successor_independent (test_minimax.TestMinimax.test_successor_independent) ... ok
+test_successor_invalid (test_minimax.TestMinimax.test_successor_invalid) ... ok
+test_successor_preserves_repetition (test_minimax.TestMinimax.test_successor_preserves_repetition) ... ok
+test_terminal_draw (test_minimax.TestMinimax.test_terminal_draw) ... ok
+test_terminal_loss (test_minimax.TestMinimax.test_terminal_loss) ... ok
+test_terminal_win (test_minimax.TestMinimax.test_terminal_win) ... ok
+test_coordinate_out_of_bounds (test_move.TestMove.test_coordinate_out_of_bounds)
+As linhas e colunas devem estar entre 0 e 7. ... ok
+test_equality_by_value (test_move.TestMove.test_equality_by_value)
+Jogadas de mesmo conteúdo são iguais, mesmo sendo objetos distintos. ... ok
+test_immutable_move (test_move.TestMove.test_immutable_move)
+Não é possível substituir o caminho ou as capturas de uma jogada. ... ok
+test_inconsistent_capture_count (test_move.TestMove.test_inconsistent_capture_count)
+O número de capturas deve coincidir com o número de saltos. ... ok
+test_invalid_capture_coordinate (test_move.TestMove.test_invalid_capture_coordinate)
+As casas capturadas também precisam estar dentro do tabuleiro. ... ok
+test_invalid_coordinate_format (test_move.TestMove.test_invalid_coordinate_format)
+Rejeita casas sem exatamente duas coordenadas em uma tupla. ... ok
+test_invalid_coordinate_type (test_move.TestMove.test_invalid_coordinate_type)
+Rejeita valores que não são inteiros, inclusive booleanos. ... ok
+test_multiple_captures (test_move.TestMove.test_multiple_captures)
+Dois saltos são armazenados como um único turno. ... ok
+test_multiple_steps_without_capture (test_move.TestMove.test_multiple_steps_without_capture)
+Uma jogada comum não pode representar vários deslocamentos. ... ok
+test_mutable_sequences_rejected (test_move.TestMove.test_mutable_sequences_rejected)
+Listas não são aceitas, pois poderiam alterar a jogada depois. ... ok
+test_normal_move (test_move.TestMove.test_normal_move)
+Uma jogada comum armazena origem e destino, sem capturas. ... ok
+test_short_path (test_move.TestMove.test_short_path)
+Sem origem e destino, a representação deve ser rejeitada. ... ok
+test_single_capture (test_move.TestMove.test_single_capture)
+Uma captura armazena o salto e a casa da peça adversária. ... ok
+test_apply_black_move (test_movement.TestMovement.test_apply_black_move)
+A aplicação funciona também para uma peça preta. ... ok
+test_apply_valid_move (test_movement.TestMovement.test_apply_valid_move)
+A aplicação transfere a mesma peça e conserva as contagens. ... ok
+test_black_direction (test_movement.TestMovement.test_black_direction)
+Pretas avançam para linhas maiores, em duas diagonais. ... ok
+test_board_edges (test_movement.TestMovement.test_board_edges)
+Não há retorno pela borda nem acesso a índices fora da matriz. ... ok
+test_copy_move_independent (test_movement.TestMovement.test_copy_move_independent)
+Mover uma peça na cópia conserva o estado do original. ... ok
+test_empty_board (test_movement.TestMovement.test_empty_board)
+Sem peças, a lista de movimentos é vazia para ambas as cores. ... ok
+test_generation_preserves_board (test_movement.TestMovement.test_generation_preserves_board)
+Consultar movimentos não altera nenhuma peça ou casa. ... ok
+test_initial_moves (test_movement.TestMovement.test_initial_moves)
+Cada jogador começa com exatamente sete deslocamentos comuns. ... ok
+test_invalid_color (test_movement.TestMovement.test_invalid_color)
+Uma cor desconhecida é rejeitada. ... ok
+test_king_movement_scope (test_movement.TestMovement.test_king_movement_scope)
+Damas se movem uma casa diagonal, mas não podem deslizar duas. ... ok
+test_last_row (test_movement.TestMovement.test_last_row)
+Peças comuns na última linha não geram passos fora do tabuleiro. ... ok
+test_occupied_destinations (test_movement.TestMovement.test_occupied_destinations)
+Casas ocupadas por qualquer cor bloqueiam o movimento comum. ... ok
+test_reject_capture (test_movement.TestMovement.test_reject_capture)
+Uma captura com casa intermediária incorreta é rejeitada. ... ok
+test_reject_empty_origin (test_movement.TestMovement.test_reject_empty_origin)
+Não é possível mover uma casa vazia. ... ok
+test_reject_invalid_geometry (test_movement.TestMovement.test_reject_invalid_geometry)
+Horizontal, vertical, retorno e salto sem captura são recusados. ... ok
+test_reject_occupied_destination (test_movement.TestMovement.test_reject_occupied_destination)
+Uma tentativa inválida não substitui a peça que ocupa o destino. ... ok
+test_reject_wrong_type (test_movement.TestMovement.test_reject_wrong_type)
+A aplicação exige uma instância da classe Move. ... ok
+test_white_direction (test_movement.TestMovement.test_white_direction)
+Brancas avançam para linhas menores, em duas diagonais. ... ok
+test_cli_complete_match (test_phase02.TestPhase02.test_cli_complete_match)
+Uma partida real pelo terminal termina sem erro ou entrada extra. ... ok
+test_cli_demo (test_phase02.TestPhase02.test_cli_demo)
+Demonstrações anteriores funcionam sem solicitar entrada. ... ok
+test_cli_invalid_input_and_quit (test_phase02.TestPhase02.test_cli_invalid_input_and_quit)
+Entrada inválida e saída voluntária não executam turno. ... ok
+test_fixed_choice_matches (test_phase02.TestPhase02.test_fixed_choice_matches)
+Primeira/última alternativa em quatro combinações de jogadores. ... ok
+test_reproducible_match (test_phase02.TestPhase02.test_reproducible_match)
+A mesma semente produz as mesmas métricas e o mesmo resultado. ... ok
+test_seeded_random_matches (test_phase02.TestPhase02.test_seeded_random_matches)
+24 partidas com escolhas sorteadas e sementes de 0 a 23. ... ok
+test_black_piece (test_piece.TestPiece.test_black_piece)
+Uma peça preta começa como peça comum. ... ok
+test_color_read_only (test_piece.TestPiece.test_color_read_only)
+A interface pública não permite trocar a cor por atribuição. ... ok
+test_create_king (test_piece.TestPiece.test_create_king)
+É possível criar diretamente uma dama para cenários de teste. ... ok
+test_independent_pieces (test_piece.TestPiece.test_independent_pieces)
+Promover uma instância não promove outra peça da mesma cor. ... ok
+test_invalid_color (test_piece.TestPiece.test_invalid_color)
+Cores fora do conjunto permitido são rejeitadas. ... ok
+test_invalid_king_value (test_piece.TestPiece.test_invalid_king_value)
+O estado de promoção deve ser booleano, não texto ou número. ... ok
+test_king_read_only (test_piece.TestPiece.test_king_read_only)
+A promoção deve acontecer pelo método, não por atribuição pública. ... ok
+test_promote (test_piece.TestPiece.test_promote)
+Promover transforma uma peça comum em dama. ... ok
+test_promote_twice (test_piece.TestPiece.test_promote_twice)
+Promover uma dama novamente não altera sua cor ou seu tipo. ... ok
+test_white_piece (test_piece.TestPiece.test_white_piece)
+Uma peça branca começa como peça comum. ... ok
+test_abstract_player (test_player.TestPlayer.test_abstract_player)
+Player não pode ser criado sem implementar choose_move. ... ok
+test_choice_does_not_change_board (test_player.TestPlayer.test_choice_does_not_change_board)
+Escolher não executa a jogada; o tabuleiro permanece igual. ... ok
+test_choose_move (test_player.TestPlayer.test_choose_move)
+A segunda opção numerada corresponde ao índice 1 da lista. ... ok
+test_color_read_only (test_player.TestPlayer.test_color_read_only)
+A propriedade pública não permite trocar a cor. ... ok
+test_colors (test_player.TestPlayer.test_colors)
+As duas cores são aceitas e preservadas. ... ok
+test_human_inherits_player (test_player.TestPlayer.test_human_inherits_player)
+HumanPlayer respeita o contrato da classe base. ... ok
+test_invalid_color (test_player.TestPlayer.test_invalid_color)
+O jogador não pode possuir uma cor desconhecida. ... ok
+test_mandatory_capture_choice (test_player.TestPlayer.test_mandatory_capture_choice)
+O humano recebe uma sequência completa, respeitando a captura obrigatória. ... ok
+test_no_moves (test_player.TestPlayer.test_no_moves)
+Sem alternativas, retorna None sem solicitar entrada. ... ok
+test_retry_invalid_input (test_player.TestPlayer.test_retry_invalid_input)
+Texto, zero e índice acima do limite são rejeitados antes da escolha. ... ok
+test_black_blocked_after_turn (test_result.TestResult.test_black_blocked_after_turn)
+A vitória branca ocorre quando chega a vez da preta bloqueada. ... ok
+test_black_no_pieces (test_result.TestResult.test_black_no_pieces)
+Pretas sem material perdem mesmo antes do primeiro turno. ... ok
+test_black_wins_last_capture (test_result.TestResult.test_black_wins_last_capture)
+Depois de um passo branco, a preta captura a última branca. ... ok
+test_capture_resets_quiet_turns (test_result.TestResult.test_capture_resets_quiet_turns)
+Uma captura depois de um movimento comum zera o contador. ... ok
+test_empty_artificial_board (test_result.TestResult.test_empty_artificial_board)
+Caso artificial sem material de ambos: perde a cor da vez. ... ok
+test_existing_king_does_not_reset (test_result.TestResult.test_existing_king_does_not_reset)
+Uma dama que retorna à última linha não é promovida de novo. ... ok
+test_forty_quiet_turns (test_result.TestResult.test_forty_quiet_turns)
+Ciclos de 4 e 6 posições evitam a terceira ocorrência antes de 40. ... ok
+test_independent_histories (test_result.TestResult.test_independent_histories)
+Cada Game possui seu próprio histórico e contador. ... ok
+test_initial_ongoing (test_result.TestResult.test_initial_ongoing)
+A posição inicial normal não possui vencedor ou empate. ... ok
+test_initial_position_counted (test_result.TestResult.test_initial_position_counted)
+A posição de partida é a primeira ocorrência do histórico. ... ok
+test_invalid_turn_does_not_change_history (test_result.TestResult.test_invalid_turn_does_not_change_history)
+Jogada inválida não altera contadores nem registra ocorrência. ... ok
+test_position_key_by_content (test_result.TestResult.test_position_key_by_content)
+Instâncias distintas com conteúdo igual têm a mesma chave. ... ok
+test_position_key_includes_king (test_result.TestResult.test_position_key_includes_king)
+Peça comum e dama não representam a mesma posição. ... ok
+test_position_key_includes_turn (test_result.TestResult.test_position_key_includes_turn)
+A mesma matriz com outra cor na vez tem outra chave. ... ok
+test_promotion_resets_quiet_turns (test_result.TestResult.test_promotion_resets_quiet_turns)
+Uma promoção sem captura também reinicia a contagem. ... ok
+test_queries_do_not_change_history (test_result.TestResult.test_queries_do_not_change_history)
+Consultar resultado e jogadas não conta como um novo turno. ... ok
+test_quiet_turn_increment (test_result.TestResult.test_quiet_turn_increment)
+Dois deslocamentos sem promoção ou captura somam dois turnos. ... ok
+test_quiet_turns_read_only (test_result.TestResult.test_quiet_turns_read_only)
+O contador é uma propriedade sem setter público. ... ok
+test_reject_after_draw (test_result.TestResult.test_reject_after_draw)
+Após empate, a posição e os contadores permanecem inalterados. ... ok
+test_reject_after_win (test_result.TestResult.test_reject_after_win)
+Não é permitido jogar após vitória, mesmo se Board aceitar. ... ok
+test_second_occurrence_ongoing (test_result.TestResult.test_second_occurrence_ongoing)
+A primeira repetição produz duas ocorrências, não um empate. ... ok
+test_threefold_repetition (test_result.TestResult.test_threefold_repetition)
+A terceira ocorrência termina a partida após oito turnos. ... ok
+test_white_blocked (test_result.TestResult.test_white_blocked)
+Peça branca bloqueada perde mesmo sem ter sido capturada. ... ok
+test_white_no_pieces (test_result.TestResult.test_white_no_pieces)
+Brancas sem material perdem na posição inicial personalizada. ... ok
+test_white_wins_last_capture (test_result.TestResult.test_white_wins_last_capture)
+Capturar a última preta produz vitória branca. ... ok
+test_win_precedes_draw (test_result.TestResult.test_win_precedes_draw)
+Isola a prioridade: vitória por bloqueio vence os dois limiares. ... ok
+test_main_output (test_startup.TestStartup.test_main_output)
+Verifica a saída completa, incluindo captura, promoção, turnos e resultados. ... ok
+test_version (test_startup.TestStartup.test_version)
+Confirma que a versão desta etapa está definida no pacote. ... ok
+test_alternating_turns (test_terminal.TestTerminal.test_alternating_turns)
+Duas escolhas reais alternam as cores e atualizam a matriz. ... ok
+test_black_win (test_terminal.TestTerminal.test_black_win)
+Uma partida já terminada por bloqueio não solicita entrada. ... ok
+test_capture_and_white_win (test_terminal.TestTerminal.test_capture_and_white_win)
+A última captura exibe o resultado e não pede outro movimento. ... ok
+test_complete_match_from_initial_board (test_terminal.TestTerminal.test_complete_match_from_initial_board)
+Escolher sempre a primeira opção termina uma partida real de 24 peças. ... ok
+test_eof (test_terminal.TestTerminal.test_eof)
+Fim de entrada encerra sem propagar EOFError. ... ok
+test_initial_display (test_terminal.TestTerminal.test_initial_display)
+O tabuleiro inicial e as opções aparecem antes da primeira escolha. ... ok
+test_invalid_inputs (test_terminal.TestTerminal.test_invalid_inputs)
+Entradas inválidas não contam como turnos nem mudam o jogador. ... ok
+test_keyboard_interrupt (test_terminal.TestTerminal.test_keyboard_interrupt)
+Ctrl+C durante a escolha interrompe sem traceback. ... ok
+test_main_default (test_terminal.TestTerminal.test_main_default)
+Sem opções, main inicia o modo interativo. ... ok
+test_main_demo (test_terminal.TestTerminal.test_main_demo)
+--demo seleciona apenas as demonstrações anteriores. ... ok
+test_multiple_capture (test_terminal.TestTerminal.test_multiple_capture)
+A opção de dois saltos aplica a sequência inteira em um turno. ... ok
+test_promotion (test_terminal.TestTerminal.test_promotion)
+A promoção é exibida como B no tabuleiro e a vez passa às pretas. ... ok
+test_quit (test_terminal.TestTerminal.test_quit)
+q encerra a sessão sem declarar empate ou modificar a partida. ... ok
+test_threefold_draw (test_terminal.TestTerminal.test_threefold_draw)
+Duas repetições completas, escolhidas por números, encerram a partida. ... ok
+test_uppercase_quit (test_terminal.TestTerminal.test_uppercase_quit)
+A opção Q também funciona com espaços. ... ok
+
+----------------------------------------------------------------------
+Ran 213 tests in 5.141s
+
+OK
