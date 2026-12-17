@@ -2,6 +2,10 @@
 
 # ABC e abstractmethod permitem definir uma classe abstrata em Python.
 from abc import ABC, abstractmethod
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .game import Game
 
 from .board import Board
 from .move import Move
@@ -25,6 +29,11 @@ class Player(ABC):
     def choose_move(self, board: Board) -> Move | None:
         """Escolhe uma jogada legal ou retorna None se não houver opções ou houver desistência da sessão."""
         # Cada subclasse define como escolhe: humano ou, futuramente, IA.
+
+
+    def choose_turn(self, game: "Game") -> Move | None:
+        """Escolhe no estado real; humanos só precisam do tabuleiro."""
+        return self.choose_move(game.board)
 
 
 class HumanPlayer(Player):

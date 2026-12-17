@@ -1,6 +1,7 @@
 """Integra a escolha dos jogadores e o controle da partida no terminal."""
 
 from .game import Game
+from .ai_player import AIPlayer
 
 
 def run_match(game: Game | None = None) -> str | None:
@@ -10,7 +11,9 @@ def run_match(game: Game | None = None) -> str | None:
     if game is None:
         game = Game()
 
-    print("Modo: Humano x Humano")
+    # Identifica ambos os jogadores sem depender da ordem das cores.
+    labels = ["IA" if isinstance(p, AIPlayer) else "Humano" for p in game.players]
+    print("Modo: " + " x ".join(labels))
     print("Legenda: b/p = branca/preta; B/P = damas; . = vazia")
     print("Digite o numero da jogada ou q para sair.")
 
@@ -47,7 +50,7 @@ def run_match(game: Game | None = None) -> str | None:
 
         # Ctrl+C e fim de entrada (EOF) encerram a sessão sem traceback.
         try:
-            move = player.choose_move(game.board)
+            move = player.choose_turn(game)
         except (KeyboardInterrupt, EOFError):
             print("\nPartida interrompida.")
             return None
@@ -60,4 +63,9 @@ def run_match(game: Game | None = None) -> str | None:
 
         # Uma jogada completa (inclusive vários saltos) conta como um turno.
         # Game valida, altera o tabuleiro, registra a posição e passa a vez.
+        if isinstance(player, AIPlayer):
+            print(f"IA escolheu: {move.path} | Capturas: {move.captures}")
+            if player.last_search is not None:
+                stats = player.last_search
+                print(f"Avaliacao: {stats.score} | Nos: {stats.nodes} | Cortes: {stats.cutoffs}")
         game.play_turn(move)

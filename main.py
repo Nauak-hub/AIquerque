@@ -10,6 +10,7 @@ from aiquerque.move import Move
 from aiquerque.piece import Piece
 from aiquerque.game import Game
 from aiquerque.terminal import run_match
+from aiquerque.ai_player import AIPlayer
 
 
 def demo():
@@ -112,13 +113,25 @@ def main(argv=None) -> None:
     parser = argparse.ArgumentParser(description="AIquerque - jogo de damas")
     parser.add_argument("--demo", action="store_true",
                         help="Exibe os cenários das etapas anteriores e termina.")
+    parser.add_argument("--mode", choices=("human", "ai", "ai-ai"), default="human",
+                        help="Humano x humano, humano x IA ou IA x IA.")
+    parser.add_argument("--difficulty", choices=("easy", "normal", "hard"), default="normal")
+    parser.add_argument("--ai-color", choices=("white", "black"), default="black")
+    parser.add_argument("--seed", type=int, default=None, help="Semente da IA facil.")
     args = parser.parse_args(argv)
 
     if args.demo:
         demo()
     else:
         print(f"AIquerque - v{__version__}")
-        run_match()
+        if args.mode == "human":
+            run_match()
+        else:
+            # Instâncias independentes, inclusive para a escolha aleatória.
+            white = AIPlayer("white", args.difficulty, args.seed) if args.mode == "ai-ai" or args.ai_color == "white" else None
+            black_seed = None if args.seed is None else args.seed + 1
+            black = AIPlayer("black", args.difficulty, black_seed) if args.mode == "ai-ai" or args.ai_color == "black" else None
+            run_match(Game(white=white, black=black))
 
 
 # Executa o modo escolhido somente quando este arquivo é iniciado diretamente.

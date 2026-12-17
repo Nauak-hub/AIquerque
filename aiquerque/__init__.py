@@ -1,4 +1,4 @@
 """Pacote que reúne o modelo do jogo e os componentes de inteligência artificial."""
 
-# Primeira parte da Fase 03: avaliação, estados e Minimax.
-__version__ = "0.3.1"
+# Segunda parte da Fase 03: poda e agentes integrados.
+__version__ = "0.3.2"

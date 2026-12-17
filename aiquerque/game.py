@@ -9,7 +9,8 @@ class Game:
     """Mantém o tabuleiro, os jogadores, os turnos e o resultado."""
 
     def __init__(self, white: Player | None = None,
-                 black: Player | None = None, board: Board | None = None):
+                 black: Player | None = None, board: Board | None = None,
+                 *, starting_color: str = "white"):
         """Cria uma partida; por padrão, dois humanos e a posição inicial."""
         # None indica que devemos criar o componente padrão. Cada Game
         # recebe seus próprios objetos, sem compartilhar instâncias padrão.
@@ -33,7 +34,11 @@ class Game:
         # Isso permite montar posições específicas para os testes.
         self._board = board
         self._players = (white, black)
-        self._current_index = 0  # Brancas começam.
+        # A partida padrão começa pelas brancas. A cor opcional serve
+        # para análise isolada de um tabuleiro sem histórico.
+        if starting_color not in ("white", "black"):
+            raise ValueError("Cor inicial inválida.")
+        self._current_index = 0 if starting_color == "white" else 1
         self._turn_count = 0     # Conta somente turnos completos e válidos.
 
         # Conta turnos consecutivos sem captura nem promoção. A posição
@@ -45,6 +50,11 @@ class Game:
     def board(self) -> Board:
         """Retorna o tabuleiro da partida para consultas e exibição."""
         return self._board
+
+    @property
+    def players(self) -> tuple[Player, Player]:
+        """Jogadores branco e preto, para exibição do modo de partida."""
+        return self._players
 
     @property
     def current_player(self) -> Player:

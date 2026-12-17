@@ -2,7 +2,7 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.3.1 — Fase 03, parte 1: avaliação, estados e Minimax  
+**Versão:** v0.3.2 — Fase 03, parte 2: poda Alfa-Beta e agentes integrados  
 **Integrante:** Kauan Gutierrez Santos Estacio  
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
@@ -11,13 +11,13 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária. A etapa 2.10 consolidou o núcleo com testes integrados, partidas reproduzíveis e um diagrama atualizado da arquitetura implementada. A parte 1 da Fase 03 implementa avaliação de material, estados sucessores e Minimax sem poda.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária. A etapa 2.10 consolidou o núcleo com testes integrados, partidas reproduzíveis e um diagrama atualizado da arquitetura implementada. A parte 1 da Fase 03 implementou avaliação de material, estados sucessores e Minimax sem poda. A parte 2 integra poda Alfa-Beta, AIPlayer, dificuldades e partidas com IA.
 
 ## 2. Fundamentação e tecnologias
 
 - **Avaliação heurística de material:** atribui peso 1 a peças comuns e 3 a damas, calculando a diferença entre o material da cor avaliada e o adversário.
 - **Minimax:** avalia alternativas de jogo, maximizando a pontuação da IA e minimizando-a no turno adversário. A profundidade limitada permite controlar o custo da busca.
-- **Poda Alfa-Beta (planejada):** evita explorar ramos que não podem alterar o valor ótimo do Minimax na mesma profundidade.
+- **Poda Alfa-Beta:** evita explorar ramos que não podem alterar o valor ótimo do Minimax na mesma profundidade.
 - **Python 3.10+**: linguagem do projeto, com suporte a POO.
 - **Tkinter**: interface gráfica futura, distribuída com instalações Python que incluem Tcl/Tk.
 - **unittest**: biblioteca nativa para testes automatizados.
@@ -37,7 +37,8 @@ AIquerque/
 │   ├── game.py
 │   ├── terminal.py
 │   ├── evaluation.py
-│   └── minimax.py
+│   ├── minimax.py
+│   └── ai_player.py
 ├── docs/
 │   ├── definicao-projeto.pdf
 │   ├── definicao-projeto.docx
@@ -58,7 +59,9 @@ AIquerque/
 │   ├── testes-etapa02-09.txt
 │   ├── testes-etapa02-10.txt
 │   ├── testes-etapa03-01.txt
-│   └── testes-fase03-parte1.txt
+│   ├── testes-fase03-parte1.txt
+│   ├── testes-fase03-parte2.txt
+│   └── diagrama-classes-fase03.puml
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
@@ -74,8 +77,10 @@ AIquerque/
 │   ├── test_terminal.py
 │   ├── test_phase02.py
 │   ├── test_evaluation.py
-│   └── test_minimax.py
+│   ├── test_minimax.py
+│   └── test_ai.py
 ├── main.py
+├── benchmark.py
 ├── README.md
 ├── requirements.txt
 └── .gitignore
@@ -91,6 +96,11 @@ AIquerque/
 | `aiquerque/player.py` | Define Player e HumanPlayer, incluindo escolha humana. |
 | `aiquerque/game.py` | Gerencia a partida, a vez, os turnos válidos, o histórico de posições e o resultado. |
 | `aiquerque/terminal.py` | Integra o ciclo de partida, exibição, seleção, resultado e saída voluntária. |
+| `aiquerque/ai_player.py` | Agente e dificuldades. |
+| `tests/test_ai.py` | Poda, equivalência e integração. |
+| `benchmark.py` | Compara tempo, nós e cortes. |
+| `docs/testes-fase03-parte2.txt` | Log final e partidas com IA. |
+| `docs/diagrama-classes-fase03.puml` | UML atualizado da Fase 03. |
 | `aiquerque/minimax.py` | Busca Minimax e métricas. |
 | `tests/test_minimax.py` | Estados sucessores e decisões estratégicas. |
 | `docs/testes-fase03-parte1.txt` | Log da suíte completa da primeira parte. |
@@ -149,8 +159,8 @@ O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão
 | `Game` | Controle da vez, validação da cor, contador de turnos, histórico de posições e resultado da partida. |
 | `Player` | Classe abstrata com cor e contrato `choose_move(board)`. |
 | `HumanPlayer` | Escolhe uma jogada legal por número no terminal. |
-| `AIPlayer` | Solicitar decisões ao Minimax. |
-| `Minimax` | Busca competitiva e avaliação do tabuleiro. |
+| `AIPlayer` | Escolher jogadas aleatórias ou com Minimax e poda (implementada). |
+| `Minimax` | Busca competitiva com ou sem poda (implementada). |
 | `GameUI` | Interface gráfica, independente do núcleo de regras. |
 
 A composição do tabuleiro e a associação de Game com dois jogadores estão implementadas. HumanPlayer herda Player e implementa `choose_move(board)`. Game aceita qualquer subclasse concreta de Player com a cor correta, permitindo polimorfismo. O UML original permanece como visão planejada da arquitetura; os detalhes atuais estão na seção 5. O módulo funcional `terminal.py` integra `Game` e os jogadores sem adicionar classes ao modelo de regras. A interface de terminal é separada do núcleo, assim como será a futura interface gráfica.
@@ -177,7 +187,7 @@ flowchart LR
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.3.1"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`; na etapa 2.9, `0.2.9`; na etapa 2.10, `0.2.10`. A docstring explica a finalidade do pacote.
+`__version__ = "0.3.2"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`; na etapa 2.9, `0.2.9`; na etapa 2.10, `0.2.10`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
@@ -200,7 +210,7 @@ flowchart LR
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.3.1`; a expectativa acompanha a versão de cada incremento.
+- `test_version()`: compara a versão com `0.3.2`; a expectativa acompanha a versão de cada incremento.
 - `test_main_output()`: executa `main(["--demo"])` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e os cenários de captura consecutiva, promoção, alternância de turnos e resultados.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
@@ -722,7 +732,7 @@ Uma captura de peça comum aumenta a avaliação de quem captura em 1; capturar 
 | `_search(game, depth, color)` | Recursão MAX/MIN; primeiro verifica `result()`, depois o limite de profundidade. |
 | `inf`, `-inf` | Valores iniciais para comparar qualquer pontuação real. |
 
-A busca percorre todos os sucessores sem poda. MAX escolhe o maior valor; MIN, o menor. A perspectiva não muda. Empates entre alternativas preservam a primeira jogada legal. Complexidade de tempo em número de nós: O(b^d), para fator de ramificação b e profundidade d; copiar histórico acrescenta custo por nó. A heurística não considera mobilidade ou posicionamento. Não há treinamento.
+No modo sem poda, a busca percorre todos os sucessores. MAX escolhe o maior valor; MIN, o menor. A perspectiva não muda. Empates entre alternativas preservam a primeira jogada legal. Complexidade de tempo em número de nós: O(b^d), para fator de ramificação b e profundidade d; copiar histórico acrescenta custo por nó. A heurística não considera mobilidade ou posicionamento. Não há treinamento.
 
 ```python
 from aiquerque.game import Game
@@ -730,6 +740,27 @@ from aiquerque.minimax import Minimax
 result = Minimax(3).analyze(Game())
 print(result.move, result.score, result.nodes)
 ```
+
+### Poda Alfa-Beta e `AIPlayer` (parte 2)
+
+`Minimax(depth, alpha_beta=False)` permite comparar a busca completa e a otimizada. O método `_search()` recebe `alpha` e `beta`, inicialmente -infinito e +infinito. Em MAX, alfa recebe o maior limite inferior encontrado; em MIN, beta recebe o menor limite superior. Se `alpha >= beta`, as alternativas restantes não podem melhorar a decisão do ancestral e a busca interrompe aquele laço. `SearchResult.cutoffs` conta eventos de corte, não nós omitidos. `nodes` inclui raiz e folhas. A mesma ordem de jogadas e comparação estrita preserva o primeiro movimento ótimo na raiz.
+
+| Elemento | Responsabilidade |
+|---|---|
+| `AIPlayer(Player)` | Herda o contrato, não pede teclado. |
+| `difficulty` | `easy`: aleatória; `normal`: profundidade 3; `hard`: profundidade 5. Normal e difícil usam poda. |
+| `_rng` | `random.Random(seed)` isolado por agente; semente facilita reprodução. |
+| `_engine` | Minimax com poda ou None no nível fácil. |
+| `last_search` | Métricas da última busca, None no fácil ou sem alternativas. |
+| `choose_move(board)` | Compatibilidade com o contrato original: análise isolada sem histórico anterior. |
+| `choose_turn(game)` | Analisa o estado completo, preservando histórico real e validando a vez. |
+| `Player.choose_turn(game)` | Delegação padrão para `choose_move(board)`; humano mantém o comportamento anterior. |
+| `Game.players` | Tupla de jogadores para exibir o modo de partida. |
+| `Game(starting_color=...)` | Permite analisar tabuleiro isolado de outra perspectiva; partida normal continua iniciando com brancas. |
+| `benchmark.compare(game, depth)` | Executa ambos os algoritmos e verifica equivalência de pontuação e decisão, sem alterar o estado. |
+| `perf_counter()` | Cronômetro de alta resolução para medir tempo decorrido. |
+
+A interface usa `choose_turn(game)` e exibe jogadas e métricas da IA. A busca não altera o jogo real; só `play_turn()` executa o movimento escolhido. O argumento `--seed` controla o sorteio no nível fácil; em IA × IA o segundo agente recebe seed+1. O nível difícil pode levar mais tempo dependendo da posição e do hardware; maior profundidade não garante vitória. A avaliação de material não incorpora posicionamento e o algoritmo não usa treinamento.
 
 ## 6. Regras do jogo
 
@@ -747,7 +778,7 @@ A representação e a promoção da peça foram validadas na etapa 2.1; a repres
 
 ## 7. Inteligência artificial
 
-A parte 1 implementa a função de avaliação por diferença de material (pesos 1 e 3) e o Minimax com profundidade limitada, perspectiva fixa e alternância MAX/MIN. Vitória, derrota e empate terão tratamento terminal próprio; a avaliação material não substitui `Game.result()`. Uma sequência de capturas representa um único turno na árvore de busca. A poda Alfa-Beta será implementada e comparada com a versão sem poda. A busca Minimax já está implementada e pode ser chamada programaticamente; o modo de partida continua Humano × Humano.
+A parte 1 implementa a função de avaliação por diferença de material (pesos 1 e 3) e o Minimax com profundidade limitada, perspectiva fixa e alternância MAX/MIN. Vitória, derrota e empate terão tratamento terminal próprio; a avaliação material não substitui `Game.result()`. Uma sequência de capturas representa um único turno na árvore de busca. A poda Alfa-Beta foi implementada e comparada com a versão sem poda. O terminal suporta Humano × Humano, Humano × IA e IA × IA.
 
 ## 8. Instalação e execução (Windows / PowerShell)
 
@@ -769,6 +800,18 @@ Não é necessário ativar o ambiente virtual. Use seu executável diretamente, 
 ```
 
 O primeiro comando inicia uma partida Humano × Humano. Escolha os números exibidos (1, 2, etc.) e pressione Enter. Quando uma captura é obrigatória, somente sequências de captura são numeradas. Digite `q` para sair. `--demo` executa os exemplos das versões anteriores sem pedir entrada e termina automaticamente. O último comando deve abrir uma janela de demonstração do Tkinter. Feche-a para retornar ao terminal. Caso o Python não seja encontrado, verifique sua instalação e PATH. Em Linux, use `python3 -m venv .venv` e `.venv/bin/python` (Tkinter pode exigir pacote do sistema).
+
+### Modos com IA (v0.3.2)
+
+```powershell
+.\.venv\Scripts\python.exe main.py --mode ai --difficulty normal
+.\.venv\Scripts\python.exe main.py --mode ai --difficulty hard --ai-color white
+.\.venv\Scripts\python.exe main.py --mode ai-ai --difficulty easy --seed 0
+.\.venv\Scripts\python.exe main.py --mode ai-ai --difficulty normal
+.\.venv\Scripts\python.exe benchmark.py
+```
+
+`main.py` sem opções continua em Humano × Humano. `--demo` mantém a demonstração anterior. A IA padrão joga com as pretas, deixando as brancas ao humano. Digite q durante o turno humano para sair ou Ctrl+C durante a escolha. A interface gráfica não faz parte desta fase.
 
 ## 9. Testes e resultados
 
@@ -1308,13 +1351,27 @@ Resultado interno (Python 3.13.5): **197 testes aprovados, zero falhas** (182 an
 
 16 testes adicionais em `tests/test_minimax.py`: validação de profundidade e Game, cópia de histórico, isolamento de sucessores, repetição, jogada inválida, árvore inicial, vitória/derrota/empate terminais, captura final, captura múltipla, preferência por capturar dama, antecipação de resposta adversária, perspectiva preta e preservação da partida. **213 testes aprovados** (182 da Fase 02 + 15 de avaliação + 16 novos). Consulte [log completo](docs/testes-fase03-parte1.txt).
 
+### Parte 2 — poda e integração (v0.3.2)
+
+18 novos testes em `tests/test_ai.py`: validação da poda e dificuldade, equivalência em posições inicial, tática, pretas e histórico, redução de nós, contrato Player, aleatoriedade reproduzível, profundidades, validação de vez e cor inicial, tabuleiro isolado, estado terminal, preservação de histórico, Humano × IA, IA × IA completa e opções de CLI. **231 testes aprovados, zero falhas** (213 anteriores + 18 novos), Python 3.13.5.
+
+Benchmark na posição inicial (mesma heurística, ordem e profundidade; uma medição, não média):
+
+| Profundidade | Nós sem poda | Nós com poda | Pontuação de ambos |
+|---:|---:|---:|---:|
+| 2 | 57 | 21 | 0 |
+| 3 | 359 | 81 | 0 |
+| 4 | 1828 | 179 | 0 |
+
+Na profundidade 4, a redução foi de aproximadamente 90,2% dos nós. Ambos escolheram ((5, 0), (4, 1)). O tempo depende do ambiente. Uma execução real IA normal × IA normal terminou empatada em 161 turnos; IA fácil × IA fácil (seed 0) terminou com vitória preta em 106 turnos. Esses casos verificam integração, não força competitiva. Consulte [evidências e tempos](docs/testes-fase03-parte2.txt).
+
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
 |---|---|---|
 | 01 — Definição e estrutura | 26/11/2026 | Concluída (v0.1.0). |
 | 02 — Corpo do sistema | 03/12/2026 | Concluída: Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) resultados da partida (v0.2.8) e partida interativa pelo terminal (v0.2.9); validação integrada e UML implementado (v0.2.10). |
-| 03 — Cérebro do sistema | 10/12/2026 | Parte 1: avaliação, estados e Minimax (v0.3.1). |
+| 03 — Cérebro do sistema | 10/12/2026 | Concluída: parte 1 (v0.3.1), parte 2 (v0.3.2) com poda, agentes, níveis e validação integrada. |
 | 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
 
 
@@ -1331,3 +1388,7 @@ Resultado interno (Python 3.13.5): **197 testes aprovados, zero falhas** (182 an
 - UC BERKELEY. CS 188, [Minimax](https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html): fundamentação da recursão MAX/MIN e poda.
 - TECH WITH TIM. [Python Checkers AI — parte 1](https://www.youtube.com/watch?v=RjdrFHEgV2o) e [parte 2](https://www.youtube.com/watch?v=mYbrH1Cl3nw): material complementar em inglês para entender busca aplicada a damas; o AIquerque possui regras e arquitetura próprias.
 - Python, [dataclasses](https://docs.python.org/3/library/dataclasses.html) e [unittest](https://docs.python.org/3/library/unittest.html): representação de resultados e testes.
+
+- UC BERKELEY. [CS 188 — Minimax e poda Alfa-Beta](https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html): limites alfa/beta e comparação em mesma profundidade.
+- HARVARD. [CS50 AI — Search (vídeo e materiais)](https://cs50.harvard.edu/ai/weeks/0/): revisão de poda e avaliação para a apresentação.
+- Python, [random](https://docs.python.org/3/library/random.html) e [time.perf_counter](https://docs.python.org/3/library/time.html#time.perf_counter): escolha aleatória e medições.
