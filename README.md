@@ -3,7 +3,7 @@
 > Estratégia clássica, inteligência moderna.
 
 **Versão:** v1.0.0 — Fase 04: interface gráfica e validação final  
-**Integrante:** Kauan Gutierrez Santos Estacio  | Hugo Reis Santana
+**Integrante:** Kauan Gutierrez Santos Estacio - Hugo Reis Santana
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
 
