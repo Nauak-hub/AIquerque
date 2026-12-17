@@ -1,4 +1,4 @@
-"""Pacote que reúne o modelo do jogo e os componentes de inteligência artificial."""
+"""Pacote do jogo AIquerque e seus componentes de IA."""
 
-# Segunda parte da Fase 03: poda e agentes integrados.
-__version__ = "0.3.2"
+# Versão final da Fase 04.
+__version__ = "1.0.0"

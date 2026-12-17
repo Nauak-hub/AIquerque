@@ -2,8 +2,8 @@
 
 > Estratégia clássica, inteligência moderna.
 
-**Versão:** v0.3.2 — Fase 03, parte 2: poda Alfa-Beta e agentes integrados  
-**Integrante:** Kauan Gutierrez Santos Estacio  
+**Versão:** v1.0.0 — Fase 04: interface gráfica e validação final  
+**Integrante:** Kauan Gutierrez Santos Estacio  | Hugo Reis Santana
 **Instituição:** Instituto Federal de Sergipe — Campus Itabaiana  
 **Curso:** Ciência da Computação | **Disciplina:** Inteligência Artificial
 
@@ -11,7 +11,7 @@
 
 AIquerque combina AI (Artificial Intelligence) e Alquerque, um jogo ancestral das damas. A proposta é desenvolver um jogo de damas com um adversário computacional capaz de avaliar jogadas futuras. O tema escolhido é **Busca Competitiva e Jogos**.
 
-O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária. A etapa 2.10 consolidou o núcleo com testes integrados, partidas reproduzíveis e um diagrama atualizado da arquitetura implementada. A parte 1 da Fase 03 implementou avaliação de material, estados sucessores e Minimax sem poda. A parte 2 integra poda Alfa-Beta, AIPlayer, dificuldades e partidas com IA.
+O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplicando orientação a objetos, testes unitários e versionamento incremental. A estrutura inicial foi concluída na Fase 01. A versão atual representa peças comuns e damas pela classe `Piece`, jogadas completas pela classe `Move` e o estado do tabuleiro pela classe `Board`. O tabuleiro é exibido no terminal e permite gerar, validar e aplicar deslocamentos comuns e capturas simples ou consecutivas de peças comuns e damas, respeitando a captura obrigatória e a promoção automática. A classe abstrata `Player` define o contrato dos jogadores; `HumanPlayer` permite escolher uma jogada pelo terminal e `Game` controla a vez, os turnos completos e o encerramento por vitória ou empate. A função `run_match()` integra o modelo a uma partida completa entre dois jogadores humanos pelo terminal, com seleção numerada e saída voluntária. A etapa 2.10 consolidou o núcleo com testes integrados, partidas reproduzíveis e um diagrama atualizado da arquitetura implementada. A parte 1 da Fase 03 implementou avaliação de material, estados sucessores e Minimax sem poda. A parte 2 integra poda Alfa-Beta, AIPlayer, dificuldades e partidas com IA. A Fase 04 adiciona uma interface gráfica Tkinter com seleção por mouse, indicadores de busca e os três modos de partida.
 
 ## 2. Fundamentação e tecnologias
 
@@ -19,7 +19,7 @@ O objetivo é implementar um jogo interativo com Minimax e poda Alfa-Beta, aplic
 - **Minimax:** avalia alternativas de jogo, maximizando a pontuação da IA e minimizando-a no turno adversário. A profundidade limitada permite controlar o custo da busca.
 - **Poda Alfa-Beta:** evita explorar ramos que não podem alterar o valor ótimo do Minimax na mesma profundidade.
 - **Python 3.10+**: linguagem do projeto, com suporte a POO.
-- **Tkinter**: interface gráfica futura, distribuída com instalações Python que incluem Tcl/Tk.
+- **Tkinter**: interface gráfica implementada, distribuída com instalações Python que incluem Tcl/Tk.
 - **unittest**: biblioteca nativa para testes automatizados.
 - **Git/GitHub**: controle de versões e repositório público.
 - **VS Code**: editor sugerido. Nenhuma dependência externa via pip até esta etapa.
@@ -38,7 +38,8 @@ AIquerque/
 │   ├── terminal.py
 │   ├── evaluation.py
 │   ├── minimax.py
-│   └── ai_player.py
+│   ├── ai_player.py
+│   └── gui.py
 ├── docs/
 │   ├── definicao-projeto.pdf
 │   ├── definicao-projeto.docx
@@ -61,7 +62,12 @@ AIquerque/
 │   ├── testes-etapa03-01.txt
 │   ├── testes-fase03-parte1.txt
 │   ├── testes-fase03-parte2.txt
-│   └── diagrama-classes-fase03.puml
+│   ├── diagrama-classes-fase03.puml
+│   ├── diagrama-classes-final.puml
+│   ├── interface-v1.png
+│   ├── testes-fase04.txt
+│   ├── apresentacao.pptx
+│   └── roteiro-apresentacao.pdf
 ├── tests/
 │   ├── __init__.py
 │   ├── test_startup.py
@@ -78,7 +84,8 @@ AIquerque/
 │   ├── test_phase02.py
 │   ├── test_evaluation.py
 │   ├── test_minimax.py
-│   └── test_ai.py
+│   ├── test_ai.py
+│   └── test_gui.py
 ├── main.py
 ├── benchmark.py
 ├── README.md
@@ -96,6 +103,13 @@ AIquerque/
 | `aiquerque/player.py` | Define Player e HumanPlayer, incluindo escolha humana. |
 | `aiquerque/game.py` | Gerencia a partida, a vez, os turnos válidos, o histórico de posições e o resultado. |
 | `aiquerque/terminal.py` | Integra o ciclo de partida, exibição, seleção, resultado e saída voluntária. |
+| `aiquerque/gui.py` | Interface Tkinter, seleção de caminho e coordenação da IA. |
+| `tests/test_gui.py` | Testes de seleção e integração gráfica. |
+| `docs/diagrama-classes-final.puml` | UML final com GameUI e MoveSelection. |
+| `docs/interface-v1.png` | Captura da interface executada em display virtual. |
+| `docs/testes-fase04.txt` | Evidências de testes e benchmark final. |
+| `docs/apresentacao.pptx` | Slides do projeto. |
+| `docs/roteiro-apresentacao.pdf` | Roteiro de fala e demonstração. |
 | `aiquerque/ai_player.py` | Agente e dificuldades. |
 | `tests/test_ai.py` | Poda, equivalência e integração. |
 | `benchmark.py` | Compara tempo, nós e cortes. |
@@ -163,7 +177,7 @@ O UML da Fase 01 representa a arquitetura planejada. `Piece` e `Move` já estão
 | `Minimax` | Busca competitiva com ou sem poda (implementada). |
 | `GameUI` | Interface gráfica, independente do núcleo de regras. |
 
-A composição do tabuleiro e a associação de Game com dois jogadores estão implementadas. HumanPlayer herda Player e implementa `choose_move(board)`. Game aceita qualquer subclasse concreta de Player com a cor correta, permitindo polimorfismo. O UML original permanece como visão planejada da arquitetura; os detalhes atuais estão na seção 5. O módulo funcional `terminal.py` integra `Game` e os jogadores sem adicionar classes ao modelo de regras. A interface de terminal é separada do núcleo, assim como será a futura interface gráfica.
+A composição do tabuleiro e a associação de Game com dois jogadores estão implementadas. HumanPlayer herda Player e implementa `choose_move(board)`. Game aceita qualquer subclasse concreta de Player com a cor correta, permitindo polimorfismo. O UML original permanece como visão planejada da arquitetura; os detalhes atuais estão na seção 5. O módulo funcional `terminal.py` integra `Game` e os jogadores sem adicionar classes ao modelo de regras. A interface de terminal é separada do núcleo, assim como a interface gráfica implementada na Fase 04.
 
 ### Arquitetura implementada — Fase 02
 
@@ -183,11 +197,15 @@ flowchart LR
     B -->|contém| P[Piece]
 ```
 
+### Arquitetura final — Fase 04
+
+O [UML final](docs/diagrama-classes-final.puml) estende o da Fase 03 com `GameUI` e `MoveSelection`. A interface depende de `Game`, usa `AIPlayer` e delega toda a validação ao núcleo. Os diagramas anteriores permanecem como histórico.
+
 ## 5. Explicação do código atual
 
 ### `aiquerque/__init__.py`
 
-`__version__ = "0.3.2"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`; na etapa 2.9, `0.2.9`; na etapa 2.10, `0.2.10`. A docstring explica a finalidade do pacote.
+`__version__ = "1.0.0"` mantém a identificação da versão em um único local. Na Fase 01, o valor era `0.1.0`; na etapa 2.1, `0.2.1`; na etapa 2.2, `0.2.2`; na etapa 2.3, `0.2.3`; na etapa 2.4, `0.2.4`; na etapa 2.5, `0.2.5`; na etapa 2.6, `0.2.6`; na etapa 2.7, `0.2.7`; na etapa 2.8, `0.2.8`; na etapa 2.9, `0.2.9`; na etapa 2.10, `0.2.10`. A docstring explica a finalidade do pacote.
 
 ### `main.py`
 
@@ -210,7 +228,7 @@ flowchart LR
 - `StringIO`: cria um fluxo de texto em memória.
 - `redirect_stdout`: redireciona temporariamente a saída de `print()`.
 - `TestStartup(unittest.TestCase)`: agrupa testes e herda os mecanismos do unittest.
-- `test_version()`: compara a versão com `0.3.2`; a expectativa acompanha a versão de cada incremento.
+- `test_version()`: compara a versão com `1.0.0`; a expectativa acompanha a versão de cada incremento.
 - `test_main_output()`: executa `main(["--demo"])` dentro do redirecionamento e compara a saída completa com todas as linhas esperadas, incluindo o tabuleiro inicial, as contagens, o tabuleiro após o deslocamento e os cenários de captura consecutiva, promoção, alternância de turnos e resultados.
 - `unittest.main()`: permite executar os testes diretamente pelo módulo.
 
@@ -762,6 +780,36 @@ print(result.move, result.score, result.nodes)
 
 A interface usa `choose_turn(game)` e exibe jogadas e métricas da IA. A busca não altera o jogo real; só `play_turn()` executa o movimento escolhido. O argumento `--seed` controla o sorteio no nível fácil; em IA × IA o segundo agente recebe seed+1. O nível difícil pode levar mais tempo dependendo da posição e do hardware; maior profundidade não garante vitória. A avaliação de material não incorpora posicionamento e o algoritmo não usa treinamento.
 
+### `aiquerque/gui.py` — interface gráfica (Fase 04)
+
+![Interface do AIquerque em execução](docs/interface-v1.png)
+
+O módulo utiliza `tkinter` e `ttk` para widgets, `Thread` para executar a busca fora do ciclo de eventos da janela e `Queue`/`Empty` para entregar resultados com segurança ao thread principal. Não instala dependências externas. O jogo continua com as mesmas regras; a interface nunca modifica diretamente a matriz.
+
+| Elemento | Responsabilidade |
+|---|---|
+| `MODES`, `LEVELS`, `COLORS` | Opções de modo, mapeamento de dificuldades e nomes das cores. |
+| `MoveSelection(moves)` | Recebe alternativas legais, conserva uma tupla de jogadas e o prefixo `path`. |
+| `origins`, `destinations` | Retornam conjuntos de origens e próximas chegadas válidas. |
+| `click(square)` | Estende o caminho ou seleciona outra origem antes do primeiro salto; retorna uma jogada somente quando completa. |
+| `make_game(mode, level, human_color)` | Configura jogadores humanos/artificiais; a escolha da cor humana vale apenas em Humano × IA. |
+| `GameUI(root, game=None)` | Monta a janela e inicia a partida; `game` opcional permite testar cenários. |
+| `CELL`, `MARGIN`, `BG`, `PANEL`, `LIGHT`, `DARK`, `ACCENT` | Dimensões e cores da interface. |
+| `mode`, `level`, `human_color`, `status`, `score`, `metrics` | Variáveis Tkinter ligadas aos controles e mensagens. |
+| `_generation`, `_busy`, `_closed`, `_queue` | Identificador de partida, estado de busca, encerramento e fila de resultados. |
+| `_build()` | Cria Canvas, controles e rótulos. |
+| `new_game()`, `_reset(game)` | Iniciam nova partida e invalidam resultados antigos. |
+| `_refresh()` | Consulta resultado, alternativas legais, placar e agenda a IA quando necessário. |
+| `_draw()` | Desenha casas, peças, damas marcadas com D e chegadas verdes. |
+| `_on_click(event)`, `select_square(square)` | Convertem pixels em coordenadas e delegam jogadas completas a `Game.play_turn()`. |
+| `_start_ai(generation)` | Copia o estado completo e inicia uma busca em thread auxiliar. |
+| `_poll()` | Consulta a fila no thread principal, descarta resultados de partidas antigas e aplica a decisão válida. |
+| `close()`, `run_gui()` | Encerram ou iniciam a janela Tkinter. |
+
+A seleção de uma captura múltipla não modifica a partida durante os cliques intermediários. A interface mostra o caminho e só executa `play_turn()` quando a sequência está completa. A IA recebe `Game.copy()`, preservando histórico e evitando modificar a partida real durante a busca. O identificador `_generation` evita que resultados de uma partida reiniciada sejam aplicados à nova. Reiniciar ou fechar invalida a resposta anterior, mas não cancela computacionalmente uma busca já em andamento; a thread é daemon. O resultado da busca apresenta pontuação, nós e eventos de corte, não a quantidade de nós omitidos. O modo fácil não executa Minimax.
+
+`main.py` adiciona o argumento `--gui` e importa a interface apenas quando solicitado. Os modos de terminal e `--demo` permanecem disponíveis.
+
 ## 6. Regras do jogo
 
 Variante didática de damas, não uma implementação integral das regras brasileiras oficiais:
@@ -811,7 +859,16 @@ O primeiro comando inicia uma partida Humano × Humano. Escolha os números exib
 .\.venv\Scripts\python.exe benchmark.py
 ```
 
-`main.py` sem opções continua em Humano × Humano. `--demo` mantém a demonstração anterior. A IA padrão joga com as pretas, deixando as brancas ao humano. Digite q durante o turno humano para sair ou Ctrl+C durante a escolha. A interface gráfica não faz parte desta fase.
+`main.py` sem opções continua em Humano × Humano. `--demo` mantém a demonstração anterior. A IA padrão joga com as pretas, deixando as brancas ao humano. Digite q durante o turno humano para sair ou Ctrl+C durante a escolha. Na Fase 04, `--gui` abre a interface gráfica sem alterar os modos de terminal.
+
+### Interface gráfica (v1.0.0)
+
+```powershell
+.\.venv\Scripts\python.exe -m tkinter
+.\.venv\Scripts\python.exe main.py --gui
+```
+
+Escolha o modo, a dificuldade e sua cor, depois clique em **Nova partida** para aplicar as opções. Clique na peça e nas chegadas verdes; a sequência completa é aplicada de uma vez. O modo padrão da interface é Humano × IA normal, com o humano de brancas. Sem `--gui`, o programa continua no terminal. A interface requer uma instalação Python com Tcl/Tk e um ambiente gráfico; em Linux pode ser necessário instalar o pacote tkinter da distribuição.
 
 ## 9. Testes e resultados
 
@@ -1365,6 +1422,20 @@ Benchmark na posição inicial (mesma heurística, ordem e profundidade; uma med
 
 Na profundidade 4, a redução foi de aproximadamente 90,2% dos nós. Ambos escolheram ((5, 0), (4, 1)). O tempo depende do ambiente. Uma execução real IA normal × IA normal terminou empatada em 161 turnos; IA fácil × IA fácil (seed 0) terminou com vitória preta em 106 turnos. Esses casos verificam integração, não força competitiva. Consulte [evidências e tempos](docs/testes-fase03-parte2.txt).
 
+### Fase 04 — interface e validação final (v1.0.0)
+
+**247 testes aprovados, zero falhas**, em Python 3.13.5 e Tk 8.6 com display virtual Xvfb (231 anteriores + 16 novos). Nove testes verificam seleção, configurações e CLI; sete testes criam a janela Tkinter e verificam turnos, captura múltipla, resposta IA, reinício com resposta antiga, promoção, IA × IA automática e resultado de empate. Sem display, os sete testes gráficos são marcados como ignorados; a seleção continua testável. A captura de tela foi obtida da janela em execução. A validação no Windows permanece a cargo do ambiente de apresentação, pois o ensaio interno foi Linux.
+
+Benchmark final, posição inicial, mesma profundidade, mesma ordem e avaliação:
+
+| Profundidade | Nós Minimax | Nós Alfa-Beta | Tempo Minimax (s) | Tempo Alfa-Beta (s) |
+|---:|---:|---:|---:|---:|
+| 2 | 57 | 21 | 0,009364 | 0,004933 |
+| 3 | 359 | 81 | 0,067470 | 0,013759 |
+| 4 | 1828 | 179 | 0,297395 | 0,065792 |
+
+São medições únicas, dependentes do ambiente; a redução de nós em profundidade 4 é de 90,2%. Consulte [log final](docs/testes-fase04.txt), [slides](docs/apresentacao.pptx) e [roteiro](docs/roteiro-apresentacao.pdf).
+
 ## 10. Limitações e histórico cumulativo
 
 | Fase | Data original | Situação |
@@ -1372,8 +1443,10 @@ Na profundidade 4, a redução foi de aproximadamente 90,2% dos nós. Ambos esco
 | 01 — Definição e estrutura | 26/11/2026 | Concluída (v0.1.0). |
 | 02 — Corpo do sistema | 03/12/2026 | Concluída: Piece (v0.2.1), Move (v0.2.2), Board (v0.2.3), movimentação comum (v0.2.4), capturas simples e consecutivas (v0.2.5), promoção e movimentação das damas (v0.2.6), jogadores e controle de turnos (v0.2.7) resultados da partida (v0.2.8) e partida interativa pelo terminal (v0.2.9); validação integrada e UML implementado (v0.2.10). |
 | 03 — Cérebro do sistema | 10/12/2026 | Concluída: parte 1 (v0.3.1), parte 2 (v0.3.2) com poda, agentes, níveis e validação integrada. |
-| 04 — Refinamento | A definir | Planejada: interface, testes finais e apresentação. |
+| 04 — Refinamento | A definir | Implementada: interface gráfica, validação final e materiais de apresentação (v1.0.0). |
 
+
+A heurística considera somente material, não mobilidade ou posicionamento. A busca tem profundidade limitada e não garante vitória contra um adversário. A interface não salva partidas e não implementa jogo online; segue a variante didática, não as regras brasileiras oficiais completas. Os testes verificam cenários representativos, não todos os estados possíveis.
 
 ## 11. Referências
 
@@ -1392,3 +1465,9 @@ Na profundidade 4, a redução foi de aproximadamente 90,2% dos nós. Ambos esco
 - UC BERKELEY. [CS 188 — Minimax e poda Alfa-Beta](https://inst.eecs.berkeley.edu/~cs188/textbook/games/minimax.html): limites alfa/beta e comparação em mesma profundidade.
 - HARVARD. [CS50 AI — Search (vídeo e materiais)](https://cs50.harvard.edu/ai/weeks/0/): revisão de poda e avaliação para a apresentação.
 - Python, [random](https://docs.python.org/3/library/random.html) e [time.perf_counter](https://docs.python.org/3/library/time.html#time.perf_counter): escolha aleatória e medições.
+
+### Documentação complementar — Fase 04
+
+- Python. [Tkinter](https://docs.python.org/pt-br/3/library/tkinter.html): widgets e ciclo de eventos.
+- Python. [threading](https://docs.python.org/pt-br/3/library/threading.html) e [queue](https://docs.python.org/pt-br/3/library/queue.html): busca independente e comunicação com o thread da interface.
+- HARVARD. [CS50 AI — Search](https://cs50.harvard.edu/ai/weeks/0/): revisão de Minimax e poda para a demonstração final.

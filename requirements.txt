@@ -1,2 +1,2 @@
 # Fase 01: somente bibliotecas nativas do Python.
-# Tkinter será usado na interface futura; não é instalado via pip.
+# Tkinter integra a interface gráfica; requer Python com Tcl/Tk, não pip.

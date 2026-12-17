@@ -118,9 +118,13 @@ def main(argv=None) -> None:
     parser.add_argument("--difficulty", choices=("easy", "normal", "hard"), default="normal")
     parser.add_argument("--ai-color", choices=("white", "black"), default="black")
     parser.add_argument("--seed", type=int, default=None, help="Semente da IA facil.")
+    parser.add_argument("--gui", action="store_true", help="Abre a interface gráfica.")
     args = parser.parse_args(argv)
 
-    if args.demo:
+    if args.gui:
+        from aiquerque.gui import run_gui
+        run_gui()
+    elif args.demo:
         demo()
     else:
         print(f"AIquerque - v{__version__}")

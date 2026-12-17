@@ -1,0 +1,127 @@
+@startuml
+skinparam monochrome true
+skinparam classAttributeIconSize 0
+hide empty members
+class Piece {
+  -_color: str
+  -_is_king: bool
+  +color: str
+  +is_king: bool
+  +promote(): None
+}
+class Move <<dataclass imutável>> {
+  +path: tuple
+  +captures: tuple
+  +__post_init__(): None
+}
+class Board {
+  -_cells: list
+  +cells: tuple
+  +get_piece(square)
+  +place_piece(square, piece)
+  +count_pieces(color): int
+  +simple_moves(color): list
+  +capture_moves(color): list
+  +legal_moves(color): list
+  +apply_move(move): None
+  +copy(): Board
+  -_directions(piece): tuple
+  -_capture_sequences(path, captures): list
+  +__str__(): str
+}
+abstract class Player {
+  -_color: str
+  +color: str
+  {abstract} +choose_move(board): Move | None
+  +choose_turn(game): Move | None
+}
+class HumanPlayer {
+  +choose_move(board): Move | None
+}
+class Game {
+  -_board: Board
+  -_players: tuple
+  -_current_index: int
+  -_turn_count: int
+  -_quiet_turns: int
+  -_position_counts: dict
+  +board: Board
+  +current_player: Player
+  +turn_count: int
+  +quiet_turns: int
+  +players: tuple
+  +copy(): Game
+  +successor(move): Game
+  +legal_moves(): list
+  +play_turn(move): None
+  +result(): str | None
+  -_position_key(): tuple
+}
+class "terminal.py" as Terminal <<módulo>> {
+  +run_match(game): str | None
+}
+class "main.py" as Main <<módulo>> {
+  +main(argv): None
+  +demo(): None
+}
+Board *-- "0..32" Piece
+Board ..> Move
+Game --> "1" Board : usa
+Game --> "2" Player : jogadores
+Game ..> Move
+Player <|-- HumanPlayer
+Player ..> Board
+Player ..> Move
+Terminal ..> Game
+Main ..> Terminal
+Main ..> Game : demo
+class AIPlayer {
+  +difficulty: str
+  +last_search: SearchResult
+  +choose_move(board)
+  +choose_turn(game)
+}
+class Minimax {
+  +depth: int
+  +alpha_beta: bool
+  +analyze(game): SearchResult
+  +choose_move(game)
+  -_search(game, depth, color, alpha, beta)
+}
+class SearchResult {
+  +move: Move
+  +score: int
+  +nodes: int
+  +cutoffs: int
+}
+class "evaluation.py" as Evaluation <<módulo>> {
+  +evaluate(board, color): int
+}
+Player <|-- AIPlayer
+AIPlayer --> Minimax
+Minimax ..> Game
+Minimax ..> Evaluation
+Minimax ..> SearchResult
+Main ..> AIPlayer
+class GameUI {
+  +game: Game
+  +selection: MoveSelection
+  +new_game()
+  +select_square(square)
+  +close()
+  -_start_ai(generation)
+  -_poll()
+}
+class MoveSelection {
+  +moves: tuple
+  +path: tuple
+  +origins: set
+  +destinations: set
+  +click(square): Move | None
+}
+Main ..> GameUI : --gui
+GameUI --> Game
+GameUI *-- MoveSelection
+GameUI ..> AIPlayer
+MoveSelection ..> Move
+@enduml
